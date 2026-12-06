@@ -1,4 +1,4 @@
-# Decisión 3 «La máquina del tiempo» (propuesta, pendiente de «procede»)
+# Decisión 3 «La máquina del tiempo» (guion aceptado el 06-12-2026; pendiente de imágenes y de «procede»)
 
 Composición prevista `D03Maquina` (1080 × 1920, 30 fps): intro común `IntroComun` idéntica (857 frames, 28,6 s) + decisión (~33 s) ≈ 62 s.
 Código previsto en `video/src/episodes/d03/`, assets en `video/public/assets/d03/`. Plantilla: decisión 1.
@@ -12,7 +12,7 @@ Código previsto en `video/src/episodes/d03/`, assets en `video/public/assets/d0
 | 5,0–6,2 | «¡Decides tú!» | Microgame NM02 y mecha (hasta el final). |
 | 6,2–13,0 | «Puerta A: dos mil siete. Diseñas un estadio más pequeño y más barato. Se termina antes… pero cabe menos gente.» | Zoom a la puerta 2007, se abre, la luz llena el plano y de ella sale el estadio 3D de noche, que se encoge (gradas más bajas, aforo que baja). Rótulos: «¿Y SI…? SIMULACIÓN» y real «PROYECTO DE 2007: UNOS 75.000 ASIENTOS». |
 | 13,0–20,0 | «Puerta B: dos mil nueve. No paras la obra. Lamine lo ve abrir con tres años… y el club se ahoga en deudas.» | Misma transición por la puerta 2009: la grúa sigue, la cubierta se cierra en un momento, el estadio se enciende… y una barra roja de «DEUDA» sube hasta tapar el marcador. Rótulo real: «LA OBRA SE PARÓ EN FEBRERO DE 2009». |
-| 20,0–27,5 | «Puerta C: dos mil catorce. Al vender el club, exiges por contrato una fecha de fin. O se cumple… o nadie compra.» | Puerta 2014 → el contrato sobre la mesa; en la línea vacía se escribe en dorado «FECHA DE FIN». En «se cumple» cae un sello verde; en «nadie compra» la pluma se levanta y la silla de enfrente queda vacía (sello rojo). Rótulo real: «2014: PETER LIM COMPRA EL 70 % DEL CLUB». |
+| 20,0–27,5 | «Puerta C: dos mil catorce. Al vender el club, exiges por contrato una fecha de fin. O se cumple… o nadie compra.» | Puerta 2014 → el contrato sobre la mesa; en la línea vacía se escribe en dorado «FECHA DE FIN: 2019» (el centenario; otra vez el «19»). En «se cumple» cae un sello verde; en «nadie compra» la pluma se levanta y la silla de enfrente queda vacía (sello rojo). Rótulos reales: «2014: PETER LIM COMPRA EL 70 % DEL CLUB» y «SE PROMETIÓ ACABARLO PARA EL CENTENARIO (2019)». |
 | 27,5–28,5 | — | «◀◀ REBOBINA»: todo vuelve a las tres puertas cerradas. |
 | 28,5–33,0 | «¿Qué puerta abres? Te leo en comentarios.» | Las tres puertas con A/B/C y su título, con el mismo peso, latiendo. |
 
@@ -24,6 +24,12 @@ Código previsto en `video/src/episodes/d03/`, assets en `video/public/assets/d0
 - 2014: Meriton Holdings (Peter Lim) compra el 70,4 % del club por 100 M€; aprobación de la Fundación en mayo–julio,
   acuerdo con Bankia el 24-10-2014 y cierre a finales de 2014 (ESPN, Valencia Plaza, VAVEL). La Fundación pedía que se
   terminara el nuevo estadio para poder vender el solar del viejo (Alicante Plaza).
-- **Sin confirmar**: que en 2014 se prometiera acabarlo para el centenario del club (marzo de 2019); solo lo recoge
-  Der Standard y no se ha podido leer desde este entorno.
+- En 2014 se prometió acabarlo para el centenario del club (marzo de 2019) (Der Standard, 2014; **confirmado por el usuario el 06-12-2026**).
+- Rótulo «75.000 asientos en 2007 / 70.044 hoy»: confirmado por el usuario el 06-12-2026.
 - Las tres opciones son una **simulación** (rotulada «¿Y SI…?»). «Con tres años» = apertura hipotética en 2010.
+
+## Decisiones del usuario (06-12-2026)
+
+- Opción B: «Lamine lo ve abrir con tres años» (no «hay estadio en 2011»).
+- Puente: corte por forma del «19» del estadio al «19» de la espalda de Lamine ante las tres puertas.
+- Cierre con «¿Qué puerta abres? Te leo en comentarios.» y unos 62 s en total.
