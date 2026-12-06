@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Titan;src:url(fonts/TitanOne-Regular.ttf)}
+@font-face{font-family:Lilita;src:url(fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:Arch;src:url(fonts/ArchitectsDaughter-Regular.ttf)}
+@font-face{font-family:Inter;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-latin-700-normal.woff2)}
+@font-face{font-family:Anton;src:url(fonts/anton-latin-400-normal.woff2)}
+:root{--wine:#4B1931;--deep:#2b0c1b;--sand:#F4EAD8;--orange:#E8762D;--gold:#FFC928;--ink:#1a0a12;--ok:#2fbf71;--ko:#e5383b;--bp:#1f4e8c;--line:#e7f0f9}
+*{box-sizing:border-box;margin:0}
+body{background:#d9d3c8;font-family:Inter;width:1240px;padding:44px 40px 36px;color:#2a1520}
+body.solo{width:auto;padding:0;background:#000}
+h1{font:400 40px Anton;color:var(--wine)}
+.sub{font-size:19px;margin:6px 0 30px;color:#5a4450;line-height:1.4}
+.row{display:flex;gap:56px;justify-content:center}
+.col{display:flex;flex-direction:column;align-items:center;gap:16px}
+.cap{font-size:18px;width:470px;line-height:1.35}.cap b{color:var(--wine)}
+.phone{width:470px;height:960px;border-radius:64px;background:#111;padding:14px;box-shadow:0 18px 50px #0005}
+.screen{width:442px;height:932px;border-radius:52px;overflow:hidden;position:relative;background:#000}
+.frame{width:1080px;height:1920px;position:absolute;left:0;top:0;overflow:hidden}
+.phone .frame{transform:scale(.40926);transform-origin:0 0}
+.ui{position:absolute;inset:0;pointer-events:none;color:#fff;font-family:Inter}
+.notch{position:absolute;top:10px;left:50%;width:120px;height:30px;margin-left:-60px;background:#000;border-radius:20px}
+.status{position:absolute;top:14px;left:34px;font-size:15px;font-weight:700}
+.tabs{position:absolute;top:56px;width:100%;text-align:center;font-size:15px;font-weight:700;text-shadow:0 1px 4px #0008}
+.tabs span{opacity:.6;margin:0 9px}.tabs span.on{opacity:1;border-bottom:2px solid #fff;padding-bottom:3px}
+.rail{position:absolute;right:12px;bottom:150px;display:flex;flex-direction:column;align-items:center;gap:15px;font-size:12px;font-weight:700;text-shadow:0 1px 3px #0009}
+.rail i{display:block;width:38px;height:38px;border-radius:50%;background:#ffffffd9;margin-bottom:3px}
+.rail .av{width:44px;height:44px;background:var(--wine);border:2px solid #fff;font:400 17px Anton;color:var(--sand);display:flex;align-items:center;justify-content:center;font-style:normal}
+.meta{position:absolute;left:16px;bottom:86px;width:330px;font-size:14px;line-height:1.35;text-shadow:0 1px 3px #000a}
+.nav{position:absolute;bottom:0;width:100%;height:68px;background:#000;display:flex;justify-content:space-around;align-items:center;font-size:11px;color:#bbb}
+.nav i{display:block;width:22px;height:18px;border-radius:4px;background:#bbb;margin:0 auto 4px}
+.nav .plus{width:40px;height:26px;border-radius:7px;background:#fff}
+.prog{position:absolute;bottom:68px;left:0;height:3px;background:#fff9}
+.safe{position:absolute;border:3px dashed #ff4d4dcc}
+body.solo .ui{display:none}
+
+/* ======== HUD del plató (común) ======== */
+.card{position:absolute;background:var(--sand);border:7px solid var(--ink);border-radius:34px;box-shadow:-10px 10px 0 var(--ink);padding:24px 30px 24px 92px;font:400 50px/1.15 Lilita;color:var(--wine)}
+.card .spk{position:absolute;left:24px;top:50%;margin-top:-26px;width:52px;height:52px}
+.card em{font-style:normal;color:var(--orange)}
+.cmd{position:absolute;font:400 150px/1 Titan;color:#fff;transform:skewX(-6deg) rotate(-4deg);paint-order:stroke fill;-webkit-text-stroke:22px var(--ink);text-shadow:12px 14px 0 var(--orange);letter-spacing:2px;white-space:nowrap}
+.burst{position:absolute;width:820px;height:820px;background:var(--gold);clip-path:polygon(50% 0%,57% 33%,85% 12%,68% 41%,100% 38%,71% 55%,96% 80%,62% 66%,60% 100%,49% 70%,30% 96%,35% 63%,2% 74%,28% 50%,0% 28%,34% 36%,18% 6%,45% 30%)}
+.burstO{position:absolute;width:880px;height:880px;background:var(--ink);clip-path:polygon(50% 0%,57% 33%,85% 12%,68% 41%,100% 38%,71% 55%,96% 80%,62% 66%,60% 100%,49% 70%,30% 96%,35% 63%,2% 74%,28% 50%,0% 28%,34% 36%,18% 6%,45% 30%)}
+.tag{position:absolute;font:400 34px Lilita;color:var(--sand);background:var(--ink);border-radius:14px;padding:8px 16px;letter-spacing:1px}
+.tag.real{background:var(--ok);color:var(--ink)}
+.tag.sim{background:var(--gold);color:var(--ink)}
+</style></head><body>
+<h1>«La carrera» · estilo Microgame (Lemo-Opuscar)</h1>
+<div class="sub">Dos fotogramas a tamaño de móvil. <b>Izquierda:</b> dentro del microjuego de 2007, dibujado como plano técnico. <b>Derecha:</b> vuelta al plató, con el resultado real y una vida (bufanda) perdida. Paleta del plató = marca (burdeos, arena, naranja) + dorado; verde/rojo solo para sellos y vidas.</div>
+<div class="row">
+
+<!-- ================= FOTOGRAMA A · MICROJUEGO 2007 (PLANO) ================= -->
+<div class="col"><div class="phone"><div class="screen">
+<div class="frame" id="A" style="background:var(--bp)">
+ <!-- papel de plano: cuadrícula + viñeta -->
+ <div style="position:absolute;inset:0;background:
+   repeating-linear-gradient(0deg,#ffffff10 0 2px,transparent 2px 60px),
+   repeating-linear-gradient(90deg,#ffffff10 0 2px,transparent 2px 60px),
+   repeating-linear-gradient(0deg,#ffffff07 0 1px,transparent 1px 12px),
+   repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 12px)"></div>
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0b2547aa 100%)"></div>
+
+ <svg width="1080" height="1920" style="position:absolute;left:0;top:60px" font-family="Arch" fill="none" stroke="#e7f0f9" stroke-linecap="round" stroke-linejoin="round">
+  <!-- MESTALLA antiguo (pequeño, a la izquierda) -->
+  <rect x="96" y="560" width="230" height="150" rx="22" stroke-width="4"/>
+  <rect x="126" y="588" width="170" height="94" rx="10" stroke-width="2"/>
+  <text x="211" y="752" font-size="32" fill="#e7f0f9" stroke="none" text-anchor="middle">MESTALLA</text>
+  <text x="211" y="790" font-size="26" fill="#e7f0f9" stroke="none" text-anchor="middle">(1923)</text>
+  <!-- sello rojo VENTA ? -->
+  <g transform="translate(211 520) rotate(-8)"><rect x="-120" y="-38" width="240" height="76" rx="12" stroke="#c23b2e" stroke-width="6"/><text x="0" y="14" font-family="Titan" font-size="38" fill="#c23b2e" stroke="none" text-anchor="middle">¿VENTA?</text></g>
+  <!-- flecha discontinua de dinero -->
+  <path d="M336 640 C 420 600, 470 600, 540 640" stroke-width="4" stroke-dasharray="16 14"/>
+  <path d="M540 640 l-24 -6 l10 22 z" fill="#e7f0f9" stroke-width="2"/>
+  <text x="438" y="586" font-size="44" fill="#e7f0f9" stroke="none" text-anchor="middle">€ ?</text>
+  <!-- NOU MESTALLA (grande) -->
+  <ellipse cx="760" cy="650" rx="220" ry="150" stroke-width="5"/>
+  <ellipse cx="760" cy="650" rx="170" ry="108" stroke-width="2" stroke-dasharray="6 8"/>
+  <ellipse cx="760" cy="650" rx="110" ry="62" stroke-width="3"/>
+  <line x1="760" y1="588" x2="760" y2="712" stroke-width="2"/>
+  <text x="760" y="842" font-size="34" fill="#e7f0f9" stroke="none" text-anchor="middle">NOU MESTALLA</text>
+  <!-- cota -->
+  <line x1="540" y1="880" x2="980" y2="880" stroke-width="2"/><line x1="540" y1="866" x2="540" y2="894" stroke-width="2"/><line x1="980" y1="866" x2="980" y2="894" stroke-width="2"/>
+  <text x="760" y="918" font-size="24" fill="#e7f0f9" stroke="none" text-anchor="middle">PROYECTO 2007</text>
+
+  <!-- ===== OPCIONES A / B / C como llamadas de detalle ===== -->
+  <g transform="translate(90 980)">
+   <!-- A -->
+   <circle cx="44" cy="44" r="40" stroke-width="5"/><text x="44" y="60" font-family="Titan" font-size="48" fill="#e7f0f9" stroke="none" text-anchor="middle">A</text>
+   <ellipse cx="190" cy="44" rx="70" ry="42" stroke-width="4"/>
+   <clipPath id="ca"><ellipse cx="190" cy="44" rx="70" ry="42"/></clipPath>
+   <g clip-path="url(#ca)" stroke-width="3">
+    <line x1="110" y1="20" x2="170" y2="-40"/><line x1="110" y1="50" x2="200" y2="-40"/><line x1="110" y1="80" x2="230" y2="-40"/><line x1="120" y1="100" x2="260" y2="-40"/><line x1="150" y1="100" x2="270" y2="-20"/><line x1="180" y1="100" x2="270" y2="10"/><line x1="210" y1="100" x2="270" y2="40"/></g>
+   <text x="290" y="34" font-size="44" fill="#e7f0f9" stroke="none">TODA LA OBRA</text>
+   <text x="290" y="80" font-size="30" fill="#bcd3ec" stroke="none">rápido · si no vendes, sin caja</text>
+  </g>
+  <g transform="translate(90 1130)">
+   <circle cx="44" cy="44" r="40" stroke-width="5"/><text x="44" y="60" font-family="Titan" font-size="48" fill="#e7f0f9" stroke="none" text-anchor="middle">B</text>
+   <ellipse cx="190" cy="44" rx="70" ry="42" stroke-width="4" stroke-dasharray="10 9"/>
+   <clipPath id="cb"><path d="M190 44 L120 44 A70 42 0 0 1 190 2 Z"/></clipPath>
+   <path d="M190 44 L120 44 A70 42 0 0 1 190 2 Z" stroke-width="4"/>
+   <g clip-path="url(#cb)" stroke-width="3"><line x1="110" y1="40" x2="170" y2="-20"/><line x1="130" y1="50" x2="200" y2="-20"/><line x1="160" y1="50" x2="230" y2="-20"/></g>
+   <text x="290" y="34" font-size="44" fill="#e7f0f9" stroke="none">UNA FASE</text>
+   <text x="290" y="80" font-size="30" fill="#bcd3ec" stroke="none">pagas lo que hay · abres más tarde</text>
+  </g>
+  <g transform="translate(90 1280)">
+   <circle cx="44" cy="44" r="40" stroke-width="5"/><text x="44" y="60" font-family="Titan" font-size="48" fill="#e7f0f9" stroke="none" text-anchor="middle">C</text>
+   <ellipse cx="190" cy="44" rx="70" ry="42" stroke-width="4" stroke-dasharray="4 10"/>
+   <path d="M172 14 h36 M172 76 h36 M176 14 c0 22 28 22 28 30 s-28 8 -28 32 M204 14 c0 22 -28 22 -28 30 s28 8 28 32" stroke-width="4"/>
+   <text x="290" y="34" font-size="44" fill="#e7f0f9" stroke="none">ESPERAR</text>
+   <text x="290" y="80" font-size="30" fill="#bcd3ec" stroke="none">sin deuda · la licencia caduca</text>
+  </g>
+
+  <!-- protagonista en plano: casco + punto naranja (bufanda) -->
+  <g transform="translate(985 700) scale(.8)" stroke-width="4">
+   <circle cx="0" cy="0" r="26"/><path d="M-32 -6 a32 26 0 0 1 64 0 z" fill="#1f4e8c"/><line x1="-38" y1="-4" x2="38" y2="-4"/>
+   <line x1="0" y1="26" x2="0" y2="110"/><line x1="0" y1="50" x2="-40" y2="90"/><line x1="0" y1="50" x2="44" y2="30"/>
+   <line x1="44" y1="30" x2="72" y2="-10" stroke-width="6"/>
+   <line x1="0" y1="110" x2="-28" y2="170"/><line x1="0" y1="110" x2="28" y2="170"/>
+   <circle cx="10" cy="40" r="11" fill="#E8762D" stroke="none"/>
+  </g>
+ </svg>
+
+ <!-- HUD: orden (golpe) con explosión dorada -->
+ <div class="burstO" style="left:60px;top:-80px;transform:scale(.5) rotate(8deg)"></div>
+ <div class="burst" style="left:90px;top:-50px;transform:scale(.48) rotate(8deg)"></div>
+ <div class="cmd" style="left:96px;top:268px">¡FINANCIA!</div>
+ <div class="tag sim" style="left:80px;top:195px">2007 · SIMULACIÓN</div>
+
+ <!-- tarjeta de voz -->
+ <div class="card" style="left:70px;width:820px;top:1560px">
+  <svg class="spk" viewBox="0 0 52 52"><path d="M6 19h10l14-11v36L16 33H6z" fill="#4B1931"/><path d="M36 17c5 5 5 13 0 18M41 11c9 8 9 22 0 30" stroke="#4B1931" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+  El dinero depende de <em>vender el viejo Mestalla</em>.
+ </div>
+
+ <!-- mecha con nudos -->
+ <svg width="1080" height="140" style="position:absolute;left:0;top:1440px">
+  <path d="M60 70 C 140 40, 200 100, 280 70 S 420 40, 500 70" stroke="#1a0a12" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <path d="M60 70 C 140 40, 200 100, 280 70 S 420 40, 500 70" stroke="#c99a5b" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="14 8"/>
+  <g fill="#c99a5b" stroke="#1a0a12" stroke-width="5"><circle cx="170" cy="70" r="15"/><circle cx="280" cy="70" r="15"/><circle cx="390" cy="58" r="15"/></g>
+  <circle cx="60" cy="70" r="10" fill="#1a0a12"/>
+  <g transform="translate(118 62)"><circle r="34" fill="#FFC928" opacity=".55"/><circle r="20" fill="#fff6c8"/><path d="M0 -44 L6 -10 L40 -18 L10 2 L34 30 L0 12 L-30 34 L-10 2 L-42 -16 L-6 -10 Z" fill="#FFC928"/></g>
+  <g transform="translate(506 70)"><rect x="-6" y="-26" width="70" height="52" rx="10" fill="#e5383b" stroke="#1a0a12" stroke-width="6"/><text x="29" y="13" font-family="Titan" font-size="30" fill="#fff" text-anchor="middle">5s</text></g>
+ </svg>
+</div>
+<div class="ui"><div class="notch"></div><div class="status">9:41</div>
+ <div class="tabs"><span>Siguiendo</span><span class="on">Para ti</span></div>
+ <div class="rail"><i class="av">AV</i><div><i></i>12,4 mil</div><div><i></i>1.832</div><div><i></i>Guardar</div><div><i></i>Compartir</div></div>
+ <div class="meta"><b>Alberto Villa</b><br>Pausa antes de que se acabe la mecha. A, B o C. #NouMestalla</div>
+ <div class="prog" style="width:22%"></div>
+ <div class="nav"><div><i></i>Inicio</div><div><i></i>Amigos</div><div><i class="plus"></i></div><div><i></i>Bandeja</div><div><i></i>Perfil</div></div>
+ <div class="safe" style="left:24px;top:90px;width:345px;height:565px"></div>
+</div></div></div>
+<div class="cap"><b>Dentro del juego · 2007 (plano técnico).</b> La orden entra de golpe y en el siguiente compás se encoge a una esquina. Las tres opciones son llamadas de detalle del propio plano. La mecha tiene un nudo por tiempo: 5 s para pausar y elegir.</div>
+</div>
+
+<!-- ================= FOTOGRAMA B · PLATÓ CON RESULTADO ================= -->
+<div class="col"><div class="phone"><div class="screen">
+<div class="frame" id="B" style="background:var(--deep)">
+ <div style="position:absolute;left:50%;top:820px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;border-radius:50%;background:repeating-conic-gradient(#4B1931 0 9deg,#3a1226 9deg 18deg)"></div>
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,transparent 40%,#14050ccc 100%)"></div>
+ <!-- suelo del plató -->
+ <div style="position:absolute;left:-60px;right:-60px;top:1380px;height:260px;border-radius:50%;background:var(--orange);border:8px solid var(--ink);box-shadow:0 18px 0 var(--ink)"></div>
+
+ <!-- marquesina -->
+ <div style="position:absolute;left:70px;right:70px;top:190px;height:150px;border-radius:30px;background:var(--ink);border:8px solid var(--orange);box-shadow:-10px 10px 0 #0008"></div>
+ <svg width="1080" height="400" style="position:absolute;left:0;top:0">
+  <g fill="#FFC928">
+   <circle cx="110" cy="205" r="9"/><circle cx="190" cy="205" r="9"/><circle cx="270" cy="205" r="9" opacity=".4"/><circle cx="350" cy="205" r="9"/><circle cx="430" cy="205" r="9"/><circle cx="510" cy="205" r="9" opacity=".4"/><circle cx="590" cy="205" r="9"/><circle cx="670" cy="205" r="9"/><circle cx="750" cy="205" r="9" opacity=".4"/><circle cx="830" cy="205" r="9"/><circle cx="910" cy="205" r="9"/><circle cx="970" cy="205" r="9"/>
+   <circle cx="110" cy="325" r="9" opacity=".4"/><circle cx="190" cy="325" r="9"/><circle cx="270" cy="325" r="9"/><circle cx="350" cy="325" r="9" opacity=".4"/><circle cx="430" cy="325" r="9"/><circle cx="510" cy="325" r="9"/><circle cx="590" cy="325" r="9" opacity=".4"/><circle cx="670" cy="325" r="9"/><circle cx="750" cy="325" r="9"/><circle cx="830" cy="325" r="9" opacity=".4"/><circle cx="910" cy="325" r="9"/><circle cx="970" cy="325" r="9"/>
+  </g>
+ </svg>
+ <div style="position:absolute;left:0;right:0;top:228px;text-align:center;font:400 56px/1 Titan;color:#FFE7A0;text-shadow:0 0 18px #FFC928aa,4px 5px 0 #000">DIRIGE EL NOU MESTALLA</div>
+
+ <!-- fase + vidas -->
+ <div style="position:absolute;left:70px;top:375px;width:230px;height:130px;background:var(--gold);border:7px solid var(--ink);border-radius:24px;box-shadow:-8px 8px 0 var(--ink);text-align:center;font:400 30px/1 Titan;color:var(--ink);padding-top:16px">FASE<div style="font-size:64px;margin-top:6px">02</div></div>
+ <div style="position:absolute;left:330px;top:395px;font:400 34px/1.1 Lilita;color:var(--sand)">2009<br><span style="font-size:28px;color:#e9c9d6">la venta no llega</span></div>
+ <div style="position:absolute;right:70px;top:375px;width:390px;height:130px;background:var(--ink);border:7px solid var(--ink);border-radius:24px;box-shadow:-8px 8px 0 #0008;display:flex;align-items:center;justify-content:space-around;padding:0 12px">
+  <!-- bufandas: 2 vivas + 1 rota -->
+  <svg width="96" height="96" viewBox="0 0 96 96"><g transform="rotate(-20 48 48)"><rect x="14" y="30" width="68" height="34" rx="8" fill="#fff" stroke="#000" stroke-width="5"/><rect x="28" y="30" width="12" height="34" fill="#E8762D"/><rect x="48" y="30" width="12" height="34" fill="#111"/><rect x="66" y="30" width="8" height="34" fill="#E8762D"/><path d="M14 64 v14 M22 64 v14 M74 64 v14 M82 64 v14" stroke="#fff" stroke-width="4"/></g></svg>
+  <svg width="96" height="96" viewBox="0 0 96 96"><g transform="rotate(-20 48 48)"><rect x="14" y="30" width="68" height="34" rx="8" fill="#fff" stroke="#000" stroke-width="5"/><rect x="28" y="30" width="12" height="34" fill="#E8762D"/><rect x="48" y="30" width="12" height="34" fill="#111"/><rect x="66" y="30" width="8" height="34" fill="#E8762D"/><path d="M14 64 v14 M22 64 v14 M74 64 v14 M82 64 v14" stroke="#fff" stroke-width="4"/></g></svg>
+  <svg width="96" height="96" viewBox="0 0 96 96" opacity=".55"><g transform="rotate(-20 48 48)"><rect x="14" y="30" width="68" height="34" rx="8" fill="#6b5a62" stroke="#000" stroke-width="5"/><path d="M30 22 L44 46 L36 50 L52 74" stroke="#e5383b" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>
+ </div>
+
+ <!-- TELE (pantalla dentro de la pantalla) con el resultado en técnica de periódico -->
+ <div style="position:absolute;left:250px;top:560px;width:640px;height:560px;background:var(--gold);border:9px solid var(--ink);border-radius:56px;box-shadow:-14px 14px 0 var(--ink)"></div>
+ <div style="position:absolute;left:288px;top:598px;width:564px;height:446px;border:7px solid var(--ink);border-radius:28px;overflow:hidden;background:#ece4d2">
+  <!-- técnica: periódico (blanco y negro + rojo, trama) -->
+  <div style="position:absolute;inset:0;background:radial-gradient(#00000022 1.6px,transparent 1.7px) 0 0/9px 9px"></div>
+  <div style="position:absolute;left:28px;right:28px;top:22px;border-bottom:5px solid #111;font:400 56px/1 Anton;color:#111;letter-spacing:1px">OBRAS PARADAS</div>
+  <div style="position:absolute;left:28px;top:100px;font:700 24px Inter;color:#111;letter-spacing:2px">FEBRERO 2009 · HISTORIA REAL</div>
+  <svg width="660" height="340" viewBox="0 0 660 340" style="position:absolute;left:-30px;top:120px;transform:scale(.88);transform-origin:0 0">
+   <!-- estructura a medias + grúa quieta, en trama -->
+   <defs><pattern id="ht" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.6" fill="#111"/></pattern></defs>
+   <path d="M60 300 L60 210 L130 190 L130 300 Z M150 300 L150 175 L230 160 L230 300 Z M250 300 L250 150 L330 145 L330 300 Z M350 300 L350 150 L420 160 L420 300 Z" fill="url(#ht)" stroke="#111" stroke-width="4"/>
+   <line x1="40" y1="300" x2="620" y2="300" stroke="#111" stroke-width="6"/>
+   <g stroke="#111" stroke-width="7" fill="none"><line x1="520" y1="300" x2="520" y2="40"/><line x1="380" y1="52" x2="640" y2="52"/><line x1="520" y1="40" x2="560" y2="10"/><line x1="440" y1="52" x2="440" y2="130"/></g>
+   <rect x="425" y="130" width="30" height="24" fill="#c23b2e" stroke="#111" stroke-width="4"/>
+   <text x="600" y="110" font-family="Titan" font-size="40" fill="#c23b2e" text-anchor="middle">zzz</text>
+  </svg>
+ </div>
+  <div style="position:absolute;left:770px;top:960px;z-index:5;width:150px;height:150px;border-radius:50%;background:var(--ko);border:8px solid var(--ink);display:flex;align-items:center;justify-content:center;font:400 104px/1 Titan;color:#fff;transform:rotate(-12deg);box-shadow:-6px 6px 0 var(--ink)">✗</div>
+ <!-- pie de la tele -->
+ <div style="position:absolute;left:490px;top:1120px;width:160px;height:70px;background:var(--ink);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)"></div>
+
+ <!-- PRESENTADORA: la grúa, quieta (sin compás) -->
+ <svg width="300" height="620" viewBox="0 0 300 620" style="position:absolute;left:10px;top:700px">
+  <g stroke="#1a0a12" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M92 620 L92 250 L150 250 L150 620 Z" fill="#FFC928"/>
+   <path d="M92 290 L150 340 M150 340 L92 390 M92 390 L150 440 M150 440 L92 490 M92 490 L150 540 M150 540 L92 590" fill="none"/>
+   <rect x="60" y="150" width="140" height="110" rx="26" fill="#FFC928"/>
+   <path d="M60 140 L300 140" stroke-width="14"/>
+   <circle cx="104" cy="198" r="14" fill="#fff"/><circle cx="156" cy="198" r="14" fill="#fff"/>
+   <circle cx="104" cy="203" r="6" fill="#1a0a12" stroke="none"/><circle cx="156" cy="203" r="6" fill="#1a0a12" stroke="none"/>
+   <path d="M108 236 Q130 226 152 236" fill="none"/>
+   <path d="M112 262 l18 14 l18 -14 l0 24 l-18 -14 l-18 14 z" fill="#E8762D"/>
+  </g>
+ </svg>
+
+ <!-- tarjeta de voz -->
+ <div class="card" style="left:70px;width:830px;top:1330px">
+  <svg class="spk" viewBox="0 0 52 52"><path d="M6 19h10l14-11v36L16 33H6z" fill="#4B1931"/><path d="M36 17c5 5 5 13 0 18M41 11c9 8 9 22 0 30" stroke="#4B1931" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+  Se lanzó <em>toda la obra</em>. La venta no llegó y en 2009 se paró.
+ </div>
+ <div class="tag real" style="left:70px;top:1530px">HISTORIA REAL</div>
+ <div class="tag" style="left:345px;top:1530px">PIERDES UNA BUFANDA</div>
+</div>
+<div class="ui"><div class="notch"></div><div class="status">9:41</div>
+ <div class="tabs"><span>Siguiendo</span><span class="on">Para ti</span></div>
+ <div class="rail"><i class="av">AV</i><div><i></i>12,4 mil</div><div><i></i>1.832</div><div><i></i>Guardar</div><div><i></i>Compartir</div></div>
+ <div class="meta"><b>Alberto Villa</b><br>¿Qué habías elegido tú? #NouMestalla #ValenciaCF</div>
+ <div class="prog" style="width:34%"></div>
+ <div class="nav"><div><i></i>Inicio</div><div><i></i>Amigos</div><div><i class="plus"></i></div><div><i></i>Bandeja</div><div><i></i>Perfil</div></div>
+ <div class="safe" style="left:24px;top:90px;width:345px;height:565px"></div>
+</div></div></div>
+<div class="cap"><b>Vuelta al plató · 2009.</b> El juego se encoge dentro de la tele con su sello ✗. Dentro, la siguiente técnica: periódico en trama. La grúa presentadora se queda quieta, sin marcar el compás, y se pierde una bufanda. Verde «historia real» frente a dorado «simulación».</div>
+</div>
+</div>
+</body></html>
