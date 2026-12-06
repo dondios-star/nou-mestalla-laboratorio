@@ -29,7 +29,7 @@ TAKES = int(os.environ.get('TAKES', '3'))
 m = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32)
 SR = m.sampling_rate
 asr = WhisperModel('small', device='cpu', compute_type='int8')
-NUM = {'dos mil veintisiete': '2027', 'dos mil siete': '2007', 'diecinueve': '19', 'veinte': '20', 'opción ': ''}
+NUM = {'dos mil diecinueve': '2019', 'dos mil catorce': '2014', 'dos mil nueve': '2009', 'dos mil veintisiete': '2027', 'dos mil siete': '2007', 'diecinueve': '19', 'veinte': '20', 'opción ': '', 'puerta ': ''}
 
 def norm(s):
     s = s.lower().replace('lamín', 'lamine').replace('lamin ', 'lamine ')

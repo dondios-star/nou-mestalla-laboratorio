@@ -1,0 +1,527 @@
+{
+ "d01": {
+  "who": "N",
+  "text": "Te dejo volver atrás.",
+  "dur": 1.555,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Te dejo volver atrás.",
+  "words": [
+   {
+    "w": "Te",
+    "s": 0.0,
+    "e": 0.12
+   },
+   {
+    "w": "dejo",
+    "s": 0.12,
+    "e": 0.42
+   },
+   {
+    "w": "volver",
+    "s": 0.42,
+    "e": 0.68
+   },
+   {
+    "w": "atrás.",
+    "s": 0.68,
+    "e": 1.04
+   }
+  ]
+ },
+ "d02": {
+  "who": "N",
+  "text": "Un solo año… y una sola decisión.",
+  "dur": 2.184,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Un solo año y una sola decisión.",
+  "words": [
+   {
+    "w": "Un",
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "w": "solo",
+    "s": 0.18,
+    "e": 0.42
+   },
+   {
+    "w": "año…",
+    "s": 0.42,
+    "e": 0.74
+   },
+   {
+    "w": "y",
+    "s": 0.74,
+    "e": 1.06
+   },
+   {
+    "w": "una",
+    "s": 1.06,
+    "e": 1.24
+   },
+   {
+    "w": "sola",
+    "s": 1.24,
+    "e": 1.46
+   },
+   {
+    "w": "decisión.",
+    "s": 1.46,
+    "e": 2.02
+   }
+  ]
+ },
+ "d03": {
+  "who": "N",
+  "text": "¡Decides tú!",
+  "dur": 1.051,
+  "take": 0,
+  "score": 0.5,
+  "heard": "Decides tu...",
+  "words": [
+   {
+    "w": "¡Decides",
+    "s": 0.0,
+    "e": 0.6
+   },
+   {
+    "w": "tú!",
+    "s": 0.6,
+    "e": 1.02
+   }
+  ]
+ },
+ "d04a": {
+  "who": "N",
+  "text": "Puerta A: 2007.",
+  "dur": 1.863,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Puerta A 2007.",
+  "words": [
+   {
+    "w": "Puerta",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "w": "A:",
+    "s": 0.36,
+    "e": 0.66
+   },
+   {
+    "w": "2007.",
+    "s": 0.68,
+    "e": 1.28
+   }
+  ]
+ },
+ "d04b": {
+  "who": "N",
+  "text": "Diseñas un estadio más pequeño y más barato.",
+  "dur": 2.751,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Diseñas un estadio más pequeño y más barato.",
+  "words": [
+   {
+    "w": "Diseñas",
+    "s": 0.0,
+    "e": 0.52
+   },
+   {
+    "w": "un",
+    "s": 0.52,
+    "e": 0.7
+   },
+   {
+    "w": "estadio",
+    "s": 0.7,
+    "e": 1.12
+   },
+   {
+    "w": "más",
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "w": "pequeño",
+    "s": 1.28,
+    "e": 1.66
+   },
+   {
+    "w": "y",
+    "s": 1.66,
+    "e": 1.9
+   },
+   {
+    "w": "más",
+    "s": 1.9,
+    "e": 2.06
+   },
+   {
+    "w": "barato.",
+    "s": 2.06,
+    "e": 2.46
+   }
+  ]
+ },
+ "d04c": {
+  "who": "N",
+  "text": "Se termina antes… pero cabe menos gente.",
+  "dur": 2.508,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Se termina antes, pero cabe menos gente.",
+  "words": [
+   {
+    "w": "Se",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "termina",
+    "s": 0.2,
+    "e": 0.66
+   },
+   {
+    "w": "antes…",
+    "s": 0.66,
+    "e": 0.98
+   },
+   {
+    "w": "pero",
+    "s": 1.22,
+    "e": 1.36
+   },
+   {
+    "w": "cabe",
+    "s": 1.36,
+    "e": 1.64
+   },
+   {
+    "w": "menos",
+    "s": 1.64,
+    "e": 1.92
+   },
+   {
+    "w": "gente.",
+    "s": 1.92,
+    "e": 2.26
+   }
+  ]
+ },
+ "d05a": {
+  "who": "N",
+  "text": "Puerta B: 2009.",
+  "dur": 1.855,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Puerta B 2009.",
+  "words": [
+   {
+    "w": "Puerta",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "w": "B:",
+    "s": 0.36,
+    "e": 0.54
+   },
+   {
+    "w": "2009.",
+    "s": 0.72,
+    "e": 1.32
+   }
+  ]
+ },
+ "d05b": {
+  "who": "N",
+  "text": "No paras la obra. Lamine lo ve abrir con tres años…",
+  "dur": 3.221,
+  "take": 0,
+  "score": 0.957,
+  "heard": "No paras la obra. Lamine lo ve a abrir con tres años.",
+  "words": [
+   {
+    "w": "No",
+    "s": 0.0,
+    "e": 0.18
+   },
+   {
+    "w": "paras",
+    "s": 0.18,
+    "e": 0.52
+   },
+   {
+    "w": "la",
+    "s": 0.52,
+    "e": 0.64
+   },
+   {
+    "w": "obra.",
+    "s": 0.64,
+    "e": 0.86
+   },
+   {
+    "w": "Lamine",
+    "s": 1.32,
+    "e": 1.72
+   },
+   {
+    "w": "lo",
+    "s": 1.88,
+    "e": 2.02
+   },
+   {
+    "w": "ve",
+    "s": 2.02,
+    "e": 2.14
+   },
+   {
+    "w": "abrir",
+    "s": 2.14,
+    "e": 2.32
+   },
+   {
+    "w": "con",
+    "s": 2.32,
+    "e": 2.56
+   },
+   {
+    "w": "tres",
+    "s": 2.56,
+    "e": 2.82
+   },
+   {
+    "w": "años…",
+    "s": 2.82,
+    "e": 3.08
+   }
+  ]
+ },
+ "d05c": {
+  "who": "N",
+  "text": "y el club se ahoga en deudas.",
+  "dur": 1.98,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Y el club se ahoga en deudas.",
+  "words": [
+   {
+    "w": "y",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "el",
+    "s": 0.16,
+    "e": 0.26
+   },
+   {
+    "w": "club",
+    "s": 0.26,
+    "e": 0.5
+   },
+   {
+    "w": "se",
+    "s": 0.5,
+    "e": 0.68
+   },
+   {
+    "w": "ahoga",
+    "s": 0.68,
+    "e": 0.92
+   },
+   {
+    "w": "en",
+    "s": 0.92,
+    "e": 1.02
+   },
+   {
+    "w": "deudas.",
+    "s": 1.02,
+    "e": 1.48
+   }
+  ]
+ },
+ "d06a": {
+  "who": "N",
+  "text": "Puerta C: 2014.",
+  "dur": 1.874,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Puerta C 2014.",
+  "words": [
+   {
+    "w": "Puerta",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "w": "C:",
+    "s": 0.36,
+    "e": 0.6
+   },
+   {
+    "w": "2014.",
+    "s": 0.6,
+    "e": 1.04
+   }
+  ]
+ },
+ "d06b": {
+  "who": "N",
+  "text": "Al vender el club, exiges por contrato una fecha de fin.",
+  "dur": 3.573,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Al vender el club exiges por contrato una fecha de fin.",
+  "words": [
+   {
+    "w": "Al",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "vender",
+    "s": 0.2,
+    "e": 0.48
+   },
+   {
+    "w": "el",
+    "s": 0.48,
+    "e": 0.68
+   },
+   {
+    "w": "club,",
+    "s": 0.68,
+    "e": 0.96
+   },
+   {
+    "w": "exiges",
+    "s": 0.96,
+    "e": 1.54
+   },
+   {
+    "w": "por",
+    "s": 1.54,
+    "e": 1.74
+   },
+   {
+    "w": "contrato",
+    "s": 1.74,
+    "e": 2.34
+   },
+   {
+    "w": "una",
+    "s": 2.34,
+    "e": 2.54
+   },
+   {
+    "w": "fecha",
+    "s": 2.54,
+    "e": 2.94
+   },
+   {
+    "w": "de",
+    "s": 2.94,
+    "e": 3.06
+   },
+   {
+    "w": "fin.",
+    "s": 3.06,
+    "e": 3.28
+   }
+  ]
+ },
+ "d06c": {
+  "who": "N",
+  "text": "O se cumple… o nadie compra.",
+  "dur": 1.895,
+  "take": 0,
+  "score": 1.0,
+  "heard": "O se cumple o nadie compra.",
+  "words": [
+   {
+    "w": "O",
+    "s": 0.0,
+    "e": 0.14
+   },
+   {
+    "w": "se",
+    "s": 0.14,
+    "e": 0.28
+   },
+   {
+    "w": "cumple…",
+    "s": 0.28,
+    "e": 0.72
+   },
+   {
+    "w": "o",
+    "s": 0.72,
+    "e": 0.92
+   },
+   {
+    "w": "nadie",
+    "s": 0.92,
+    "e": 1.18
+   },
+   {
+    "w": "compra.",
+    "s": 1.18,
+    "e": 1.52
+   }
+  ]
+ },
+ "d07": {
+  "who": "N",
+  "text": "¿Qué puerta abres? Te leo en comentarios.",
+  "dur": 2.318,
+  "take": 0,
+  "score": 1.0,
+  "heard": "¿Qué puerta abres? Te leo en comentarios.",
+  "words": [
+   {
+    "w": "¿Qué",
+    "s": 0.0,
+    "e": 0.12
+   },
+   {
+    "w": "puerta",
+    "s": 0.12,
+    "e": 0.4
+   },
+   {
+    "w": "abres?",
+    "s": 0.4,
+    "e": 0.84
+   },
+   {
+    "w": "Te",
+    "s": 1.06,
+    "e": 1.08
+   },
+   {
+    "w": "leo",
+    "s": 1.08,
+    "e": 1.32
+   },
+   {
+    "w": "en",
+    "s": 1.32,
+    "e": 1.42
+   },
+   {
+    "w": "comentarios.",
+    "s": 1.42,
+    "e": 1.88
+   }
+  ]
+ }
+}

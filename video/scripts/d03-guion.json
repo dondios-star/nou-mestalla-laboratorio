@@ -1,0 +1,15 @@
+{"lines": [
+ {"id": "d01", "who": "N", "text": "Te dejo volver atrás."},
+ {"id": "d02", "who": "N", "text": "Un solo año… y una sola decisión.", "say": "Un solo año... y una sola decisión."},
+ {"id": "d03", "who": "N", "text": "¡Decides tú!"},
+ {"id": "d04a", "who": "N", "text": "Puerta A: 2007.", "say": "Puerta A. Dos mil siete."},
+ {"id": "d04b", "who": "N", "text": "Diseñas un estadio más pequeño y más barato."},
+ {"id": "d04c", "who": "N", "text": "Se termina antes… pero cabe menos gente.", "say": "Se termina antes... pero cabe menos gente."},
+ {"id": "d05a", "who": "N", "text": "Puerta B: 2009.", "say": "Puerta B. Dos mil nueve."},
+ {"id": "d05b", "who": "N", "text": "No paras la obra. Lamine lo ve abrir con tres años…", "say": "No paras la obra. Lamín lo ve abrir con tres años..."},
+ {"id": "d05c", "who": "N", "text": "y el club se ahoga en deudas.", "say": "y el club se ahoga en deudas."},
+ {"id": "d06a", "who": "N", "text": "Puerta C: 2014.", "say": "Puerta C. Dos mil catorce."},
+ {"id": "d06b", "who": "N", "text": "Al vender el club, exiges por contrato una fecha de fin."},
+ {"id": "d06c", "who": "N", "text": "O se cumple… o nadie compra.", "say": "O se cumple... o nadie compra."},
+ {"id": "d07", "who": "N", "text": "¿Qué puerta abres? Te leo en comentarios.", "say": "¿Qué puerta abres? Te leo en comentarios."}
+]}

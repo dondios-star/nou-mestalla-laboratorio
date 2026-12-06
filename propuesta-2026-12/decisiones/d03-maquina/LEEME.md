@@ -1,9 +1,9 @@
-# Decisión 3 «La máquina del tiempo» (guion aceptado el 06-12-2026; pendiente de imágenes y de «procede»)
+# Decisión 3 «La máquina del tiempo»
 
-Composición prevista `D03Maquina` (1080 × 1920, 30 fps): intro común `IntroComun` idéntica (857 frames, 28,6 s) + decisión (~33 s) ≈ 62 s.
-Código previsto en `video/src/episodes/d03/`, assets en `video/public/assets/d03/`. Plantilla: decisión 1.
+Composición `D03Maquina` (1080 × 1920, 30 fps; pendiente de aprobación): intro común `IntroComun` idéntica (857 frames, 28,6 s) + decisión (36,4 s) = 65 s.
+Código en `video/src/episodes/d03/`, assets en `video/public/assets/d03/`. Plantilla: decisión 1.
 
-## Guion propuesto (tiempos desde el final de la intro)
+## Guion (tiempos previstos; los reales salen de la voz, ver `src/episodes/d03/timeline.generated.ts`)
 
 | t (s) | Voz | Se ve |
 |---|---|---|
@@ -33,3 +33,26 @@ Código previsto en `video/src/episodes/d03/`, assets en `video/public/assets/d0
 - Opción B: «Lamine lo ve abrir con tres años» (no «hay estadio en 2011»).
 - Puente: corte por forma del «19» del estadio al «19» de la espalda de Lamine ante las tres puertas.
 - Cierre con «¿Qué puerta abres? Te leo en comentarios.» y unos 62 s en total.
+
+## Cómo está hecho
+
+- `video/src/episodes/d03/D03.tsx`: intro en una `Sequence` de 857 frames + la decisión; elige la escena según el tiempo.
+- `Viaje.tsx`: estadio 3D. Antes de `m1`, la misma entrada en el «19» que la decisión 1; en la A las gradas bajan
+  (escala de las piezas del estadio, no del entorno); en la B la cubierta (la interpretación de la decisión 1) se
+  cierra por sectores, se encienden los focos y el cielo se tiñe de rojo con la deuda. El «19» y AÑOS no aparecen
+  en 2007 ni en 2009.
+- `Pasillo.tsx`: Lamine de espaldas y las tres puertas; cámara 2D por tramos (`camAt`). Corte por forma del dorsal
+  al «19» de la espalda; las puertas se cruzan por su luz (zoom al hueco + destello) y se vuelve por la misma luz.
+- `Contrato.tsx`: la fecha «FECHA DE FIN: 2019» se escribe en la línea vacía y caen los dos sellos.
+- `Ui.tsx`: subtítulos, rótulos, contador 2026 → 2007, tarjetas A/B/C, aforo, deuda, destello y rebobinado.
+- Voz: `scripts/d03-guion.json` con `scripts/voz-omnivoice.py` (13 líneas, una toma cada una; Whisper `medium`
+  confirma «Lamín»). Tiempos, sonido y mezcla: `scripts/d03-timeline.py`.
+
+## Regenerar
+
+```bash
+cd video
+REF=ref_N.wav <ovenv>/bin/python scripts/voz-omnivoice.py scripts/d03-guion.json public/assets/d03
+<venv con numpy, scipy y soundfile>/bin/python scripts/d03-timeline.py
+npx remotion render src/index.tsx D03Maquina out/d03/raw.mp4 --crf=20 --concurrency=4 --audio-codec=aac
+```
