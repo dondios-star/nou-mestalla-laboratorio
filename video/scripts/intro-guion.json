@@ -1,66 +1,51 @@
 {
- "_nota": "Intro común «19 años» (se reutiliza en todos los vídeos de decisiones). N = narrador.",
+ "_nota": "Intro común «19 años» (se reutiliza en todos los vídeos de decisiones). N = narrador. «say» es lo que se pronuncia: «Lamín», cifras en letra.",
  "lines": [
   {
    "id": "i01",
    "who": "N",
-   "text": "Diecinueve años.",
-   "speeds": [
-    0.92,
-    0.98
-   ]
+   "text": "Diecinueve años."
   },
   {
    "id": "i02",
    "who": "N",
-   "text": "Es lo que lleva el Nou Mestalla, el nuevo estadio del Valencia, sin terminarse."
+   "text": "Es lo que lleva el Nou Mestalla, el estadio del Valencia, sin terminarse."
   },
   {
    "id": "i03",
    "who": "N",
-   "text": "Todo empezó en junio de 2007, con el contrato para construirlo.",
-   "say": "Todo empezó en junio de dos mil siete, con el contrato para construirlo."
+   "text": "Y diecinueve años es lo que tiene Lamine Yamal.",
+   "say": "Y diecinueve años es lo que tiene Lamín Yamal."
   },
   {
    "id": "i04",
    "who": "N",
-   "text": "Un mes después nacía Lamine Yamal."
+   "text": "Las obras empezaron en 2007, el mismo verano en que él nació.",
+   "say": "Las obras empezaron en dos mil siete, el mismo verano en que él nació."
   },
   {
    "id": "i05a",
    "who": "N",
-   "text": "Hoy tiene diecinueve años, es campeón de Europa…",
-   "say": "Hoy tiene diecinueve años, es campeón de Europa."
+   "text": "Desde entonces ha sido campeón de Europa…",
+   "say": "Desde entonces ha sido campeón de Europa."
   },
   {
    "id": "i05b",
    "who": "N",
    "text": "y campeón del mundo.",
-   "say": "Y campeón del mundo.",
-   "speeds": [
-    0.95,
-    1.0
-   ]
+   "say": "Y campeón del mundo."
   },
   {
    "id": "i06a",
    "who": "N",
    "text": "Y el estadio…",
-   "say": "Y el estadio.",
-   "speeds": [
-    0.95,
-    1.0
-   ]
+   "say": "Y el estadio."
   },
   {
    "id": "i06b",
    "who": "N",
    "text": "todavía no ha jugado ni un partido.",
-   "say": "Todavía no ha jugado ni un partido.",
-   "speeds": [
-    0.98,
-    1.03
-   ]
+   "say": "Todavía no ha jugado ni un partido."
   }
  ]
 }

@@ -27,12 +27,6 @@ const n19Geometry = () => {
   g.translate(0, 0, -D19 / 2);
   return g;
 };
-// Centro del agujero del «9», por donde pasa la cámara al contrato
-const HOLE = (() => {
-  const h = N19_SHAPES.flatMap((sh) => sh.holes)[0];
-  const c = h.reduce((a, p) => [a[0] + p[0] / h.length, a[1] + p[1] / h.length], [0, 0]);
-  const v = toN(c); return new Vector3(P19.x + v.x, P19.y + v.y, 0);
-})();
 
 type Pose = {pos: Vector3; look: Vector3; up?: Vector3; fov: number};
 const qOf = (p: Pose) => {
@@ -52,7 +46,6 @@ const D_MATCH = W19 / ((MATCH.w / 1080) * 2 * Math.tan((FOV_MATCH / 2) * Math.PI
 const POSE = {
   impacto: {pos: new Vector3(-2, 80, 136), look: new Vector3(-2, 13, 2), fov: 42} as Pose,
   revelado: orbit(1.15, 300, 185, new Vector3(0, 6, 0), 40),
-  picado: {pos: new Vector3(5, 3.5, 30), look: new Vector3(5, 0, 29.99), up: new Vector3(0, 0, -1), fov: 50} as Pose,
   dorsal: {pos: new Vector3(C19.x, C19.y, FACE19 + D_MATCH), look: C19.clone(), fov: FOV_MATCH} as Pose,
   enlace: {pos: new Vector3(-95, 120, 235), look: new Vector3(2, 6, 0), fov: 40} as Pose,
 };
@@ -63,28 +56,21 @@ const cameraAt = (t: number) => {
     const p = POSE.impacto; const look = p.look.clone().add(new Vector3(sx + ax, sy + ay, 0));
     return {pos: p.pos.clone().add(new Vector3((sx + ax) * 0.4, (sy + ay) * 0.4, 0)), quat: qOf({...p, look}), fov: p.fov};
   }
-  if (t < E.dive0) {
-    // grúa ascendente con órbita: velocidad suave al empezar y al llegar
-    const q = prog(t, E.reveal0, E.dive0);
-    const theta = lerp(0, 1.15, q), r = lerp(134, 300, q), h = lerp(80, 185, q);
-    const look = new Vector3(lerp(-2, 0, q), lerp(13, 6, q), lerp(2, 0, q));
+  if (t < E.push0) {
+    // grúa ascendente: gira hacia un lado y vuelve a encararse con el «19»
+    const q = prog(t, E.reveal0, E.push0);
+    const theta = 0.95 * Math.sin(Math.PI * q), r = lerp(134, 300, q), h = lerp(80, 185, q);
+    const look = new Vector3(lerp(-2, C19.x, q), lerp(13, C19.y, q), lerp(2, 0, q));
     const p = orbit(theta, r, h, look, 42 - 2 * q);
     return {pos: p.pos, quat: qOf(p), fov: p.fov};
   }
   if (t < E.match) {
-    // se acerca de frente al «9» y lo atraviesa por el agujero, acelerando
-    const front: Pose = {pos: new Vector3(HOLE.x, HOLE.y + 4, FACE19 + 46), look: HOLE.clone(), fov: 50};
-    const thru: Pose = {pos: new Vector3(HOLE.x, HOLE.y, -D19 / 2 - 3), look: new Vector3(HOLE.x, HOLE.y - 2, -60), fov: 62};
-    const mid = E.dive0 + 0.72;
-    if (t < mid) {
-      // posición y punto de mira interpolados por separado: el «19» no sale nunca del encuadre
-      const q = prog(t, E.dive0, mid, (x) => {const u = clamp(x); return u * u * (3 - 2 * u);});
-      const pos = POSE.revelado.pos.clone().lerp(front.pos, q), look = POSE.revelado.look.clone().lerp(front.look, Math.pow(q, 0.6));
-      return {pos, quat: qOf({pos, look, fov: 0}), fov: lerp(POSE.revelado.fov, front.fov, q)};
-    }
-    return blend(front, thru, prog(t, mid, E.dive1, easeIn));
+    // entra en el «19»: baja de frente hasta que el número mide lo mismo que el dorsal de la camiseta
+    const from = orbit(0, 300, 185, new Vector3(C19.x, C19.y, 0), 40);
+    const q = prog(t, E.push0, E.p6 - 0.1, (x) => {const u = clamp(x); return 1 - Math.pow(1 - u * u, 2);});
+    const pos = from.pos.clone().lerp(POSE.dorsal.pos, q);
+    return {pos, quat: qOf({pos, look: C19, fov: 0}), fov: 40};
   }
-  // del «19» a cámara alejada: arranca rápido y se posa
   // el «19» dorado gira (se ve que es un volumen) y la cámara se aleja en arco hasta el plano de enlace
   const q = prog(t, E.match + 0.1, E.anchor, (x) => {const u = clamp(x); return 1 - Math.pow(1 - u, 2.4);});
   const b = blend(POSE.dorsal, POSE.enlace, q);
@@ -96,7 +82,8 @@ const cameraAt = (t: number) => {
 
 // En el corte por forma la cámara queda dentro de las gradas: el plano cercano recorta lo que hay
 // entre la cámara y el «19» y se relaja mientras la cámara sube por encima de la cubierta.
-const nearAt = (t: number) => (t < E.match ? 1 : lerp(D_MATCH - 28, 1, prog(t, E.match + 0.3, E.match + 1.6)));
+const nearAt = (t: number) => (t < E.match ? lerp(1, D_MATCH - 28, prog(t, E.p6 - 0.75, E.p6 - 0.2))
+  : lerp(D_MATCH - 28, 1, prog(t, E.match + 0.3, E.match + 1.6)));
 
 /* ------------------------------------------------------------------ luz y cielo por fase */
 const SKY = {
@@ -133,7 +120,11 @@ const Rig: React.FC<{t: number}> = ({t}) => {
       const q = prog(t, E.match + 0.15, E.match + 1.3);
       const night = SKY.night;
       scene.fog = new Fog(RED.clone().lerp(night.hor, q), lerp(D_MATCH + 4, 900, q), lerp(D_MATCH + 12, 2600, q));
-    } else scene.fog = new Fog(SKY.dusk.hor, 700, 2800);
+    } else {
+      // entrada: la niebla roja (la tela de la camiseta) se cierra alrededor del «19»
+      const q = prog(t, E.p6 - 0.7, E.p6 - 0.08);
+      scene.fog = new Fog(SKY.dusk.hor.clone().lerp(RED, q), lerp(700, D_MATCH + 4, q), lerp(2800, D_MATCH + 12, q));
+    }
   }, [t, camera, scene]);
   return null;
 };
@@ -196,7 +187,7 @@ const World: React.FC<{t: number}> = ({t}) => {
   letters.n19.o.visible = t >= E.drop19;
   letters.anos.o.visible = t >= E.dropAnos;
   // el «19» llega dorado del dorsal y se vuelve hormigón
-  const g = t >= E.match ? 1 - prog(t, E.match + 0.5, E.match + 1.8) : 0;
+  const g = t >= E.match ? 1 - prog(t, E.match + 0.5, E.match + 1.8) : prog(t, E.p6 - 0.75, E.p6 - 0.15);
   letters.n19.mat.color.set('#cdc7bb').lerp(new Color(N19_GOLD), g);
   letters.n19.mat.emissive.set(N19_GOLD).multiplyScalar(0.62 * g);
   letters.n19.mat.roughness = lerp(0.92, 0.45, g);

@@ -1,73 +1,74 @@
-"""Voces de la intro común con Kokoro (es), una toma elegida por línea con faster-whisper.
+"""Voz de la intro común con la misma voz de la serie de Dune.
 
-Narrador: mezcla em_alex 60 % + em_santa 40 %. Presentadora: ef_dora.
-Órdenes de una palabra: se sintetiza «¡Palabra, ya!» y se corta tras la primera
-palabra con los tiempos de Whisper (evita la cola vocal de Kokoro).
-Escribe public/assets/intro/voz/<id>.wav y public/assets/intro/voz.json.
-Uso (desde video/):  <venv>/bin/python scripts/nm02-voz.py
+OmniVoice (k2-fsa/OmniVoice, licencia CC-BY-NC: solo uso no comercial) clona el timbre del narrador
+de Dune: Kokoro em_alex 60 % + em_santa 40 % diciendo la misma frase de referencia que en Dune
+(«En Dune se beben su propio sudor…»). Se generan varias tomas por línea y faster-whisper elige la
+que mejor coincide con el texto; también da los tiempos reales de cada palabra.
+
+Entrada: scripts/intro-guion.json y REF (wav de referencia, ver docs en propuesta-2026-12/intro/LEEME.md).
+Salida:  public/assets/intro/voz/<id>.wav y public/assets/intro/voz.json
+Uso (desde video/):  REF=ref_N.wav <ovenv>/bin/python scripts/intro-voz.py   [ONLY=i03,i04 para rehacer líneas]
 """
-import json, re, difflib, pathlib
-import numpy as np, soundfile as sf
-from kokoro import KPipeline
+import difflib, json, os, pathlib, re, warnings
+warnings.filterwarnings('ignore')
+import numpy as np, soundfile as sf, torch
+from omnivoice.models.omnivoice import OmniVoice
 from faster_whisper import WhisperModel
 
+torch.set_num_threads(4)
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/assets/intro/voz'; OUT.mkdir(parents=True, exist_ok=True)
-SR = 24000
-import os
+REF = os.environ['REF']
+REF_TXT = 'En Dune se beben su propio sudor. Y según la física, ese traje te cocería por dentro.'
 guion = json.loads((ROOT / 'scripts/intro-guion.json').read_text())['lines']
-ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))   # regenerar solo esas líneas
+ONLY = set(filter(None, os.environ.get('ONLY', '').split(',')))
+TAKES = int(os.environ.get('TAKES', '3'))
 
-pipe = KPipeline(lang_code='e')
-whisper = WhisperModel('small', device='cpu', compute_type='int8')
-narr = 0.6 * pipe.load_voice('em_alex') + 0.4 * pipe.load_voice('em_santa')
-VOICE = {'N': (narr, [1.08, 1.13]), 'H': ('ef_dora', [1.12, 1.2])}
+m = OmniVoice.from_pretrained('k2-fsa/OmniVoice', device_map='cpu', dtype=torch.float32)
+SR = m.sampling_rate
+asr = WhisperModel('small', device='cpu', compute_type='int8')
+NUM = {'diecinueve': '19', 'dos mil siete': '2007'}
 
-def norm(t):
-    return re.sub(r'[^a-záéíóúüñ0-9 ]', '', t.lower()).split()
+def norm(s):
+    s = s.lower().replace('lamín', 'lamine').replace('lamin ', 'lamine ')
+    for a, b in NUM.items(): s = s.replace(a, b)
+    return re.sub(r'[^\wáéíóúüñ ]', ' ', s).split()
 
-def trim(a, thr=0.004):
-    idx = np.where(np.abs(a) > thr)[0]
-    if not len(idx): return a
-    s = max(0, idx[0] - int(0.02 * SR)); e = min(len(a), idx[-1] + int(0.08 * SR))
-    return a[s:e]
+def a16(x):
+    n = int(len(x) * 16000 / SR)
+    return np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype(np.float32)
 
-meta = json.loads((OUT.parent / 'voz.json').read_text()) if ONLY else {}
+def recorta(s):
+    # recorte suave como en Dune: no corta las colas de las palabras
+    env = np.convolve(np.abs(s), np.ones(int(.02 * SR)) / int(.02 * SR), 'same'); idx = np.where(env > env.max() * .008)[0]
+    s = s[max(0, idx[0] - int(.05 * SR)):min(len(s), idx[-1] + int(.25 * SR))].copy()
+    fi, fo = int(.01 * SR), int(.12 * SR); s[:fi] *= np.linspace(0, 1, fi); s[-fo:] *= np.linspace(1, 0, fo) ** 2
+    return s
+
+meta = json.loads((OUT.parent / 'voz.json').read_text()) if ONLY and (OUT.parent / 'voz.json').exists() else {}
 for ln in guion:
     if ONLY and ln['id'] not in ONLY: continue
-    say = ln.get('say', ln['text'])
-    voice, speeds = VOICE[ln['who']]; speeds = ln.get('speeds', speeds)
-    best = None
-    for sp in speeds:
-        a = np.concatenate([r.audio.numpy() for r in pipe(say, voice=voice, speed=sp)])
-        a = trim(a)
-        tmp = OUT / f"_{ln['id']}.wav"; sf.write(tmp, a, SR)
-        segs, _ = whisper.transcribe(str(tmp), language='es', word_timestamps=True)
-        words = [w for s in segs for w in s.words]
+    say = ln.get('say', ln['text']); best = None
+    for k in range(TAKES):
+        torch.manual_seed(19 + k)
+        a = m.generate(text=say, language='es', ref_audio=REF, ref_text=REF_TXT, num_step=32, speed=ln.get('speed', 1.0))
+        s = recorta(np.asarray(a[0].detach().cpu() if hasattr(a[0], 'detach') else a[0], np.float32).squeeze())
+        segs, _ = asr.transcribe(a16(s), language='es', word_timestamps=True)
+        words = [w for seg in segs for w in seg.words]
         score = difflib.SequenceMatcher(None, norm(say), norm(' '.join(w.word for w in words))).ratio()
-        if best is None or score > best['score'] + 0.02:
-            best = dict(a=a, sp=sp, score=score, words=words)
+        print(f"  {ln['id']} toma {k}: {score:.2f} {len(s) / SR:.2f}s «{' '.join(w.word.strip() for w in words)}»", flush=True)
+        if best is None or score > best['score'] + 0.01:
+            best = dict(a=s, score=score, words=words, take=k)
     a, words = best['a'], best['words']
-    if ln.get('cut') and words:
-        end = words[0].end + 0.05
-        a = a[: int(end * SR)]
-        fade = int(0.03 * SR); a[-fade:] *= np.linspace(1, 0, fade)
-        words = words[:1]
     sf.write(OUT / f"{ln['id']}.wav", a, SR)
-    (OUT / f"_{ln['id']}.wav").unlink(missing_ok=True)
-    # Tiempos por palabra del texto mostrado (alineado por orden; Whisper escribe cifras)
-    shown = ln['text'].split()
-    heard = [(w.start, w.end) for w in words]
-    if len(heard) == 0: heard = [(0, len(a) / SR)]
+    shown = ln['text'].split(); heard = [(w.start, w.end) for w in words] or [(0, len(a) / SR)]
     times = []
     for i in range(len(shown)):
-        j = min(len(heard) - 1, round(i * (len(heard) - 1) / max(1, len(shown) - 1))) if len(shown) != len(heard) else i
-        s, e = heard[j]
-        times.append((round(max(s, e - 0.6), 3), round(e, 3)))
-    meta[ln['id']] = dict(who=ln['who'], text=ln['text'], dur=round(len(a) / SR, 3), speed=best['sp'],
-                          score=round(best['score'], 3), heard=' '.join(w.word.strip() for w in best['words']),
-                          words=[dict(w=w, s=s, e=e) for w, (s, e) in zip(shown, times)])
-    print(f"{ln['id']} {ln['who']} x{best['sp']} {meta[ln['id']]['dur']:5.2f}s  {best['score']:.2f}  oye: {meta[ln['id']]['heard']}", flush=True)
+        j = i if len(shown) == len(heard) else min(len(heard) - 1, round(i * (len(heard) - 1) / max(1, len(shown) - 1)))
+        s0, e0 = heard[j]; times.append((round(max(s0, e0 - 0.6), 3), round(e0, 3)))
+    meta[ln['id']] = dict(who=ln['who'], text=ln['text'], dur=round(len(a) / SR, 3), take=best['take'], score=round(best['score'], 3),
+                          heard=' '.join(w.word.strip() for w in words), words=[dict(w=w, s=s, e=e) for w, (s, e) in zip(shown, times)])
+    print(f"{ln['id']} elegida toma {best['take']} ({best['score']:.2f}) {meta[ln['id']]['dur']:.2f}s", flush=True)
 
 (OUT.parent / 'voz.json').write_text(json.dumps(meta, ensure_ascii=False, indent=1))
-print('OK', sum(m['dur'] for m in meta.values()), 's de voz')
+print('OK', round(sum(v['dur'] for v in meta.values()), 2), 's de voz')

@@ -30,19 +30,14 @@ ev['dropAnos'] = 0.86; ev['hitAnos'] = 1.18
 ev['i01'] = 1.4; t = say('i01', ev['i01'])
 ev['reveal0'] = 2.3
 ev['i02'] = t + 0.4; t = say('i02', ev['i02'])
-ev['dive0'] = t + 0.1; ev['dive1'] = ev['dive0'] + 1.0; ev['reveal1'] = ev['dive0']
-ev['paper'] = ev['dive1']
-ev['i03'] = ev['paper'] + 0.35; t = say('i03', ev['i03'])
-ev['sig0'] = ev['paper'] + 0.55; ev['sig1'] = ev['paper'] + 3.3
-ev['stamp'] = ev['i03'] + word('i03', '2007')
-ev['date0'] = t + 0.1; ev['date1'] = ev['date0'] + 1.0
-ev['i04'] = t + 0.3; t = say('i04', ev['i04'])
-ev['frame0'] = ev['date1'] + 0.05; ev['frame1'] = ev['frame0'] + 0.6
-ev['ink'] = ev['frame1']; ev['ink1'] = ev['ink'] + 0.35
-ev['push0'] = max(t - 0.15, ev['ink1'] + 0.45); ev['push1'] = ev['push0'] + 0.8
-ev['p6'] = ev['push1']
-ev['i05a'] = ev['p6'] + 0.15; t = say('i05a', ev['i05a'])
-ev['l19'] = ev['i05a'] + word('i05a', 'diecinueve')
+# el «19» une el estadio con Lamine: la cámara entra en el «19» de hormigón, que se vuelve el dorsal
+ev['push0'] = t + 0.05
+ev['i03'] = ev['push0'] + 0.25; t3 = say('i03', ev['i03'])
+ev['p6'] = ev['i03'] + word('i03', 'es') - 0.05      # «…años» | corte por forma | «es lo que tiene Lamine Yamal»
+ev['l19'] = ev['p6'] + 0.62                          # cae «19 AÑOS» detrás de Lamine
+ev['i04'] = t3 + 0.35; t = say('i04', ev['i04'])
+ev['stamp'] = ev['i04'] + word('i04', '2007')       # sello «VERANO 2007»
+ev['i05a'] = t + 0.35; t = say('i05a', ev['i05a'])
 ev['europa'] = ev['i05a'] + word('i05a', 'campeón')
 ev['i05b'] = t + 0.55; t = say('i05b', ev['i05b'])
 ev['mundo'] = ev['i05b'] + word('i05b', 'campeón')
@@ -117,7 +112,7 @@ env = np.zeros(N, np.float32)
 def seg_env(a, b, fade=0.3):
     i, j = int(a * SR), int(b * SR); f = int(fade * SR)
     env[i:j] = 1; env[i:i + f] *= np.linspace(0, 1, f); env[j - f:j] *= np.linspace(1, 0, f)
-seg_env(E['cut'], E['dive1']); seg_env(E['match'], DUR)
+seg_env(E['cut'], E['p6']); seg_env(E['match'], DUR)
 amb += (wind[:N] * mod * env * 0.5).astype(np.float32)
 t_all = np.arange(N) / SR
 drone = (np.sin(2 * np.pi * 55 * t_all) + 0.5 * np.sin(2 * np.pi * 82.4 * t_all) + 0.25 * np.sin(2 * np.pi * 110.2 * t_all)) * 0.12
@@ -133,19 +128,12 @@ while x < E['dorsal'] + 0.3:
 # impactos de las letras
 put(fx, whoosh(0.5), E['hit19'] - 0.5, 0.7); put(fx, impact(2.6, 1.0), E['hit19'])
 put(fx, whoosh(0.32), E['hitAnos'] - 0.32, 0.5); put(fx, impact(2.0, 0.7), E['hitAnos'])
-# revelación, picado y paso al papel
+# revelación y entrada en el «19»
 put(fx, whoosh(1.6), E['reveal0'], 0.35)
-put(fx, riser(E['dive1'] - E['dive0']), E['dive0'], 0.8); put(fx, thud(0.4), E['dive1'], 0.7)
-# lápiz: raspado en firma, fecha y marco
-def scratch(a, b, rate=9):
-    d = b - a; s = lp_fast(noise(d), 0.5) - lp_fast(noise(d), 0.05)
-    t = T(d)[: len(s)]; m = (0.55 + 0.45 * np.abs(np.sin(np.pi * rate * t))) * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.05)
-    return (s * m * 0.5).astype(np.float32)
-for a, b in [(E['sig0'], E['sig1']), (E['date0'], E['date1']), (E['frame0'], E['frame1'])]:
-    put(fx, scratch(a, b), a, 0.55)
+put(fx, riser(E['p6'] - E['push0']), E['push0'], 0.85)
+put(fx, impact(2.2, 0.8), E['p6']); put(fx, ring(262, 2.0), E['p6'], 0.8)
+put(fx, whoosh(0.6), E['p6'], 0.5)
 put(fx, thud(0.6), E['stamp'], 1.0); put(fx, click(0.05, 900), E['stamp'], 0.6)
-put(fx, whoosh(0.4), E['ink'], 0.3)
-put(fx, whoosh(0.8), E['push0'], 0.6)
 # letras doradas en el retrato
 for k, g in (('l19', 0.6), ('europa', 0.8), ('mundo', 1.0)):
     put(fx, impact(1.4, 0.45 * g), E[k]); put(fx, ring(392 if k != 'mundo' else 523, 1.8), E[k], 0.9 * g)
@@ -161,8 +149,9 @@ for v in voice:
     put(vox, a[idx], v['t'])
 
 # hueco de silencio real justo antes del golpe del 19
-h0, h1 = int((E['match'] - 0.28) * SR), int(E['match'] * SR)
-amb[h0:h1] *= 0.05; fx[h0:h1] *= 0.15
+for cut in (E['p6'], E['match']):
+    h0, h1 = int((cut - 0.25) * SR), int(cut * SR)
+    amb[h0:h1] *= 0.05; fx[h0:h1] *= 0.15
 e = np.abs(vox); k = int(0.08 * SR)
 e = np.convolve(e, np.ones(k) / k, mode='same'); talk = np.clip(e / 0.02, 0, 1)
 sm = np.convolve(talk, np.ones(int(0.2 * SR)) / int(0.2 * SR), mode='same')

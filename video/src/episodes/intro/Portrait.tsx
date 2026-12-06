@@ -39,6 +39,21 @@ const Zoom: React.FC<{z: number; origin: P; to: P; blur?: number; zIndex: number
 const lerpP = (a: P, b: P, q: number): P => ({x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q)});
 const logLerp = (a: number, b: number, q: number) => Math.exp(lerp(Math.log(a), Math.log(b), q));
 
+// Sello rojo «VERANO 2007» que cae sobre el retrato (sin cambiar de escena)
+const Stamp: React.FC<{t: number}> = ({t}) => {
+  if (t < E.stamp) return null;
+  const f = (t - E.stamp) * 30;
+  const s = f < 2 ? lerp(1.9, 0.93, f / 2) : f < 4 ? lerp(0.93, 1, (f - 2) / 2) : 1;
+  const o = f < 1 ? f : 1;
+  return (
+    <div style={{position: 'absolute', left: 0, right: 0, top: 1440, zIndex: 4, display: 'flex', justifyContent: 'center', opacity: o}}>
+      <div style={{transform: `rotate(-7deg) scale(${s})`, border: '12px solid rgba(200,16,46,0.92)', padding: '6px 40px', borderRadius: 10,
+        font: '400 150px/1 Anton', color: 'rgba(200,16,46,0.92)', background: 'rgba(246,241,230,0.10)', letterSpacing: 4,
+        boxShadow: '0 10px 30px rgba(0,0,0,0.35)', textShadow: '0 2px 0 rgba(0,0,0,0.15)'}}>VERANO 2007</div>
+    </div>
+  );
+};
+
 export const Portrait: React.FC<{t: number}> = ({t}) => {
   const [sx, sy] = [E.l19, E.europa, E.mundo].map((h) => shake(t, h, 16)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
   let body: React.ReactNode;
@@ -57,8 +72,7 @@ export const Portrait: React.FC<{t: number}> = ({t}) => {
         <Pic src={IMG.retratoT} k="retrato" />
         {dors > 0 && <Pic src={IMG.dorsal} k="dorsal" over="retrato" opacity={dors} />}
       </Zoom>
-      {t >= E.i05a && t < E.l19 + 0.1 && <div style={{position: 'absolute', left: 0, right: 0, top: 1330, zIndex: 3, textAlign: 'center',
-        font: '400 84px Anton', color: '#fff', WebkitTextStroke: '10px #1a0a12', paintOrder: 'stroke fill'}}>HOY TIENE</div>}
+      <Stamp t={t} />
     </>;
   } else if (t < E.mundo) {
     const sc = lerp(1.02, 1.08, prog(t, E.europa, E.mundo));
