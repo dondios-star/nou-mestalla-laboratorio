@@ -6,7 +6,7 @@ import {E, clamp, easeIn, easeOut, fall, lerp, prog, shake} from './tl';
 
 const GOLD = '#FFC928';
 // Letras doradas con volumen (extrusión con capas de sombra) que caen a plomo
-const Gold: React.FC<{t: number; at: number; text: string; size: number; top: number; left?: number; align?: 'center' | 'left'; z?: number}> =
+export const Gold: React.FC<{t: number; at: number; text: string; size: number; top: number; left?: number; align?: 'center' | 'left'; z?: number}> =
   ({t, at, text, size, top, left = 0, align = 'center', z = 1}) => {
     const a = at - 0.3;
     if (t < a) return null;
@@ -29,15 +29,15 @@ const Pic: React.FC<{src: string; k: K; over?: K; opacity?: number; scale?: numb
 );
 
 /* Capa con zoom anclado al «19»: el punto `origin` (en la escena natural) acaba en `to` en pantalla. */
-type P = {x: number; y: number};
-const Zoom: React.FC<{z: number; origin: P; to: P; blur?: number; zIndex: number; children: React.ReactNode}> = ({z, origin, to, blur = 0, zIndex, children}) => (
+export type P = {x: number; y: number};
+export const Zoom: React.FC<{z: number; origin: P; to: P; blur?: number; zIndex: number; children: React.ReactNode}> = ({z, origin, to, blur = 0, zIndex, children}) => (
   <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, zIndex, transformOrigin: `${origin.x}px ${origin.y}px`,
     transform: `translate(${to.x - origin.x}px, ${to.y - origin.y}px) scale(${z})`, filter: blur > 0.05 ? `blur(${blur}px)` : undefined}}>
     {children}
   </div>
 );
-const lerpP = (a: P, b: P, q: number): P => ({x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q)});
-const logLerp = (a: number, b: number, q: number) => Math.exp(lerp(Math.log(a), Math.log(b), q));
+export const lerpP = (a: P, b: P, q: number): P => ({x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q)});
+export const logLerp = (a: number, b: number, q: number) => Math.exp(lerp(Math.log(a), Math.log(b), q));
 
 // Sello rojo «VERANO 2007» que cae sobre el retrato (sin cambiar de escena)
 const Stamp: React.FC<{t: number}> = ({t}) => {

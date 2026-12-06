@@ -57,9 +57,11 @@ manda el usuario.
 - Guion en `video/scripts/<ep>-guion.json` con `id`, `who`, `text` (lo que sale en subtítulos) y, si hace
   falta, `say` (lo que se pronuncia). **La voz dice «Lamín Yamal»** (`say`) y los subtítulos «Lamine».
   Los años y cifras se escriben en letra en `say` («dos mil veintisiete»).
-- Script modelo: `video/scripts/intro-voz.py` (varias tomas por línea, faster-whisper `small` con
-  `initial_prompt='Lamine Yamal, Nou Mestalla.'` elige la mejor y da los tiempos de cada palabra).
-  Copiarlo cambiando rutas de entrada y salida, y ampliar `norm()` con las cifras nuevas.
+- Script: `video/scripts/voz-omnivoice.py <guion.json> <carpeta de assets>` (versión general de
+  `intro-voz.py`; varias tomas por línea, faster-whisper `small` con `initial_prompt='Lamine Yamal, Nou Mestalla.'`
+  elige la mejor y da los tiempos de cada palabra). Ampliar `NUM` en `norm()` si hay cifras nuevas.
+- En CPU cada toma tarda unos 3–4 minutos: generar primero con `TAKES=1` y rehacer solo las líneas
+  dudosas con `ONLY=id1,id2 TAKES=3`. No renderizar a la vez, porque compiten por los 4 núcleos.
 - Entornos (no se versionan; se crean con `uv`, Python 3.11):
   ```bash
   uv venv --python 3.11 /tmp/tts/venv && uv pip install --python /tmp/tts/venv/bin/python kokoro soundfile faster-whisper opencv-python-headless numpy

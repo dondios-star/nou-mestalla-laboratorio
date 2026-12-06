@@ -11,13 +11,13 @@ import {E, clamp, easeIn, easeOut, fall, lerp, prog, seeded, shake, smooth} from
 
 /* ------------------------------------------------------------------ escena (coordenadas en metros, Y arriba) */
 // «19» con la forma exacta del dorsal de la camiseta: 33,5 m de ancho, 14 m de grosor
-const W19 = 33.5, H19 = W19 * N19_ASPECT, D19 = 14;
+export const W19 = 33.5, H19 = W19 * N19_ASPECT, D19 = 14;
 const SANOS = 1.6;
-const P19 = new Vector3(-12, 0.2, 0), PANOS = new Vector3(13, 0.2, 13);
-const FACE19 = D19 / 2;                            // cara frontal del «19» (z)
-const C19 = new Vector3(P19.x, P19.y + H19 / 2, FACE19);
+export const P19 = new Vector3(-12, 0.2, 0), PANOS = new Vector3(13, 0.2, 13);
+export const FACE19 = D19 / 2;                            // cara frontal del «19» (z)
+export const C19 = new Vector3(P19.x, P19.y + H19 / 2, FACE19);
 const toN = ([x, y]: number[]) => new Vector2(x * W19 - W19 / 2, H19 - y * W19);
-const n19Geometry = () => {
+export const n19Geometry = () => {
   const shapes = N19_SHAPES.map((sh) => {
     const s = new Shape(sh.outer.map(toN));
     sh.holes.forEach((h) => s.holes.push(new Path(h.map(toN))));
@@ -28,22 +28,22 @@ const n19Geometry = () => {
   return g;
 };
 
-type Pose = {pos: Vector3; look: Vector3; up?: Vector3; fov: number};
-const qOf = (p: Pose) => {
+export type Pose = {pos: Vector3; look: Vector3; up?: Vector3; fov: number};
+export const qOf = (p: Pose) => {
   const m = new Matrix4().lookAt(p.pos, p.look, p.up ?? new Vector3(0, 1, 0));
   return new Quaternion().setFromRotationMatrix(m);
 };
-const blend = (a: Pose, b: Pose, q: number) => ({
+export const blend = (a: Pose, b: Pose, q: number) => ({
   pos: a.pos.clone().lerp(b.pos, q), quat: qOf(a).slerp(qOf(b), q), fov: lerp(a.fov, b.fov, q),
 });
-const orbit = (theta: number, r: number, h: number, look: Vector3, fov: number): Pose =>
+export const orbit = (theta: number, r: number, h: number, look: Vector3, fov: number): Pose =>
   ({pos: new Vector3(look.x + Math.sin(theta) * r, h, look.z + Math.cos(theta) * r), look, fov});
 
 // Ancho del «19» en pantalla = el del dorsal a escala natural (871 de 1080 px) → corte por forma exacto
-const FOV_MATCH = 40;
-const D_MATCH = W19 / ((MATCH.w / 1080) * 2 * Math.tan((FOV_MATCH / 2) * Math.PI / 180) * (1080 / 1920)) + 0;
+export const FOV_MATCH = 40;
+export const D_MATCH = W19 / ((MATCH.w / 1080) * 2 * Math.tan((FOV_MATCH / 2) * Math.PI / 180) * (1080 / 1920)) + 0;
 
-const POSE = {
+export const POSE = {
   impacto: {pos: new Vector3(-2, 80, 136), look: new Vector3(-2, 13, 2), fov: 42} as Pose,
   revelado: orbit(1.15, 300, 185, new Vector3(0, 6, 0), 40),
   dorsal: {pos: new Vector3(C19.x, C19.y, FACE19 + D_MATCH), look: C19.clone(), fov: FOV_MATCH} as Pose,
@@ -86,14 +86,14 @@ const nearAt = (t: number) => (t < E.match ? lerp(1, D_MATCH - 28, prog(t, E.p6 
   : lerp(D_MATCH - 28, 1, prog(t, E.match + 0.3, E.match + 1.6)));
 
 /* ------------------------------------------------------------------ luz y cielo por fase */
-const SKY = {
+export const SKY = {
   dusk: {top: new Color('#24345e'), hor: new Color('#f2a66a'), sun: new Color('#ffc591'), sunI: 2.8, hemi: 0.9},
   night: {top: new Color('#0b1022'), hor: new Color('#7a2f3f'), sun: new Color('#ff9a6a'), sunI: 0.9, hemi: 0.45},
 };
 const RED = new Color(N19_RED);
 const CUT = new Plane(new Vector3(0, 0, -1), 1e5);   // conserva z ≤ constant
 
-const Sky: React.FC<{top: Color; hor: Color}> = ({top, hor}) => {
+export const Sky: React.FC<{top: Color; hor: Color}> = ({top, hor}) => {
   const geo = useMemo(() => {
     const g = new SphereGeometry(1400, 32, 24);
     g.setAttribute('color', new BufferAttribute(new Float32Array(g.attributes.position.count * 3), 3));
@@ -135,7 +135,7 @@ const Rig: React.FC<{t: number}> = ({t}) => {
 };
 
 /* ------------------------------------------------------------------ polvo de los impactos */
-const Dust: React.FC<{t: number; at: number; c: Vector3; w: number; seed: number}> = ({t, at, c, w, seed}) => {
+export const Dust: React.FC<{t: number; at: number; c: Vector3; w: number; seed: number}> = ({t, at, c, w, seed}) => {
   const n = 90; const d = t - at;
   const mesh = useMemo(() => new InstancedMesh(new SphereGeometry(1, 8, 6), new MeshStandardMaterial({color: '#c9a77e', roughness: 1, transparent: true}), n), []);
   const o = useMemo(() => new Object3D(), []);

@@ -1,0 +1,14 @@
+{"lines": [
+ {"id": "d01", "who": "N", "text": "Lamine cumple veinte en julio de 2027.", "say": "Lamín cumple veinte en julio de dos mil veintisiete."},
+ {"id": "d02a", "who": "N", "text": "Si el estadio no abre antes…", "say": "Si el estadio no abre antes..."},
+ {"id": "d02b", "who": "N", "text": "ya no serán diecinueve años… serán veinte.", "say": "ya no serán diecinueve años... serán veinte."},
+ {"id": "d03", "who": "N", "text": "Eres el jefe de obra, y vas justo."},
+ {"id": "d04", "who": "N", "text": "¡Decides tú!"},
+ {"id": "d05a", "who": "N", "text": "A: turnos de noche.", "say": "Opción A. Turnos de noche."},
+ {"id": "d05b", "who": "N", "text": "Llegas, pero cuesta más… y el barrio no duerme.", "say": "Llegas, pero cuesta más... y el barrio no duerme."},
+ {"id": "d06a", "who": "N", "text": "B: abrir con partes sin terminar.", "say": "Opción B. Abrir con partes sin terminar."},
+ {"id": "d06b", "who": "N", "text": "Llegas… con la cubierta a medias.", "say": "Llegas... con la cubierta a medias."},
+ {"id": "d07a", "who": "N", "text": "C: no correr y hacerlo bien.", "say": "Opción C. No correr, y hacerlo bien."},
+ {"id": "d07b", "who": "N", "text": "Lo terminas… y el contador pasa a veinte.", "say": "Lo terminas... y el contador pasa a veinte."},
+ {"id": "d08", "who": "N", "text": "¿A, B o C? Te leo en comentarios.", "say": "¿A, B, o C? Te leo en comentarios."}
+]}
