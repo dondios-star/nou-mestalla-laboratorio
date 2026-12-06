@@ -26,9 +26,14 @@ manda el usuario.
 - **Decisión**: arranca sin corte desde ese plano final y sigue el hilo de la intro (el tiempo, el «19»,
   Lamine, la espera). Estructura: puente (2–3 s) → dilema → «¡Decides tú!» con tres opciones A/B/C
   (estilo Microgame de NM02) → pregunta final («¿A, B o C?»).
-- El primero que se produce es la decisión 1 «¿Llega antes de que cumpla 20?» (`d01`). Cuando esté en la
-  rama, **copiar su estructura** (`video/src/episodes/d01/`, sus scripts `d01-*.py` y su LEEME): es la
-  plantilla de la parte de decisión. Si aún no está, montar la decisión con piezas de la intro y de NM02.
+- **Plantilla aprobada por el usuario (06-12-2026): la decisión 1** «¿Llega antes de que cumpla 20?»
+  (`D01Veinte`, `propuesta-2026-12/decisiones/d01-veinte/`). Copiar su estructura para cada idea nueva:
+  - `video/src/episodes/d01/D01.tsx`: intro en una `Sequence` de 857 frames + la decisión en otra.
+  - `Obra.tsx`: el estadio 3D de noche con cámaras por tramos (`cameraAt`) y estados por opción.
+  - `Cumple.tsx`: escena 2D con entrada y salida por un número (cortes por forma).
+  - `Ui.tsx`: subtítulos, rótulos real/simulación, tarjetas A/B/C, cierre con las tres opciones y rebobinado.
+  - `scripts/d01-guion.json`, `scripts/d01-timeline.py` (eventos a partir de palabras de la voz + sonido + mezcla).
+  - Las piezas comunes se importan de `intro/Stadium.tsx`, `intro/Portrait.tsx` y `nm02/ui.tsx` (Command, Fuse). No se modifica la intro.
 
 ## 3. Lo que el usuario ha pedido y rechazado (estilo)
 
@@ -143,3 +148,15 @@ principios de 2028 (El Español, 15-06-2026); venta del solar sin cerrar a 03-12
 | 8 · Un estadio de 2007 en 2027 | Qué cambios reales tuvo el proyecto desde 2007 |
 | 9 · ¿Qué te llevas del viejo Mestalla? | Fecha del derribo |
 | 10 · ¿Cómo se llama…? | Estado de la venta del nombre (agencia Elevate, sin patrocinador a 10-2026) |
+
+## 10. Lecciones de la decisión 1
+
+- Las cámaras del 3D tienen que estar **dentro del cuenco** del estadio (|z| < 100 a media altura, o por
+  encima de 65 m): desde fuera las gradas tapan la imagen y sale negro.
+- Los focos de noche con haces aditivos queman la imagen si la cámara está dentro del haz: usar solo
+  luces y paneles, con intensidad moderada.
+- El modelo del estadio no tiene cubierta (solo el anillo); si hace falta, se añade en la escena y se
+  explica que es una interpretación.
+- Revisar con fotogramas sueltos (`remotion still`, escala 0,25) antes del render completo, que tarda
+  unos 20–30 minutos en 4 núcleos.
+- La decisión 1 dura 63,6 s en total (intro 28,6 + decisión 35). No pasar de unos 65 s.
