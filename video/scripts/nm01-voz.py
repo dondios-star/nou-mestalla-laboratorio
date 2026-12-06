@@ -82,6 +82,8 @@ for i, t in enumerate(times):
         nxt = next((times[j][0] for j in range(i + 1, len(times)) if times[j]), prev + 0.3)
         times[i] = (prev, nxt)
 
+# Whisper estira a veces una palabra sobre el silencio previo: máximo 0,6 s por palabra
+times = [(max(a, b - 0.6, LEAD if i == 0 else 0), b) for i, (a, b) in enumerate(times)]
 words = [dict(w=w, s=round(a, 3), e=round(b, 3)) for w, (a, b) in zip(shown, times)]
 import shutil
 shutil.copy(best['path'], OUT / 'voz.wav')

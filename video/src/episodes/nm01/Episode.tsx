@@ -77,7 +77,7 @@ const Seat: React.FC<{who: string; yr: string; q: number; hl?: number}> = ({who,
   </div>
 );
 
-const fmt = (n: number) => `nº ${Math.round(n).toLocaleString('es-ES').replace(/ /g, '.')}`.replace(/(\d),(\d)/, '$1.$2');
+const fmt = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 export const NM01Prueba: React.FC = () => {
   const frame = useCurrentFrame();
@@ -85,9 +85,9 @@ export const NM01Prueba: React.FC = () => {
   // Fondo: render propio (EP45), acercamiento lento
   const push = interpolate(frame, [0, DURATION], [1.0, 1.12]);
   const title = progress(frame, 3, 15);
-  const scene2 = progress(frame, T.abuelo - 6, T.abuelo + 8);
-  const scene3 = progress(frame, T.juntos - 4, T.juntos + 8);
-  const titleOut = 1 - scene2;
+  const scene2 = progress(frame, T.abuelo - 3, T.abuelo + 7);
+  const scene3 = progress(frame, T.juntos - 9, T.juntos + 3);
+  const titleOut = 1 - progress(frame, T.abuelo - 12, T.abuelo - 3);
 
   const abuelo = progress(frame, T.abuelo, T.abuelo + 12);
   const padre = progress(frame, T.abuelo + 8, T.abuelo + 20);
@@ -115,19 +115,19 @@ export const NM01Prueba: React.FC = () => {
         <div style={{font: `700 44px/1.25 ${brand.body}`, color: '#fff', marginTop: 34, opacity: progress(frame, 18, 30)}}>Toca elegir asiento<br />en el estadio nuevo.</div>
         <div style={{marginTop: 34, opacity: regla, transform: `translateX(${(1 - regla) * -30}px)`}}>
           <span style={{background: brand.sand, color: brand.wine, font: `700 38px ${brand.body}`, padding: '12px 20px', borderRadius: 8}}>Turno = antigüedad media del grupo</span>
-          <div style={{font: `400 26px ${brand.body}`, color: '#ffffffb0', marginTop: 16}}>Regla real · 7TeleValencia, nov. 2026</div>
+          <div style={{font: `400 26px ${brand.body}`, color: '#ffffffb0', marginTop: 16}}>Regla real · Fuente: 7TeleValencia</div>
         </div>
       </div>
 
       {/* ESCENA 2 · El ejemplo */}
-      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, opacity: scene2 * (1 - scene3)}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: 1080, opacity: scene2}}>
         <div style={{position: 'absolute', left: 90, top: 250, font: `400 92px/1 ${brand.heading}`, color: '#fff'}}>SOCIO DESDE 1975<br /><span style={{color: gold}}>¿Y SI VA CON SU NIETA?</span></div>
-        <div style={{position: 'absolute', left: 50, width: 830, top: 520, display: 'flex', justifyContent: 'space-between'}}>
+        <div style={{position: 'absolute', left: 40, width: 860, top: 500, display: 'flex', justifyContent: 'space-between', transform: 'scale(1.12)', transformOrigin: '50% 0'}}>
           <Seat who="Abuelo" yr="socio 1975" q={abuelo} />
           <Seat who="Padre" yr="socio 2004" q={padre} />
           <Seat who="Nieta" yr="alta 2026" q={nieta} hl={nieta * (1 - roll * 0.6)} />
         </div>
-        <div style={{position: 'absolute', left: 90, width: 790, top: 900, opacity: card, transform: `translateY(${(1 - card) * 30}px)`}}>
+        <div style={{position: 'absolute', left: 90, width: 790, top: 940, opacity: card, transform: `translateY(${(1 - card) * 30}px)`}}>
           <div style={{background: '#000b', border: '2px solid #ffffff40', borderRadius: 24, padding: '28px 36px', color: '#fff'}}>
             <div style={{font: `700 30px ${brand.body}`, letterSpacing: 3, opacity: 0.75}}>{nieta > 0.5 ? 'TURNO DEL GRUPO' : 'TURNO DEL ABUELO SOLO'}</div>
             <div style={{display: 'flex', alignItems: 'baseline', gap: 26, marginTop: 6}}>
@@ -139,8 +139,8 @@ export const NM01Prueba: React.FC = () => {
       </div>
 
       {/* ESCENA 3 · La pregunta */}
-      <AbsoluteFill style={{background: brand.sand, opacity: scene3}}>
-        <div style={{position: 'absolute', left: 90, top: 300, width: 860, transform: `translateY(${(1 - scene3) * 40}px)`}}>
+      <AbsoluteFill style={{background: brand.sand, transform: `translateY(${(1 - scene3) * 100}%)`}}>
+        <div style={{position: 'absolute', left: 90, top: 300, width: 860, opacity: progress(frame, T.juntos - 2, T.juntos + 6)}}>
           <div style={{font: `700 34px ${brand.body}`, letterSpacing: 4, color: brand.wine}}>NOU MESTALLA · TÚ DECIDES</div>
           <div style={{font: `400 170px/0.98 ${brand.heading}`, color: brand.wine, marginTop: 22}}>¿JUNTOS<br /><span style={{color: orange}}>O MEJOR<br />SITIO?</span></div>
           <div style={{display: 'flex', gap: 24, marginTop: 50, opacity: progress(frame, T.juntos + 12, T.juntos + 24)}}>
