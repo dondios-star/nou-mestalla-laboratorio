@@ -186,5 +186,75 @@
       "imagenes_descargadas": []
     }
   ],
-  "imagenes": []
+  "imagenes": [
+    {
+      "id": "aerea-cubierta-anillo-usuario-a",
+      "tipo": "foto_real",
+      "estadio": "Nou Mestalla",
+      "fecha_toma": null,
+      "fecha_publicacion": null,
+      "fecha_consulta": "2026-12-06",
+      "url_pagina": null,
+      "url_imagen": null,
+      "autor": null,
+      "licencia": null,
+      "uso_permitido": "solo referencia para modelar; no insertar en el vídeo",
+      "ruta_local": "referencias/comunes/nou-mestalla/fotos/aerea-cubierta-anillo-usuario-a.png",
+      "sha256": "eea4eef5004189a2c1e44a42b7bfc5a39a8d7de1286e7ee0ed79d4461108c893",
+      "dimensiones": [
+        335,
+        597
+      ],
+      "episodios": [
+        "intro"
+      ],
+      "observaciones": "Aérea vertical: anillo de compresión y pilares de cubierta instalados; gradas sin butacas. Aportada por el usuario en el chat el 2026-12-06; autor y licencia desconocidos."
+    },
+    {
+      "id": "aerea-obra-usuario-b",
+      "tipo": "foto_real",
+      "estadio": "Nou Mestalla",
+      "fecha_toma": null,
+      "fecha_publicacion": null,
+      "fecha_consulta": "2026-12-06",
+      "url_pagina": null,
+      "url_imagen": null,
+      "autor": null,
+      "licencia": null,
+      "uso_permitido": "solo referencia para modelar; no insertar en el vídeo",
+      "ruta_local": "referencias/comunes/nou-mestalla/fotos/aerea-obra-usuario-b.png",
+      "sha256": "be6593359bdc52eb4ee9b4a29efc178e190727ea9f454c7a7368fac29db1b449",
+      "dimensiones": [
+        335,
+        597
+      ],
+      "episodios": [
+        "intro"
+      ],
+      "observaciones": "Aérea con dron: estructura con pilares perimetrales, césped sin instalar, grúas. Aportada por el usuario en el chat el 2026-12-06; autor y licencia desconocidos."
+    },
+    {
+      "id": "render-proyecto-final-usuario",
+      "tipo": "render",
+      "estadio": "Nou Mestalla",
+      "fecha_toma": null,
+      "fecha_publicacion": null,
+      "fecha_consulta": "2026-12-06",
+      "url_pagina": null,
+      "url_imagen": null,
+      "autor": null,
+      "licencia": null,
+      "uso_permitido": "solo referencia para modelar; no insertar en el vídeo",
+      "ruta_local": "referencias/comunes/nou-mestalla/renders/render-proyecto-final-usuario.webp",
+      "sha256": "03678966ee87d25d60cffd33c6c11c54085502034e0ee54e3ea28a8b3cfe8b51",
+      "dimensiones": [
+        1371,
+        1500
+      ],
+      "episodios": [
+        "intro"
+      ],
+      "observaciones": "Render del aspecto final: membrana blanca de cubierta, pilares blancos, fachada en bandas negras y blancas, butacas naranjas. Aportada por el usuario en el chat el 2026-12-06; autor y licencia desconocidos."
+    }
+  ]
 }
