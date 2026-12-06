@@ -1,6 +1,6 @@
 # Intro común «19 años»
 
-Composición `IntroComun` (1080 × 1920, 30 fps, 28,5 s, 857 frames). Se copia idéntica al principio de
+Composición `IntroComun` (1080 × 1920, 30 fps, 28,5 s, 857 frames). **Aprobada**: vídeo en `aprobados/00-intro-19-anos/`. Se copia idéntica al principio de
 cada vídeo de decisiones; el último plano (cámara fija sobre el estadio de noche, `ANCHOR_POSE` en
 `video/src/episodes/intro/Stadium.tsx`) es el enlace para el Microgame.
 

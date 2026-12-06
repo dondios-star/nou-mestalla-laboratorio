@@ -10,13 +10,13 @@ Háblame siempre en español.
 Vamos a hacer el vídeo de la **idea N** de `propuesta-2026-12/decisiones/GUIONES-2.md` del Nou Mestalla.
 
 Todo el material está en la rama `claude/wonderful-sagan-iktqxe`: tráela (`git fetch origin claude/wonderful-sagan-iktqxe`)
-y trabaja sobre ella en tu propia rama. No la modifiques ni la fusiones a main.
+y trabaja sobre ella en tu propia rama. Los vídeos ya aprobados están en `aprobados/` (empieza por `aprobados/LEEME.md`).
 
 Antes de nada lee, enteros: `AGENTS.md`, `propuesta-2026-12/decisiones/INSTRUCCIONES.md` (el manual, con lo
 que me ha gustado y lo que he rechazado), `GUIONES-2.md`, `propuesta-2026-12/intro/LEEME.md` y, si ya existe,
 la decisión 1 (`video/src/episodes/d01/` y `propuesta-2026-12/decisiones/d01-veinte/`), que es la plantilla.
 
-El vídeo de referencia es la intro común «19 años» (`IntroComun`, `propuesta-2026-12/intro/IntroComun_19_anos.mp4`):
+El vídeo de referencia es la intro común «19 años» (`IntroComun`, `aprobados/00-intro-19-anos/IntroComun_19_anos.mp4`):
 va idéntica al principio y la decisión sigue desde su último plano, con el «19» como hilo conductor,
 transiciones de movimiento y la misma voz.
 
@@ -28,5 +28,7 @@ Cómo quiero que trabajes:
    confirmar y cualquier decisión. No empieces a producir hasta que te diga «procede».
 3. Produce el vídeo (intro + decisión, unos 60 s), haz las comprobaciones del manual, mándamelo por aquí
    con la hoja de transiciones y haz commit y push en tu rama.
+4. Cuando te diga que lo apruebo, añádelo a `aprobados/` como dice el manual y súbelo también a la rama
+   `claude/wonderful-sagan-iktqxe` (te doy permiso para eso; nunca a main). Sin mi aprobación no entra nada en `aprobados/`.
 
 ---- FIN ----

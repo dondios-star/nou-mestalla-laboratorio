@@ -30,4 +30,4 @@ No versionar node_modules, cachés, secretos ni exportaciones pesadas. Conservar
 
 ## Vídeos de decisión (intro «19 años» + decisión)
 
-El manual está en `propuesta-2026-12/decisiones/INSTRUCCIONES.md`: hablar siempre en español, pedir al usuario todo lo necesario (imágenes con su prompt para ChatGPT, datos y decisiones) antes de producir, y reutilizar la intro `IntroComun` como referencia.
+El manual está en `propuesta-2026-12/decisiones/INSTRUCCIONES.md`: hablar siempre en español, pedir al usuario todo lo necesario (imágenes con su prompt para ChatGPT, datos y decisiones) antes de producir, y reutilizar la intro `IntroComun` como referencia. Los vídeos aprobados están en `aprobados/` (rama base `claude/wonderful-sagan-iktqxe`); solo entran con aprobación expresa del usuario.

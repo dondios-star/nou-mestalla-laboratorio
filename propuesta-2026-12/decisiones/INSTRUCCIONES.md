@@ -27,7 +27,7 @@ manda el usuario.
   Lamine, la espera). Estructura: puente (2–3 s) → dilema → «¡Decides tú!» con tres opciones A/B/C
   (estilo Microgame de NM02) → pregunta final («¿A, B o C?»).
 - **Plantilla aprobada por el usuario (06-12-2026): la decisión 1** «¿Llega antes de que cumpla 20?»
-  (`D01Veinte`, `propuesta-2026-12/decisiones/d01-veinte/`). Copiar su estructura para cada idea nueva:
+  (`D01Veinte`, vídeo en `aprobados/d01-veinte/`, documentación en `propuesta-2026-12/decisiones/d01-veinte/`). Copiar su estructura para cada idea nueva:
   - `video/src/episodes/d01/D01.tsx`: intro en una `Sequence` de 857 frames + la decisión en otra.
   - `Obra.tsx`: el estadio 3D de noche con cámaras por tramos (`cameraAt`) y estados por opción.
   - `Cumple.tsx`: escena 2D con entrada y salida por un número (cortes por forma).
@@ -110,7 +110,8 @@ mirando sobre todo los cortes por forma y que nada tape los subtítulos.
 | Código | `video/src/episodes/dNN/` |
 | Imágenes, voz, mezcla | `video/public/assets/dNN/` (+ `ORIGEN.md` de cada imagen) |
 | Guion, prompts, fuentes, LEEME | `propuesta-2026-12/decisiones/dNN-<nombre>/` |
-| Entrega | `propuesta-2026-12/decisiones/dNN-<nombre>/<Nombre>.mp4` + `hoja.png` + `transiciones.png` |
+| Entrega (antes de aprobar) | `video/out/dNN/` (no se versiona) y se manda por el chat |
+| Vídeo aprobado | `aprobados/dNN-<nombre>/` con el MP4, `hoja.png`, `transiciones.png` y `FICHA.md` |
 
 Número de cada idea: la del apartado en `GUIONES-2.md` (2 → `d02`, …, 10 → `d10`). No versionar
 `node_modules`, `build`, `out/`, cachés ni entornos de Python. Commits en la rama del chat, con push.
@@ -160,3 +161,23 @@ principios de 2028 (El Español, 15-06-2026); venta del solar sin cerrar a 03-12
 - Revisar con fotogramas sueltos (`remotion still`, escala 0,25) antes del render completo, que tarda
   unos 20–30 minutos en 4 núcleos.
 - La decisión 1 dura 63,6 s en total (intro 28,6 + decisión 35). No pasar de unos 65 s.
+
+## 11. Vídeos aprobados (`aprobados/`)
+
+- Es el sitio común de todos los chats. Se acumula en la rama base **`claude/wonderful-sagan-iktqxe`**.
+- Solo entra un vídeo cuando el usuario dice expresamente que lo aprueba. Hasta entonces se queda en `video/out/`.
+- Al aprobarse:
+  1. Crear `aprobados/dNN-<nombre>/` con el MP4 final, `hoja.png`, `transiciones.png` y `FICHA.md` (fecha y frase
+     de aprobación, composición, duración, rutas del código y de la documentación, qué se comprobó).
+  2. Añadir su fila a la tabla de `aprobados/LEEME.md`.
+  3. Commit en la rama del chat y llevarlo a la base:
+     ```bash
+     git fetch origin claude/wonderful-sagan-iktqxe && git merge --no-edit FETCH_HEAD
+     git push origin HEAD:claude/wonderful-sagan-iktqxe
+     ```
+     El usuario da permiso para ese push en el prompt. Si hay conflicto, solo puede estar en la tabla de
+     `aprobados/LEEME.md` o en `video/src/index.tsx`: conservar las filas y composiciones de ambos lados.
+     Nunca `--force`, nunca a `main`.
+- Un vídeo aprobado no se vuelve a renderizar ni se cambia sin que el usuario lo pida. Si se corrige, se
+  sustituye el MP4 y se anota en su `FICHA.md`.
+- Cada MP4 pesa 15–35 MB; GitHub rechaza archivos de más de 100 MB.

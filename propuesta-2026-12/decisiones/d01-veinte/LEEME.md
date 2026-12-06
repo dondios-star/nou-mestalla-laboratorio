@@ -1,6 +1,6 @@
 # Decisión 1 «¿Llega antes de que cumpla 20?»
 
-Composición `D01Veinte` (1080 × 1920, 30 fps): intro común `IntroComun` idéntica (857 frames) + decisión.
+Composición `D01Veinte` (1080 × 1920, 30 fps; **aprobada**, vídeo en `aprobados/d01-veinte/`): intro común `IntroComun` idéntica (857 frames) + decisión.
 Código en `video/src/episodes/d01/`, assets en `video/public/assets/d01/`. Es la **plantilla** de las demás decisiones.
 
 ## Hilo del número
