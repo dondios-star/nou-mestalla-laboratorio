@@ -1,0 +1,29 @@
+{
+  "_nota": "Guion de NM02 «La carrera» (estilo Microgame Frenzy, Lemo-Opuscar). who: N = narrador, H = presentadora (grita las órdenes). cut: recortar el clip tras la primera palabra (órdenes de una palabra).",
+  "lines": [
+    {"id": "n01", "who": "N", "text": "Lamine Yamal nació en julio de 2007.", "say": "Lamine Yamal nació en julio de dos mil siete."},
+    {"id": "n02", "who": "N", "text": "Ese mismo verano empezó a construirse el Nou Mestalla."},
+    {"id": "n03", "who": "N", "text": "Yamal ya es campeón de Europa."},
+    {"id": "n04", "who": "N", "text": "El estadio todavía no ha jugado un partido."},
+    {"id": "h01", "who": "H", "text": "¡Dirige el Nou Mestalla!"},
+    {"id": "n05", "who": "N", "text": "Cuatro decisiones, cinco segundos cada una y tres bufandas de paciencia."},
+    {"id": "c01", "who": "H", "text": "¡Financia!", "say": "¡Financia, ya!", "cut": true},
+    {"id": "n06", "who": "N", "text": "Para pagarlo, cuentas con vender el viejo Mestalla. Pero la venta no está cerrada."},
+    {"id": "n07", "who": "N", "text": "¿Toda la obra, una fase o esperar?"},
+    {"id": "n08", "who": "N", "text": "El club contrató la construcción y arrancó. La venta no llegó y en 2009 la obra se paró.", "say": "El club contrató la construcción y arrancó. La venta no llegó, y en dos mil nueve la obra se paró."},
+    {"id": "c02", "who": "H", "text": "¡Frena!", "say": "¡Frena, ya!", "cut": true},
+    {"id": "n09", "who": "N", "text": "Sin venta no hay dinero, y el hormigón se queda a la intemperie."},
+    {"id": "n10", "who": "N", "text": "¿Paras y proteges, sigues con más deuda o lo haces más pequeño?"},
+    {"id": "n11", "who": "N", "text": "La obra se quedó parada dieciséis años."},
+    {"id": "h02", "who": "H", "text": "¡Más rápido!"},
+    {"id": "c03", "who": "H", "text": "¡Revisa!", "say": "¡Revisa, ya!", "cut": true},
+    {"id": "n12", "who": "N", "text": "Enero de 2025. Vuelven las grúas, pero lo construido lleva años esperando.", "say": "Enero de dos mil veinticinco. Vuelven las grúas, pero lo construido lleva años esperando."},
+    {"id": "n13", "who": "N", "text": "¿Revisas todo, avanzas por zonas o cambias las instalaciones?"},
+    {"id": "n14", "who": "N", "text": "Las obras se reanudaron el 10 de enero de 2025.", "say": "Las obras se reanudaron el diez de enero de dos mil veinticinco."},
+    {"id": "c04", "who": "H", "text": "¡Abre!", "say": "¡Abre, ya!", "cut": true},
+    {"id": "n15", "who": "N", "text": "Verano de 2027. Última bufanda. ¿Cuándo prometes el primer partido?", "say": "Verano de dos mil veintisiete. Última bufanda. ¿Cuándo prometes el primer partido?"},
+    {"id": "n16", "who": "N", "text": "¿Fecha cerrada ya, una ventana que confirmas con pruebas o partidos de prueba antes del estreno?"},
+    {"id": "n17", "who": "N", "text": "Esta la decides tú. Comenta A, B o C."},
+    {"id": "n18", "who": "N", "text": "En el verano del estreno, Yamal cumple veinte años."}
+  ]
+}
