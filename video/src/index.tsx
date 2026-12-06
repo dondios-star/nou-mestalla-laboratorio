@@ -3,6 +3,7 @@ import {Composition, registerRoot} from 'remotion';
 import {TechnicalCheck} from './validation/TechnicalCheck';
 import {NM01Prueba, DURATION, FPS} from './episodes/nm01/Episode';
 import {NM02LaCarrera, DURATION as NM02_DURATION, FPS as NM02_FPS} from './episodes/nm02/Episode';
+import {IntroComun, DURATION as INTRO_DURATION, FPS as INTRO_FPS} from './episodes/intro/Intro';
 import {fontsReady} from './shared/brand/fonts';
 import {nm02FontsReady} from './episodes/nm02/fonts';
 
@@ -14,5 +15,6 @@ const Root = () => <>
   <Composition id="NM01Prueba15" component={NM01Prueba}
     width={1080} height={1920} fps={FPS} durationInFrames={DURATION}/>
   <Composition id="NM02LaCarrera" component={NM02LaCarrera} width={1080} height={1920} fps={NM02_FPS} durationInFrames={NM02_DURATION}/>
+  <Composition id="IntroComun" component={IntroComun} width={1080} height={1920} fps={INTRO_FPS} durationInFrames={INTRO_DURATION}/>
 </>;
 registerRoot(Root);

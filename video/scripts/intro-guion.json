@@ -1,0 +1,66 @@
+{
+ "_nota": "Intro común «19 años» (se reutiliza en todos los vídeos de decisiones). N = narrador.",
+ "lines": [
+  {
+   "id": "i01",
+   "who": "N",
+   "text": "Diecinueve años.",
+   "speeds": [
+    0.92,
+    0.98
+   ]
+  },
+  {
+   "id": "i02",
+   "who": "N",
+   "text": "Es lo que lleva el Nou Mestalla, el nuevo estadio del Valencia, sin terminarse."
+  },
+  {
+   "id": "i03",
+   "who": "N",
+   "text": "Todo empezó en junio de 2007, con el contrato para construirlo.",
+   "say": "Todo empezó en junio de dos mil siete, con el contrato para construirlo."
+  },
+  {
+   "id": "i04",
+   "who": "N",
+   "text": "Un mes después nacía Lamine Yamal."
+  },
+  {
+   "id": "i05a",
+   "who": "N",
+   "text": "Hoy tiene diecinueve años, es campeón de Europa…",
+   "say": "Hoy tiene diecinueve años, es campeón de Europa."
+  },
+  {
+   "id": "i05b",
+   "who": "N",
+   "text": "y campeón del mundo.",
+   "say": "Y campeón del mundo.",
+   "speeds": [
+    0.95,
+    1.0
+   ]
+  },
+  {
+   "id": "i06a",
+   "who": "N",
+   "text": "Y el estadio…",
+   "say": "Y el estadio.",
+   "speeds": [
+    0.95,
+    1.0
+   ]
+  },
+  {
+   "id": "i06b",
+   "who": "N",
+   "text": "todavía no ha jugado ni un partido.",
+   "say": "Todavía no ha jugado ni un partido.",
+   "speeds": [
+    0.98,
+    1.03
+   ]
+  }
+ ]
+}
