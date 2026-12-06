@@ -48,7 +48,7 @@ const Stamp: React.FC<{t: number}> = ({t}) => {
   return (
     <div style={{position: 'absolute', left: 0, right: 0, top: 1440, zIndex: 4, display: 'flex', justifyContent: 'center', opacity: o}}>
       <div style={{transform: `rotate(-7deg) scale(${s})`, border: '12px solid rgba(200,16,46,0.92)', padding: '6px 40px', borderRadius: 10,
-        font: '400 150px/1 Anton', color: 'rgba(200,16,46,0.92)', background: 'rgba(246,241,230,0.10)', letterSpacing: 4,
+        font: '400 150px/1 Anton', color: 'rgba(200,16,46,0.92)', background: 'rgba(246,241,230,0.9)', letterSpacing: 4,
         boxShadow: '0 10px 30px rgba(0,0,0,0.35)', textShadow: '0 2px 0 rgba(0,0,0,0.15)'}}>VERANO 2007</div>
     </div>
   );

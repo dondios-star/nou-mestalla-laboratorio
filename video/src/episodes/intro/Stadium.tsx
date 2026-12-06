@@ -3,7 +3,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {
   BackSide, BufferAttribute, Color, ExtrudeGeometry, Fog, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial,
-  Object3D, PCFSoftShadowMap, Path, PerspectiveCamera, Quaternion, Shape, SphereGeometry, Vector2, Vector3,
+  Object3D, PCFSoftShadowMap, Path, Plane, PerspectiveCamera, Quaternion, Shape, SphereGeometry, Vector2, Vector3,
 } from 'three';
 import {MATCH, N19_ASPECT, N19_GOLD, N19_RED, N19_SHAPES} from './numero';
 import {useGLB} from './assets';
@@ -91,6 +91,7 @@ const SKY = {
   night: {top: new Color('#0b1022'), hor: new Color('#7a2f3f'), sun: new Color('#ff9a6a'), sunI: 0.9, hemi: 0.45},
 };
 const RED = new Color(N19_RED);
+const CUT = new Plane(new Vector3(0, 0, -1), 1e5);   // conserva z ≤ constant
 
 const Sky: React.FC<{top: Color; hor: Color}> = ({top, hor}) => {
   const geo = useMemo(() => {
@@ -109,11 +110,15 @@ const Sky: React.FC<{top: Color; hor: Color}> = ({top, hor}) => {
 };
 
 const Rig: React.FC<{t: number}> = ({t}) => {
-  const {camera, scene} = useThree();
+  const {camera, scene, gl} = useThree();
   useLayoutEffect(() => {
     const c = cameraAt(t);
     camera.position.copy(c.pos); camera.quaternion.copy(c.quat);
-    (camera as PerspectiveCamera).fov = c.fov; (camera as PerspectiveCamera).near = nearAt(t); (camera as PerspectiveCamera).far = 4000;
+    (camera as PerspectiveCamera).fov = c.fov; (camera as PerspectiveCamera).near = nearAt(t);
+    // en la bajada hacia el «19» se corta la mitad delantera del estadio (cubierta, gradas, fachada) para que nada cruce
+    // por delante del número; el suelo y el cielo no se cortan
+    gl.localClippingEnabled = true;
+    CUT.constant = t >= E.push0 && t < E.match ? lerp(150, FACE19 + 22, prog(t, E.push0, E.p6 - 0.35)) : 1e5; (camera as PerspectiveCamera).far = 4000;
     camera.updateProjectionMatrix();
     // corte por forma: niebla roja (la camiseta) que se retira y deja ver el estadio
     if (t >= E.match) {
@@ -125,7 +130,7 @@ const Rig: React.FC<{t: number}> = ({t}) => {
       const q = prog(t, E.p6 - 0.7, E.p6 - 0.08);
       scene.fog = new Fog(SKY.dusk.hor.clone().lerp(RED, q), lerp(700, D_MATCH + 4, q), lerp(2800, D_MATCH + 12, q));
     }
-  }, [t, camera, scene]);
+  }, [t, camera, scene, gl]);
   return null;
 };
 
@@ -160,6 +165,10 @@ const World: React.FC<{t: number}> = ({t}) => {
       if (m.isMesh) {
         const big = /ciudad|plaza|calles|arboles/.test(m.name);
         m.castShadow = !big || /ciudad/.test(m.name); m.receiveShadow = true;
+        if (!/ciudad|calles|arboles/.test(m.name)) {
+          const mats = Array.isArray(m.material) ? m.material : [m.material];
+          mats.forEach((mt) => {mt.clippingPlanes = [CUT]; mt.clipShadows = true;});
+        }
       }
     });
     return s;
