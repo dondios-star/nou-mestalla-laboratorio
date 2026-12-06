@@ -37,17 +37,17 @@ ev['A'] = t + 0.3; t = say('d05a', ev['A'])
 ev['luces'] = ev['A'] + word('d05a', 'turnos')
 ev['d05b'] = t + 0.2; t = say('d05b', ev['d05b'])
 ev['barrio'] = ev['d05b'] + word('d05b', 'barrio')
-ev['B'] = t + 0.4; t = say('d06a', ev['B'])
+ev['B'] = t + 0.25; t = say('d06a', ev['B'])
 ev['d06b'] = t + 0.2; t = say('d06b', ev['d06b'])
 ev['cubierta'] = ev['d06b'] + word('d06b', 'cubierta')
-ev['C'] = t + 0.4; t = say('d07a', ev['C'])
+ev['C'] = t + 0.25; t = say('d07a', ev['C'])
 ev['d07b'] = t + 0.2; t = say('d07b', ev['d07b'])
 ev['golpe'] = ev['d07b'] + word('d07b', 'veinte') + 0.15
 ev['cae'] = ev['golpe'] - 0.55                          # cae a plomo y hunde el «19»
 ev['fuse1'] = ev['golpe'] + 0.9
 ev['rew0'] = ev['fuse1'] + 0.1; ev['rew1'] = ev['rew0'] + 0.9   # rebobinado: aún no ha pasado nada
 ev['d08'] = ev['rew1'] + 0.1; t = say('d08', ev['d08'])
-DUR = round(t + 1.6, 3); ev['end'] = DUR
+DUR = round(t + 1.3, 3); ev['end'] = DUR
 
 tl = dict(duration=DUR, events={k: round(v, 3) for k, v in ev.items()}, voice=voice)
 (ROOT / 'src/episodes/d01/timeline.generated.ts').write_text(

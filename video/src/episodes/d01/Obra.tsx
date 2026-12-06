@@ -2,8 +2,8 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {
-  AdditiveBlending, BufferGeometry, Color, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Fog, Mesh, MeshStandardMaterial,
-  PCFSoftShadowMap, Path, PerspectiveCamera, Plane, Quaternion, Shape, Vector2, Vector3,
+  BufferGeometry, Color, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Fog, Mesh, MeshStandardMaterial,
+  PCFSoftShadowMap, Path, PerspectiveCamera, Plane, Shape, Vector2, Vector3,
 } from 'three';
 import {useGLB} from '../intro/assets';
 import {N19_GOLD, N19_RED} from '../intro/numero';
@@ -187,7 +187,7 @@ const World: React.FC<{t: number}> = ({t}) => {
   return (
     <>
       <Sky top={ph.top} hor={ph.hor} />
-      <hemisphereLight args={[ph.top.clone().lerp(new Color('#ffffff'), 0.5), new Color('#6b5a4a'), ph.hemi + lights * 0.5]} />
+      <hemisphereLight args={[ph.top.clone().lerp(new Color('#ffffff'), 0.5), new Color('#6b5a4a'), ph.hemi + lights * 0.25]} />
       <directionalLight position={[-260, 190, 230]} color={ph.sun} intensity={ph.sunI} castShadow
         shadow-mapSize={[2048, 2048]} shadow-camera-left={-170} shadow-camera-right={170} shadow-camera-top={170}
         shadow-camera-bottom={-170} shadow-camera-near={10} shadow-camera-far={900} shadow-bias={-0.0004} shadow-normalBias={0.6} />
@@ -195,7 +195,7 @@ const World: React.FC<{t: number}> = ({t}) => {
       {/* luz cálida de las velas que se apaga tras el corte */}
       {t >= E.m2 && <pointLight position={[HOOK.x, Y20 + H20 / 2, 40]} color="#ffb060" intensity={3e4 * (1 - prog(t, E.m2, E.m2 + 2))} distance={200} decay={2} />}
       {lights > 0 && FLOODS.map((p, i) => (
-        <spotLight key={i} position={p.toArray()} target-position={[0, 0, 0]} color="#eef3ff" intensity={7e4 * lights} distance={420}
+        <spotLight key={i} position={p.toArray()} target-position={[0, 0, 0]} color="#eef3ff" intensity={1.4e4 * lights} distance={420}
           angle={0.62} penumbra={0.5} decay={2} />
       ))}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]} receiveShadow>
@@ -220,16 +220,10 @@ const World: React.FC<{t: number}> = ({t}) => {
         </>
       )}
       {lights > 0 && FLOODS.map((p, i) => {
-        // panel del foco y su haz (aditivo) hacia el campo
-        const dir = p.clone().multiplyScalar(-1).normalize(); const len = 150;
-        const mid = p.clone().add(dir.clone().multiplyScalar(len / 2));
-        return (
+        // panel del foco
+                return (
           <group key={`f${i}`}>
             <mesh position={p.toArray()}><boxGeometry args={[7, 5, 7]} /><meshBasicMaterial color={new Color('#ffffff').multiplyScalar(lights)} /></mesh>
-            <mesh position={mid.toArray()} quaternion={new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir.clone().negate())}>
-              <coneGeometry args={[38, len, 24, 1, true]} />
-              <meshBasicMaterial color="#dfe8ff" transparent opacity={0.07 * lights} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-            </mesh>
           </group>
         );
       })}
@@ -237,7 +231,7 @@ const World: React.FC<{t: number}> = ({t}) => {
         <>
           <mesh geometry={ROOF_ALL}><meshBasicMaterial color="#ffc928" wireframe transparent opacity={0.6 * roof} /></mesh>
           <mesh geometry={ROOF_HALF} scale={[1, 1, 1]} position={[0, (1 - roof) * 40, 0]} castShadow>
-            <meshStandardMaterial color="#f4efe6" emissive="#8a8070" roughness={0.6} side={DoubleSide} transparent opacity={roof} />
+            <meshBasicMaterial color="#e9dcc5" side={DoubleSide} transparent opacity={roof} />
           </mesh>
         </>
       )}

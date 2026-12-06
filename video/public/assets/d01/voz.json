@@ -1,0 +1,507 @@
+{
+ "d01": {
+  "who": "N",
+  "text": "Lamine cumple veinte en julio de 2027.",
+  "dur": 3.056,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Lamine cumple 20 en julio de 2027.",
+  "words": [
+   {
+    "w": "Lamine",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "w": "cumple",
+    "s": 0.36,
+    "e": 0.82
+   },
+   {
+    "w": "veinte",
+    "s": 0.82,
+    "e": 1.06
+   },
+   {
+    "w": "en",
+    "s": 1.06,
+    "e": 1.28
+   },
+   {
+    "w": "julio",
+    "s": 1.28,
+    "e": 1.66
+   },
+   {
+    "w": "de",
+    "s": 1.66,
+    "e": 1.74
+   },
+   {
+    "w": "2027.",
+    "s": 2.04,
+    "e": 2.64
+   }
+  ]
+ },
+ "d02a": {
+  "who": "N",
+  "text": "Si el estadio no abre antes…",
+  "dur": 1.945,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Si el estadio no abre antes...",
+  "words": [
+   {
+    "w": "Si",
+    "s": 0.0,
+    "e": 0.4
+   },
+   {
+    "w": "el",
+    "s": 0.4,
+    "e": 0.48
+   },
+   {
+    "w": "estadio",
+    "s": 0.48,
+    "e": 0.88
+   },
+   {
+    "w": "no",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "w": "abre",
+    "s": 1.04,
+    "e": 1.24
+   },
+   {
+    "w": "antes…",
+    "s": 1.26,
+    "e": 1.86
+   }
+  ]
+ },
+ "d02b": {
+  "who": "N",
+  "text": "ya no serán diecinueve años… serán veinte.",
+  "dur": 2.823,
+  "take": 1,
+  "score": 1.0,
+  "heard": "Ya no serán 19, años serán 20.",
+  "words": [
+   {
+    "w": "ya",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "no",
+    "s": 0.2,
+    "e": 0.34
+   },
+   {
+    "w": "serán",
+    "s": 0.34,
+    "e": 0.66
+   },
+   {
+    "w": "diecinueve",
+    "s": 0.66,
+    "e": 1.08
+   },
+   {
+    "w": "años…",
+    "s": 1.46,
+    "e": 1.8
+   },
+   {
+    "w": "serán",
+    "s": 1.8,
+    "e": 2.36
+   },
+   {
+    "w": "veinte.",
+    "s": 2.36,
+    "e": 2.54
+   }
+  ]
+ },
+ "d03": {
+  "who": "N",
+  "text": "Eres el jefe de obra, y vas justo.",
+  "dur": 2.078,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Eres el jefe de obra y vas justo.",
+  "words": [
+   {
+    "w": "Eres",
+    "s": 0.0,
+    "e": 0.28
+   },
+   {
+    "w": "el",
+    "s": 0.28,
+    "e": 0.44
+   },
+   {
+    "w": "jefe",
+    "s": 0.44,
+    "e": 0.72
+   },
+   {
+    "w": "de",
+    "s": 0.72,
+    "e": 0.84
+   },
+   {
+    "w": "obra,",
+    "s": 0.84,
+    "e": 1.08
+   },
+   {
+    "w": "y",
+    "s": 1.08,
+    "e": 1.38
+   },
+   {
+    "w": "vas",
+    "s": 1.38,
+    "e": 1.54
+   },
+   {
+    "w": "justo.",
+    "s": 1.54,
+    "e": 1.78
+   }
+  ]
+ },
+ "d04": {
+  "who": "N",
+  "text": "¡Decides tú!",
+  "dur": 1.546,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Decides tú.",
+  "words": [
+   {
+    "w": "¡Decides",
+    "s": 0.02,
+    "e": 0.62
+   },
+   {
+    "w": "tú!",
+    "s": 0.62,
+    "e": 0.88
+   }
+  ]
+ },
+ "d05a": {
+  "who": "N",
+  "text": "A: turnos de noche.",
+  "dur": 1.899,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Opción A, turnos de noche.",
+  "words": [
+   {
+    "w": "A:",
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "w": "turnos",
+    "s": 0.46,
+    "e": 0.74
+   },
+   {
+    "w": "de",
+    "s": 1.26,
+    "e": 1.36
+   },
+   {
+    "w": "noche.",
+    "s": 1.36,
+    "e": 1.58
+   }
+  ]
+ },
+ "d05b": {
+  "who": "N",
+  "text": "Llegas, pero cuesta más… y el barrio no duerme.",
+  "dur": 3.059,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Llegas pero cuesta más y el barrio no duerme.",
+  "words": [
+   {
+    "w": "Llegas,",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "pero",
+    "s": 0.44,
+    "e": 0.62
+   },
+   {
+    "w": "cuesta",
+    "s": 0.62,
+    "e": 1.02
+   },
+   {
+    "w": "más…",
+    "s": 1.02,
+    "e": 1.32
+   },
+   {
+    "w": "y",
+    "s": 1.32,
+    "e": 1.9
+   },
+   {
+    "w": "el",
+    "s": 1.9,
+    "e": 2.06
+   },
+   {
+    "w": "barrio",
+    "s": 2.06,
+    "e": 2.4
+   },
+   {
+    "w": "no",
+    "s": 2.4,
+    "e": 2.52
+   },
+   {
+    "w": "duerme.",
+    "s": 2.52,
+    "e": 2.9
+   }
+  ]
+ },
+ "d06a": {
+  "who": "N",
+  "text": "B: abrir con partes sin terminar.",
+  "dur": 2.623,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Opción B, abrir con partes sin terminar.",
+  "words": [
+   {
+    "w": "B:",
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "w": "abrir",
+    "s": 0.38,
+    "e": 0.6
+   },
+   {
+    "w": "con",
+    "s": 1.0,
+    "e": 1.2
+   },
+   {
+    "w": "partes",
+    "s": 1.4,
+    "e": 1.82
+   },
+   {
+    "w": "sin",
+    "s": 1.82,
+    "e": 2.02
+   },
+   {
+    "w": "terminar.",
+    "s": 2.02,
+    "e": 2.38
+   }
+  ]
+ },
+ "d06b": {
+  "who": "N",
+  "text": "Llegas… con la cubierta a medias.",
+  "dur": 2.13,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Llegas con la cubierta a medias.",
+  "words": [
+   {
+    "w": "Llegas…",
+    "s": 0.0,
+    "e": 0.5
+   },
+   {
+    "w": "con",
+    "s": 0.5,
+    "e": 0.68
+   },
+   {
+    "w": "la",
+    "s": 0.68,
+    "e": 0.8
+   },
+   {
+    "w": "cubierta",
+    "s": 0.8,
+    "e": 1.34
+   },
+   {
+    "w": "a",
+    "s": 1.34,
+    "e": 1.46
+   },
+   {
+    "w": "medias.",
+    "s": 1.46,
+    "e": 1.88
+   }
+  ]
+ },
+ "d07a": {
+  "who": "N",
+  "text": "C: no correr y hacerlo bien.",
+  "dur": 2.242,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Opción C, no correr y hacerlo bien.",
+  "words": [
+   {
+    "w": "C:",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "no",
+    "s": 0.44,
+    "e": 0.76
+   },
+   {
+    "w": "correr",
+    "s": 0.98,
+    "e": 1.06
+   },
+   {
+    "w": "y",
+    "s": 1.34,
+    "e": 1.56
+   },
+   {
+    "w": "hacerlo",
+    "s": 1.56,
+    "e": 1.84
+   },
+   {
+    "w": "bien.",
+    "s": 1.84,
+    "e": 2.08
+   }
+  ]
+ },
+ "d07b": {
+  "who": "N",
+  "text": "Lo terminas… y el contador pasa a veinte.",
+  "dur": 2.7,
+  "take": 0,
+  "score": 0.933,
+  "heard": "Lo terminas y el contador pasa 20.",
+  "words": [
+   {
+    "w": "Lo",
+    "s": 0.0,
+    "e": 0.14
+   },
+   {
+    "w": "terminas…",
+    "s": 0.16,
+    "e": 0.76
+   },
+   {
+    "w": "y",
+    "s": 0.76,
+    "e": 1.0
+   },
+   {
+    "w": "el",
+    "s": 1.0,
+    "e": 1.1
+   },
+   {
+    "w": "contador",
+    "s": 1.0,
+    "e": 1.1
+   },
+   {
+    "w": "pasa",
+    "s": 1.1,
+    "e": 1.54
+   },
+   {
+    "w": "a",
+    "s": 1.54,
+    "e": 1.8
+   },
+   {
+    "w": "veinte.",
+    "s": 1.8,
+    "e": 2.14
+   }
+  ]
+ },
+ "d08": {
+  "who": "N",
+  "text": "¿A, B o C? Te leo en comentarios.",
+  "dur": 2.004,
+  "take": 2,
+  "score": 0.875,
+  "heard": "A -B -O -C. Te leo en comentario.",
+  "words": [
+   {
+    "w": "¿A,",
+    "s": 0.0,
+    "e": 0.22
+   },
+   {
+    "w": "B",
+    "s": 0.22,
+    "e": 0.52
+   },
+   {
+    "w": "o",
+    "s": 0.52,
+    "e": 0.62
+   },
+   {
+    "w": "C?",
+    "s": 0.62,
+    "e": 0.84
+   },
+   {
+    "w": "Te",
+    "s": 1.18,
+    "e": 1.26
+   },
+   {
+    "w": "leo",
+    "s": 1.26,
+    "e": 1.52
+   },
+   {
+    "w": "en",
+    "s": 1.52,
+    "e": 1.64
+   },
+   {
+    "w": "comentarios.",
+    "s": 1.64,
+    "e": 1.98
+   }
+  ]
+ }
+}

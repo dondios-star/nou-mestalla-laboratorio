@@ -112,7 +112,7 @@ export const Rewind: React.FC<{t: number}> = ({t}) => {
   return (
     <div style={{position: 'absolute', inset: 0, zIndex: 25, opacity: o}}>
       <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.07) 0 3px, transparent 3px 9px)'}} />
-      <div style={{position: 'absolute', left: 70, top: 120, font: `400 120px ${F.vt}`, color: '#fff', textShadow: '4px 4px 0 #000'}}>◀◀ REBOBINA</div>
+      <div style={{position: 'absolute', left: 0, right: 0, textAlign: 'center', top: 820, font: `400 140px ${F.vt}`, color: '#fff', textShadow: '4px 4px 0 #000'}}>◀◀ REBOBINA</div>
     </div>
   );
 };
