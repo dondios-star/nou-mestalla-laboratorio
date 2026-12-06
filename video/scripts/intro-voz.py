@@ -53,7 +53,7 @@ for ln in guion:
         torch.manual_seed(19 + k)
         a = m.generate(text=say, language='es', ref_audio=REF, ref_text=REF_TXT, num_step=32, speed=ln.get('speed', 1.0))
         s = recorta(np.asarray(a[0].detach().cpu() if hasattr(a[0], 'detach') else a[0], np.float32).squeeze())
-        segs, _ = asr.transcribe(a16(s), language='es', word_timestamps=True)
+        segs, _ = asr.transcribe(a16(s), language='es', word_timestamps=True, initial_prompt='Lamine Yamal, Nou Mestalla.')
         words = [w for seg in segs for w in seg.words]
         score = difflib.SequenceMatcher(None, norm(say), norm(' '.join(w.word for w in words))).ratio()
         print(f"  {ln['id']} toma {k}: {score:.2f} {len(s) / SR:.2f}s «{' '.join(w.word.strip() for w in words)}»", flush=True)

@@ -2,318 +2,328 @@
  "i01": {
   "who": "N",
   "text": "Diecinueve años.",
-  "dur": 1.361,
-  "speed": 0.92,
+  "dur": 1.43,
+  "take": 0,
   "score": 1.0,
   "heard": "Diecinueve años.",
   "words": [
    {
     "w": "Diecinueve",
-    "s": 0.14,
-    "e": 0.74
+    "s": 0.08,
+    "e": 0.68
    },
    {
     "w": "años.",
-    "s": 0.74,
-    "e": 1.02
+    "s": 0.68,
+    "e": 0.92
    }
   ]
  },
  "i02": {
   "who": "N",
-  "text": "Es lo que lleva el Nou Mestalla, el nuevo estadio del Valencia, sin terminarse.",
-  "dur": 4.134,
-  "speed": 1.13,
-  "score": 0.929,
-  "heard": "Es lo que lleva el No -Mestalla, el nuevo estadio del Valencia, sin terminarse.",
+  "text": "Es lo que lleva el Nou Mestalla, el estadio del Valencia, sin terminarse.",
+  "dur": 4.734,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Es lo que lleva el Nou Mestalla, el Estadio del Valencia, sin terminarse.",
   "words": [
    {
     "w": "Es",
     "s": 0.0,
-    "e": 0.08
+    "e": 0.28
    },
    {
     "w": "lo",
-    "s": 0.08,
-    "e": 0.18
+    "s": 0.28,
+    "e": 0.4
    },
    {
     "w": "que",
-    "s": 0.18,
-    "e": 0.3
+    "s": 0.4,
+    "e": 0.52
    },
    {
     "w": "lleva",
-    "s": 0.3,
-    "e": 0.56
+    "s": 0.52,
+    "e": 0.76
    },
    {
     "w": "el",
-    "s": 0.56,
-    "e": 0.72
+    "s": 0.76,
+    "e": 0.92
    },
    {
     "w": "Nou",
-    "s": 0.72,
-    "e": 0.86
+    "s": 0.92,
+    "e": 1.08
    },
    {
     "w": "Mestalla,",
-    "s": 0.86,
-    "e": 1.4
+    "s": 1.08,
+    "e": 1.6
    },
    {
     "w": "el",
-    "s": 1.7,
-    "e": 1.82
-   },
-   {
-    "w": "nuevo",
-    "s": 1.82,
-    "e": 1.98
+    "s": 1.96,
+    "e": 2.06
    },
    {
     "w": "estadio",
-    "s": 1.98,
+    "s": 2.06,
     "e": 2.48
    },
    {
     "w": "del",
     "s": 2.48,
-    "e": 2.56
+    "e": 2.6
    },
    {
     "w": "Valencia,",
-    "s": 2.56,
-    "e": 3.1
+    "s": 2.6,
+    "e": 3.16
    },
    {
     "w": "sin",
-    "s": 3.24,
-    "e": 3.34
+    "s": 3.32,
+    "e": 3.46
    },
    {
     "w": "terminarse.",
-    "s": 3.44,
-    "e": 4.04
+    "s": 3.56,
+    "e": 4.16
    }
   ]
  },
  "i03": {
   "who": "N",
-  "text": "Todo empezó en junio de 2007, con el contrato para construirlo.",
-  "dur": 3.909,
-  "speed": 1.08,
-  "score": 0.833,
-  "heard": "Todo empezó en junio de 2007 con el contrato para construirlo.",
+  "text": "Y diecinueve años es lo que tiene Lamine Yamal.",
+  "dur": 2.844,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Y 19 años es lo que tiene Lamine Yamal.",
   "words": [
    {
-    "w": "Todo",
+    "w": "Y",
     "s": 0.0,
-    "e": 0.12
+    "e": 0.14
    },
    {
-    "w": "empezó",
-    "s": 0.12,
-    "e": 0.58
+    "w": "diecinueve",
+    "s": 0.14,
+    "e": 0.62
    },
    {
-    "w": "en",
-    "s": 0.58,
-    "e": 0.68
+    "w": "años",
+    "s": 0.62,
+    "e": 1.0
    },
    {
-    "w": "junio",
-    "s": 0.68,
-    "e": 1.06
+    "w": "es",
+    "s": 1.0,
+    "e": 1.28
    },
    {
-    "w": "de",
-    "s": 1.06,
-    "e": 1.12
+    "w": "lo",
+    "s": 1.28,
+    "e": 1.42
    },
    {
-    "w": "2007,",
-    "s": 1.26,
-    "e": 1.86
+    "w": "que",
+    "s": 1.42,
+    "e": 1.54
    },
    {
-    "w": "con",
-    "s": 1.86,
-    "e": 2.28
+    "w": "tiene",
+    "s": 1.54,
+    "e": 1.78
    },
    {
-    "w": "el",
-    "s": 2.28,
-    "e": 2.42
+    "w": "Lamine",
+    "s": 1.78,
+    "e": 2.22
    },
    {
-    "w": "contrato",
-    "s": 2.42,
-    "e": 2.92
-   },
-   {
-    "w": "para",
-    "s": 2.92,
-    "e": 3.12
-   },
-   {
-    "w": "construirlo.",
-    "s": 3.2,
-    "e": 3.8
+    "w": "Yamal.",
+    "s": 2.22,
+    "e": 2.6
    }
   ]
  },
  "i04": {
   "who": "N",
-  "text": "Un mes después nacía Lamine Yamal.",
-  "dur": 2.209,
-  "speed": 1.08,
-  "score": 0.769,
-  "heard": "Un mes después, nacía la mine Yamal.",
+  "text": "Las obras empezaron en 2007, el mismo verano en que él nació.",
+  "dur": 4.454,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Las obras empezaron en 2007, el mismo verano en que él nació.",
   "words": [
    {
-    "w": "Un",
+    "w": "Las",
     "s": 0.0,
-    "e": 0.1
+    "e": 0.16
    },
    {
-    "w": "mes",
-    "s": 0.1,
-    "e": 0.22
+    "w": "obras",
+    "s": 0.16,
+    "e": 0.44
    },
    {
-    "w": "después",
-    "s": 0.22,
-    "e": 0.6
+    "w": "empezaron",
+    "s": 0.54,
+    "e": 1.14
    },
    {
-    "w": "nacía",
-    "s": 1.24,
-    "e": 1.38
+    "w": "en",
+    "s": 1.14,
+    "e": 1.3
    },
    {
-    "w": "Lamine",
-    "s": 1.38,
-    "e": 1.6
+    "w": "2007,",
+    "s": 1.42,
+    "e": 2.02
    },
    {
-    "w": "Yamal.",
-    "s": 1.6,
-    "e": 2.08
+    "w": "el",
+    "s": 2.54,
+    "e": 2.64
+   },
+   {
+    "w": "mismo",
+    "s": 2.64,
+    "e": 2.94
+   },
+   {
+    "w": "verano",
+    "s": 2.94,
+    "e": 3.4
+   },
+   {
+    "w": "en",
+    "s": 3.4,
+    "e": 3.58
+   },
+   {
+    "w": "que",
+    "s": 3.58,
+    "e": 3.72
+   },
+   {
+    "w": "él",
+    "s": 3.72,
+    "e": 3.82
+   },
+   {
+    "w": "nació.",
+    "s": 3.82,
+    "e": 4.18
    }
   ]
  },
  "i05a": {
   "who": "N",
-  "text": "Hoy tiene diecinueve años, es campeón de Europa…",
-  "dur": 2.661,
-  "speed": 1.08,
-  "score": 0.875,
-  "heard": "Hoy tiene 19 años es campeón de Europa.",
+  "text": "Desde entonces ha sido campeón de Europa…",
+  "dur": 2.57,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Desde entonces ha sido campeón de Europa.",
   "words": [
    {
-    "w": "Hoy",
+    "w": "Desde",
     "s": 0.0,
-    "e": 0.12
+    "e": 0.4
    },
    {
-    "w": "tiene",
-    "s": 0.12,
-    "e": 0.38
+    "w": "entonces",
+    "s": 0.4,
+    "e": 0.8
    },
    {
-    "w": "diecinueve",
-    "s": 0.38,
-    "e": 0.84
+    "w": "ha",
+    "s": 0.8,
+    "e": 1.16
    },
    {
-    "w": "años,",
-    "s": 0.84,
-    "e": 1.28
-   },
-   {
-    "w": "es",
-    "s": 1.28,
-    "e": 1.6
+    "w": "sido",
+    "s": 1.16,
+    "e": 1.36
    },
    {
     "w": "campeón",
-    "s": 1.6,
-    "e": 2.1
+    "s": 1.36,
+    "e": 1.84
    },
    {
     "w": "de",
-    "s": 2.1,
-    "e": 2.18
+    "s": 1.84,
+    "e": 1.94
    },
    {
     "w": "Europa…",
-    "s": 2.18,
-    "e": 2.4
+    "s": 1.94,
+    "e": 2.14
    }
   ]
  },
  "i05b": {
   "who": "N",
   "text": "y campeón del mundo.",
-  "dur": 1.52,
-  "speed": 0.95,
+  "dur": 1.737,
+  "take": 0,
   "score": 1.0,
   "heard": "y campeón del mundo.",
   "words": [
    {
     "w": "y",
     "s": 0.0,
-    "e": 0.1
+    "e": 0.14
    },
    {
     "w": "campeón",
-    "s": 0.1,
-    "e": 0.7
+    "s": 0.14,
+    "e": 0.64
    },
    {
     "w": "del",
-    "s": 0.7,
-    "e": 0.9
+    "s": 0.64,
+    "e": 0.82
    },
    {
     "w": "mundo.",
-    "s": 0.9,
-    "e": 1.22
+    "s": 0.82,
+    "e": 1.2
    }
   ]
  },
  "i06a": {
   "who": "N",
   "text": "Y el estadio…",
-  "dur": 1.071,
-  "speed": 0.95,
+  "dur": 1.083,
+  "take": 0,
   "score": 1.0,
   "heard": "y el estadio.",
   "words": [
    {
     "w": "Y",
     "s": 0.0,
-    "e": 0.16
+    "e": 0.22
    },
    {
     "w": "el",
-    "s": 0.16,
-    "e": 0.26
+    "s": 0.22,
+    "e": 0.32
    },
    {
     "w": "estadio…",
     "s": 0.32,
-    "e": 0.92
+    "e": 0.86
    }
   ]
  },
  "i06b": {
   "who": "N",
   "text": "todavía no ha jugado ni un partido.",
-  "dur": 2.178,
-  "speed": 0.98,
+  "dur": 2.233,
+  "take": 0,
   "score": 1.0,
   "heard": "Todavía no ha jugado ni un partido.",
   "words": [
@@ -325,32 +335,32 @@
    {
     "w": "no",
     "s": 0.42,
-    "e": 0.72
+    "e": 0.64
    },
    {
     "w": "ha",
-    "s": 0.72,
-    "e": 0.86
+    "s": 0.64,
+    "e": 0.72
    },
    {
     "w": "jugado",
-    "s": 0.86,
-    "e": 1.26
+    "s": 0.72,
+    "e": 1.18
    },
    {
     "w": "ni",
-    "s": 1.26,
-    "e": 1.42
+    "s": 1.18,
+    "e": 1.36
    },
    {
     "w": "un",
-    "s": 1.42,
+    "s": 1.36,
     "e": 1.52
    },
    {
     "w": "partido.",
     "s": 1.52,
-    "e": 1.88
+    "e": 1.8
    }
   ]
  }
