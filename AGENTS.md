@@ -27,3 +27,7 @@ Este repositorio prepara cuatro vídeos de pregunta del Nou Mestalla. La tarea d
 `npm run typecheck` y `npm test` se ejecutan desde `video/`. Para cambios de render o dependencias ejecutar la prueba breve y `npm run verify`; para un episodio, revisar además su MP4 completo y sus transiciones a escala móvil. No afirmar que se vio un vídeo por haber generado o visto una hoja de contacto.
 
 No versionar node_modules, cachés, secretos ni exportaciones pesadas. Conservar código, lockfile, documentación, fuentes redistribuibles y skills. No fusionar a main ni publicar episodios sin autorización.
+
+## Vídeos de decisión (intro «19 años» + decisión)
+
+El manual está en `propuesta-2026-12/decisiones/INSTRUCCIONES.md`: hablar siempre en español, pedir al usuario todo lo necesario (imágenes con su prompt para ChatGPT, datos y decisiones) antes de producir, y reutilizar la intro `IntroComun` como referencia.
