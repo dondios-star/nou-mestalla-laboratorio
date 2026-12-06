@@ -30,21 +30,21 @@ ev['count0'] = ev['m2'] + 0.15; ev['count1'] = max(t, ev['count0'] + 2.6)   # 19
 ev['doors'] = ev['count1'] + 0.2                      # se hunde el «0» y suben las tres puertas
 ev['e03'] = ev['doors'] + 0.55; t = say('e03', ev['e03'])
 ev['fuse0'] = ev['e03'] + 0.4
-ev['A'] = t + 0.35; t = say('e04a', ev['A']); ev['dA'] = ev['A'] + 0.75
-ev['e04b'] = t + 0.25; t = say('e04b', ev['e04b'])
+ev['A'] = t + 0.2; t = say('e04a', ev['A']); ev['dA'] = ev['A'] + 0.75
+ev['e04b'] = t + 0.12; t = say('e04b', ev['e04b'])
 ev['grow0'] = ev['e04b'] + word('e04b', 'diseñas'); ev['grow1'] = ev['e04b'] + word('e04b', 'termina') + 0.3
 ev['menos'] = ev['e04b'] + word('e04b', 'menos')
-ev['B'] = t + 0.35; t = say('e05a', ev['B']); ev['dB'] = ev['B'] + 0.75
-ev['e05b'] = t + 0.25; t = say('e05b', ev['e05b'])
+ev['B'] = t + 0.2; t = say('e05a', ev['B']); ev['dB'] = ev['B'] + 0.75
+ev['e05b'] = t + 0.12; t = say('e05b', ev['e05b'])
 ev['estadio'] = ev['e05b'] + word('e05b', 'estadio'); ev['deudas'] = ev['e05b'] + word('e05b', 'club')
-ev['C'] = t + 0.35; t = say('e06a', ev['C']); ev['dC'] = ev['C'] + 0.75
+ev['C'] = t + 0.2; t = say('e06a', ev['C']); ev['dC'] = ev['C'] + 0.75
 ev['vende'] = ev['C'] + word('e06a', 'vende')
-ev['e06b'] = t + 0.25; t = say('e06b', ev['e06b'])
+ev['e06b'] = t + 0.12; t = say('e06b', ev['e06b'])
 ev['fecha'] = ev['e06b'] + word('e06b', 'fecha'); ev['nadie'] = ev['e06b'] + word('e06b', 'nadie')
-ev['fuse1'] = t + 0.5
+ev['fuse1'] = t + 0.3
 ev['rew0'] = ev['fuse1'] + 0.05; ev['rew1'] = ev['rew0'] + 0.9
-ev['e07'] = ev['rew1'] + 0.1; t = say('e07', ev['e07'])
-DUR = round(t + 1.3, 3); ev['end'] = DUR
+ev['e07'] = ev['rew1'] + 0.05; t = say('e07', ev['e07'])
+DUR = round(t + 1.0, 3); ev['end'] = DUR
 
 tl = dict(duration=DUR, events={k: round(v, 3) for k, v in ev.items()}, voice=voice)
 (ROOT / 'src/episodes/d03/timeline.generated.ts').write_text(

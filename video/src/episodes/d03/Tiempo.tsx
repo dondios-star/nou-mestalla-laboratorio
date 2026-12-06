@@ -36,20 +36,20 @@ const numberGeometry = (txt: string, h: number, depth: number) => {
 const H19 = 37.3;
 
 /* ------------------------------------------------------------------ puertas */
-const DOOR_X = [-17, 0, 17], DOOR_Z = 18, DOOR_W = 10, DOOR_H = 22;
+const DOOR_X = [-14, 0, 14], DOOR_Z = 18, DOOR_W = 9, DOOR_H = 22;
 const YEARS = ['2007', '2009', '2014'];
 const OPTS = ['A', 'B', 'C'] as const;
 
 /* ------------------------------------------------------------------ cámara */
 const P: Record<string, Pose> = {
-  doors: {pos: new Vector3(0, 30, 112), look: new Vector3(0, 13, 18), fov: 50},
+  doors: {pos: new Vector3(0, 36, 140), look: new Vector3(0, 13, 18), fov: 46},
   start: {pos: new Vector3(C19.x, 42, 78), look: C19.clone(), fov: 50},
 };
 const doorFront = (i: number): Pose => ({pos: new Vector3(DOOR_X[i], DOOR_H / 2, DOOR_Z + 4), look: new Vector3(DOOR_X[i], DOOR_H / 2, DOOR_Z - 10), fov: 50});
 const yearPose = (i: number, t: number): Pose => {
   const d = t - [E.dA, E.dB, E.dC][i];
   if (i === 0) {const th = -0.45 + 0.03 * d; return {pos: new Vector3(Math.sin(th) * 330, 215 - 3 * d, Math.cos(th) * 330), look: new Vector3(0, 5, 0), fov: 42};}
-  if (i === 1) return {pos: new Vector3(-22 + 1.5 * d, 78 - 1.5 * d, 58), look: new Vector3(0, 4, -6), fov: 56};
+  if (i === 1) return {pos: new Vector3(-30 + 1.5 * d, 125 - 2 * d, 95), look: new Vector3(0, 2, -4), fov: 56};
   return {pos: new Vector3(55 - 3 * d, 42, 235 - 4 * d), look: new Vector3(0, 30, 118), fov: 44};
 };
 type Cam = {pos: Vector3; quat: ReturnType<typeof qOf>; fov: number};
