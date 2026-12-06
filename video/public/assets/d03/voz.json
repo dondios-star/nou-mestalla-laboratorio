@@ -1,0 +1,552 @@
+{
+ "e01": {
+  "who": "N",
+  "text": "Pero te dejo volver atrás.",
+  "dur": 1.621,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Pero te dejo volver atrás.",
+  "words": [
+   {
+    "w": "Pero",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "te",
+    "s": 0.16,
+    "e": 0.34
+   },
+   {
+    "w": "dejo",
+    "s": 0.34,
+    "e": 0.6
+   },
+   {
+    "w": "volver",
+    "s": 0.6,
+    "e": 0.82
+   },
+   {
+    "w": "atrás.",
+    "s": 0.82,
+    "e": 1.16
+   }
+  ]
+ },
+ "e02": {
+  "who": "N",
+  "text": "Un solo año… y una sola decisión.",
+  "dur": 2.19,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Un solo año y una sola decisión.",
+  "words": [
+   {
+    "w": "Un",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "solo",
+    "s": 0.16,
+    "e": 0.38
+   },
+   {
+    "w": "año…",
+    "s": 0.38,
+    "e": 0.7
+   },
+   {
+    "w": "y",
+    "s": 0.7,
+    "e": 1.04
+   },
+   {
+    "w": "una",
+    "s": 1.04,
+    "e": 1.24
+   },
+   {
+    "w": "sola",
+    "s": 1.24,
+    "e": 1.46
+   },
+   {
+    "w": "decisión.",
+    "s": 1.46,
+    "e": 2.0
+   }
+  ]
+ },
+ "e03": {
+  "who": "N",
+  "text": "¡Decides tú!",
+  "dur": 1.546,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Decides tú.",
+  "words": [
+   {
+    "w": "¡Decides",
+    "s": 0.02,
+    "e": 0.62
+   },
+   {
+    "w": "tú!",
+    "s": 0.62,
+    "e": 0.88
+   }
+  ]
+ },
+ "e04a": {
+  "who": "N",
+  "text": "A: 2007. Lamine acaba de nacer.",
+  "dur": 2.914,
+  "take": 0,
+  "score": 0.769,
+  "heard": "Opción a 2007 la mina acaba de nacer.",
+  "words": [
+   {
+    "w": "A:",
+    "s": 0.0,
+    "e": 0.46
+   },
+   {
+    "w": "2007.",
+    "s": 0.46,
+    "e": 0.64
+   },
+   {
+    "w": "Lamine",
+    "s": 1.46,
+    "e": 1.8
+   },
+   {
+    "w": "acaba",
+    "s": 1.8,
+    "e": 2.04
+   },
+   {
+    "w": "de",
+    "s": 2.32,
+    "e": 2.5
+   },
+   {
+    "w": "nacer.",
+    "s": 2.5,
+    "e": 2.78
+   }
+  ]
+ },
+ "e04b": {
+  "who": "N",
+  "text": "Diseñas un estadio más pequeño y barato. Se termina antes… pero cabe menos gente.",
+  "dur": 5.303,
+  "take": 0,
+  "score": 0.897,
+  "heard": "Diseña es un estadio más pequeño y barato. Se termina antes, pero cabe menos gente.",
+  "words": [
+   {
+    "w": "Diseñas",
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "w": "un",
+    "s": 0.48,
+    "e": 0.58
+   },
+   {
+    "w": "estadio",
+    "s": 0.58,
+    "e": 0.7
+   },
+   {
+    "w": "más",
+    "s": 0.7,
+    "e": 1.12
+   },
+   {
+    "w": "pequeño",
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "w": "y",
+    "s": 1.28,
+    "e": 1.66
+   },
+   {
+    "w": "barato.",
+    "s": 1.66,
+    "e": 1.86
+   },
+   {
+    "w": "Se",
+    "s": 2.54,
+    "e": 2.82
+   },
+   {
+    "w": "termina",
+    "s": 2.82,
+    "e": 3.3
+   },
+   {
+    "w": "antes…",
+    "s": 3.3,
+    "e": 3.62
+   },
+   {
+    "w": "pero",
+    "s": 4.02,
+    "e": 4.16
+   },
+   {
+    "w": "cabe",
+    "s": 4.16,
+    "e": 4.4
+   },
+   {
+    "w": "menos",
+    "s": 4.4,
+    "e": 4.7
+   },
+   {
+    "w": "gente.",
+    "s": 4.7,
+    "e": 5.02
+   }
+  ]
+ },
+ "e05a": {
+  "who": "N",
+  "text": "B: 2009. Lamine tiene año y medio y se acaba el dinero.",
+  "dur": 4.389,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Opción B 2009. Lamine tiene año y medio y se acaba el dinero.",
+  "words": [
+   {
+    "w": "B:",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "2009.",
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "w": "Lamine",
+    "s": 0.88,
+    "e": 1.48
+   },
+   {
+    "w": "tiene",
+    "s": 1.82,
+    "e": 2.22
+   },
+   {
+    "w": "año",
+    "s": 2.22,
+    "e": 2.46
+   },
+   {
+    "w": "y",
+    "s": 2.46,
+    "e": 2.78
+   },
+   {
+    "w": "medio",
+    "s": 2.9,
+    "e": 3.12
+   },
+   {
+    "w": "y",
+    "s": 3.12,
+    "e": 3.46
+   },
+   {
+    "w": "se",
+    "s": 3.46,
+    "e": 3.58
+   },
+   {
+    "w": "acaba",
+    "s": 3.58,
+    "e": 3.84
+   },
+   {
+    "w": "el",
+    "s": 3.84,
+    "e": 3.98
+   },
+   {
+    "w": "dinero.",
+    "s": 3.98,
+    "e": 4.16
+   }
+  ]
+ },
+ "e05b": {
+  "who": "N",
+  "text": "No paras la obra. Hay estadio… y un club ahogado en deudas.",
+  "dur": 3.775,
+  "take": 0,
+  "score": 1.0,
+  "heard": "No paras la obra, hay estadio y un club ahogado en deudas.",
+  "words": [
+   {
+    "w": "No",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "paras",
+    "s": 0.16,
+    "e": 0.36
+   },
+   {
+    "w": "la",
+    "s": 0.36,
+    "e": 0.58
+   },
+   {
+    "w": "obra.",
+    "s": 0.58,
+    "e": 0.82
+   },
+   {
+    "w": "Hay",
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "w": "estadio…",
+    "s": 1.12,
+    "e": 1.7
+   },
+   {
+    "w": "y",
+    "s": 1.7,
+    "e": 2.08
+   },
+   {
+    "w": "un",
+    "s": 2.08,
+    "e": 2.22
+   },
+   {
+    "w": "club",
+    "s": 2.22,
+    "e": 2.44
+   },
+   {
+    "w": "ahogado",
+    "s": 2.44,
+    "e": 2.98
+   },
+   {
+    "w": "en",
+    "s": 2.98,
+    "e": 3.14
+   },
+   {
+    "w": "deudas.",
+    "s": 3.14,
+    "e": 3.6
+   }
+  ]
+ },
+ "e06a": {
+  "who": "N",
+  "text": "C: 2014. Lamine tiene siete años y el club se vende.",
+  "dur": 4.378,
+  "take": 0,
+  "score": 0.667,
+  "heard": "Opción C2014. Lamine tiene 7 años y el club se ve...",
+  "words": [
+   {
+    "w": "C:",
+    "s": 0.0,
+    "e": 0.44
+   },
+   {
+    "w": "2014.",
+    "s": 0.98,
+    "e": 1.58
+   },
+   {
+    "w": "Lamine",
+    "s": 1.84,
+    "e": 2.32
+   },
+   {
+    "w": "tiene",
+    "s": 2.32,
+    "e": 2.56
+   },
+   {
+    "w": "siete",
+    "s": 2.56,
+    "e": 2.88
+   },
+   {
+    "w": "años",
+    "s": 2.88,
+    "e": 3.24
+   },
+   {
+    "w": "y",
+    "s": 3.24,
+    "e": 3.6
+   },
+   {
+    "w": "el",
+    "s": 3.6,
+    "e": 3.72
+   },
+   {
+    "w": "club",
+    "s": 3.72,
+    "e": 3.94
+   },
+   {
+    "w": "se",
+    "s": 3.94,
+    "e": 4.14
+   },
+   {
+    "w": "vende.",
+    "s": 4.14,
+    "e": 4.34
+   }
+  ]
+ },
+ "e06b": {
+  "who": "N",
+  "text": "Exiges por contrato una fecha para terminar. O se cumple… o nadie lo compra.",
+  "dur": 4.97,
+  "take": 0,
+  "score": 0.929,
+  "heard": "Exiges por contrato una fecha para terminar o se cumple o nadie lo compre.",
+  "words": [
+   {
+    "w": "Exiges",
+    "s": 0.02,
+    "e": 0.62
+   },
+   {
+    "w": "por",
+    "s": 0.62,
+    "e": 0.86
+   },
+   {
+    "w": "contrato",
+    "s": 0.86,
+    "e": 1.44
+   },
+   {
+    "w": "una",
+    "s": 1.44,
+    "e": 1.66
+   },
+   {
+    "w": "fecha",
+    "s": 1.66,
+    "e": 2.02
+   },
+   {
+    "w": "para",
+    "s": 2.02,
+    "e": 2.2
+   },
+   {
+    "w": "terminar.",
+    "s": 2.2,
+    "e": 2.64
+   },
+   {
+    "w": "O",
+    "s": 2.7,
+    "e": 3.3
+   },
+   {
+    "w": "se",
+    "s": 3.3,
+    "e": 3.46
+   },
+   {
+    "w": "cumple…",
+    "s": 3.46,
+    "e": 3.88
+   },
+   {
+    "w": "o",
+    "s": 3.88,
+    "e": 4.16
+   },
+   {
+    "w": "nadie",
+    "s": 4.16,
+    "e": 4.4
+   },
+   {
+    "w": "lo",
+    "s": 4.4,
+    "e": 4.56
+   },
+   {
+    "w": "compra.",
+    "s": 4.56,
+    "e": 4.9
+   }
+  ]
+ },
+ "e07": {
+  "who": "N",
+  "text": "¿Qué puerta abres? ¿A, B o C?",
+  "dur": 1.598,
+  "take": 0,
+  "score": 0.6,
+  "heard": "¿Qué puerta abres?",
+  "words": [
+   {
+    "w": "¿Qué",
+    "s": 0.0,
+    "e": 0.12
+   },
+   {
+    "w": "puerta",
+    "s": 0.0,
+    "e": 0.12
+   },
+   {
+    "w": "abres?",
+    "s": 0.12,
+    "e": 0.36
+   },
+   {
+    "w": "¿A,",
+    "s": 0.12,
+    "e": 0.36
+   },
+   {
+    "w": "B",
+    "s": 0.12,
+    "e": 0.36
+   },
+   {
+    "w": "o",
+    "s": 0.36,
+    "e": 0.82
+   },
+   {
+    "w": "C?",
+    "s": 0.36,
+    "e": 0.82
+   }
+  ]
+ }
+}

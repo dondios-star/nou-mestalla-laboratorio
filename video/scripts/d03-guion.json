@@ -1,0 +1,12 @@
+{"lines": [
+ {"id": "e01", "who": "N", "text": "Pero te dejo volver atrás."},
+ {"id": "e02", "who": "N", "text": "Un solo año… y una sola decisión.", "say": "Un solo año... y una sola decisión."},
+ {"id": "e03", "who": "N", "text": "¡Decides tú!"},
+ {"id": "e04a", "who": "N", "text": "A: 2007. Lamine acaba de nacer.", "say": "Opción A. Dos mil siete. Lamín acaba de nacer."},
+ {"id": "e04b", "who": "N", "text": "Diseñas un estadio más pequeño y barato. Se termina antes… pero cabe menos gente.", "say": "Diseñas un estadio más pequeño y barato. Se termina antes... pero cabe menos gente."},
+ {"id": "e05a", "who": "N", "text": "B: 2009. Lamine tiene año y medio y se acaba el dinero.", "say": "Opción B. Dos mil nueve. Lamín tiene año y medio, y se acaba el dinero."},
+ {"id": "e05b", "who": "N", "text": "No paras la obra. Hay estadio… y un club ahogado en deudas.", "say": "No paras la obra. Hay estadio... y un club ahogado en deudas."},
+ {"id": "e06a", "who": "N", "text": "C: 2014. Lamine tiene siete años y el club se vende.", "say": "Opción C. Dos mil catorce. Lamín tiene siete años, y el club se vende."},
+ {"id": "e06b", "who": "N", "text": "Exiges por contrato una fecha para terminar. O se cumple… o nadie lo compra.", "say": "Exiges por contrato una fecha para terminar. O se cumple... o nadie lo compra."},
+ {"id": "e07", "who": "N", "text": "¿Qué puerta abres? ¿A, B o C?", "say": "¿Qué puerta abres? ¿La A, la B, o la C?"}
+]}
