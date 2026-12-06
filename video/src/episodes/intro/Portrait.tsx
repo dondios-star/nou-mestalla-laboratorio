@@ -55,7 +55,7 @@ export const Portrait: React.FC<{t: number}> = ({t}) => {
       <Fill src={IMG.mundial} scale={sc} />
       <Fill src={IMG.mundialT} scale={sc} z={2} />
       <Gold t={t} at={E.mundo} text="CAMPEÓN DEL" size={120} top={1170} z={3} />
-      <Gold t={t} at={E.mundo + 0.12} text="MUNDO 2026" size={230} top={1290} z={3} />
+      <Gold t={t} at={E.mundo + 0.12} text="MUNDO 2026" size={196} top={1290} z={3} />
     </>;
   } else {
     // zoom acelerado hacia el dorsal: el «19» crece hasta el tamaño del «19» de hormigón

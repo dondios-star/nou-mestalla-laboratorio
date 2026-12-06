@@ -10,7 +10,7 @@ import {E, clamp, easeIn, easeOut, fall, lerp, prog, seeded, shake, smooth} from
 
 /* ------------------------------------------------------------------ escena (coordenadas en metros, Y arriba) */
 const S19 = 1.5, SANOS = 1.6;
-const P19 = new Vector3(-12, 0.2, 0), PANOS = new Vector3(22, 0.2, 5);
+const P19 = new Vector3(-12, 0.2, 0), PANOS = new Vector3(13, 0.2, 13);
 const FACE19 = 0.2 + (11.06 * S19) / 2;            // cara frontal del «19» (z)
 const C19 = new Vector3(P19.x, 0.2 + (23.32 * S19) / 2, FACE19);
 
@@ -30,7 +30,7 @@ const FOV_MATCH = 40;
 const D_MATCH = (22.31 * S19) / (1.02 * 2 * Math.tan((FOV_MATCH / 2) * Math.PI / 180) * (1080 / 1920));
 
 const POSE = {
-  impacto: {pos: new Vector3(8, 78, 128), look: new Vector3(5, 13, 0), fov: 42} as Pose,
+  impacto: {pos: new Vector3(-2, 80, 136), look: new Vector3(-2, 13, 2), fov: 42} as Pose,
   revelado: orbit(1.15, 300, 185, new Vector3(0, 6, 0), 40),
   picado: {pos: new Vector3(5, 3.5, 30), look: new Vector3(5, 0, 29.99), up: new Vector3(0, 0, -1), fov: 50} as Pose,
   dorsal: {pos: new Vector3(C19.x, C19.y, FACE19 + D_MATCH), look: C19.clone(), fov: FOV_MATCH} as Pose,
@@ -46,8 +46,8 @@ const cameraAt = (t: number) => {
   if (t < E.dive0) {
     // grúa ascendente con órbita: velocidad suave al empezar y al llegar
     const q = prog(t, E.reveal0, E.dive0);
-    const theta = lerp(0.062, 1.15, q), r = lerp(Math.hypot(3, 128), 300, q), h = lerp(78, 185, q);
-    const look = new Vector3(lerp(5, 0, q), lerp(13, 6, q), 0);
+    const theta = lerp(0, 1.15, q), r = lerp(134, 300, q), h = lerp(80, 185, q);
+    const look = new Vector3(lerp(-2, 0, q), lerp(13, 6, q), lerp(2, 0, q));
     const p = orbit(theta, r, h, look, 42 - 2 * q);
     return {pos: p.pos, quat: qOf(p), fov: p.fov};
   }
