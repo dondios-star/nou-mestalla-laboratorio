@@ -4,11 +4,38 @@ import {useThree} from '@react-three/fiber';
 import {CanvasTexture, Matrix4, Mesh, PCFSoftShadowMap, PerspectiveCamera, Quaternion, SRGBColorSpace, Vector3} from 'three';
 import {IMG, useGLB, useImg} from './assets';
 import {E, clamp, lerp, prog, seeded, smooth} from './tl';
+import {N19_BOX, N19_SHAPES} from './numero19.generated';
 
 /* La hoja mide 1 × 1,414 unidades; la textura 1024 × 1448 px (1 unidad = 1024 px). */
 const W = 1024, H = 1448;
 const toWorld = (u: number, v: number, y = 0.004) => new Vector3(u / W - 0.5, y, v / W - H / W / 2);
-export const FRAME = {x: 367, y: 955, w: 290, h: 435};
+// El «19» de la camiseta dibujado en la hoja (misma forma que el dorsal y que el «19» del estadio)
+const N = {cx: 512, cy: 1108, w: 300};
+const [DB0, DB1, DB2, DB3] = N19_BOX.dorsal;
+const DF = N.w / (DB2 - DB0);                                    // px de la hoja por px de la imagen del dorsal
+const NX0 = N.cx - N.w / 2, NY0 = N.cy - ((DB3 - DB1) * DF) / 2;
+const POLYS: [number, number][][] = N19_SHAPES.flatMap((sh) => [sh.outer, ...sh.holes])
+  .map((poly) => poly.map(([x, y]) => [NX0 + x * N.w, NY0 + y * N.w] as [number, number]));
+const SEGLEN = POLYS.map((poly) => poly.reduce((a, p, i) => a + Math.hypot(p[0] - poly[(i + 1) % poly.length][0], p[1] - poly[(i + 1) % poly.length][1]), 0));
+const TOTAL = SEGLEN.reduce((a, b) => a + b, 0);
+/** Punto del contorno del «19» recorrido a lápiz (q de 0 a 1, contorno tras contorno) */
+const outlinePt = (q: number): [number, number] => {
+  let d = clamp(q) * TOTAL * 0.9999;
+  for (let k = 0; k < POLYS.length; k++) {
+    if (d > SEGLEN[k]) {d -= SEGLEN[k]; continue;}
+    const poly = POLYS[k];
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length]; const l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (d <= l) return [lerp(a[0], b[0], d / l), lerp(a[1], b[1], d / l)];
+      d -= l;
+    }
+  }
+  return POLYS[0][0];
+};
+const n19Path = (ctx: CanvasRenderingContext2D) => {
+  ctx.beginPath();
+  for (const poly of POLYS) {poly.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath();}
+};
 
 /* ------------------------------------------------------------------ trazos manuscritos */
 const SIG = (() => {
@@ -25,16 +52,11 @@ const SIG = (() => {
 })();
 const DATE_TXT = '13 · 07 · 2007';
 const DATE_AT = {x: 120, y: 900};
-const rectPt = (q: number): [number, number] => {
-  const {x, y, w, h} = FRAME; const L = 2 * (w + h); let d = q * L;
-  if (d < w) return [x + d, y]; d -= w;
-  if (d < h) return [x + w, y + d]; d -= h;
-  if (d < w) return [x + w - d, y + h]; d -= w;
-  return [x, y + h - d];
-};
 
 /* ------------------------------------------------------------------ dibujo de la hoja en un lienzo */
 let base: HTMLCanvasElement | null = null;
+let off: HTMLCanvasElement | null = null;
+const layer = () => {if (!off) {off = document.createElement('canvas'); off.width = W; off.height = H;} return off;};
 const printed = () => {
   if (base) return base;
   base = document.createElement('canvas'); base.width = W; base.height = H;
@@ -80,20 +102,45 @@ const draw = (ctx: CanvasRenderingContext2D, t: number, img: HTMLImageElement | 
     ctx.save(); ctx.beginPath(); ctx.rect(DATE_AT.x - 10, DATE_AT.y - 80, w * fd + 10, 110); ctx.clip();
     ctx.fillStyle = '#2b2b30'; ctx.fillText(DATE_TXT, DATE_AT.x, DATE_AT.y); ctx.restore();
   }
-  // marco dibujado a lápiz y el retrato que se «entinta» dentro
-  const fr = prog(t, E.frame0, E.frame1, (x) => clamp(x));
+  // el lápiz dibuja el «19»; se rellena de oro y la hoja se convierte en la camiseta
+  const fr = prog(t, E.frame0, E.frame1 + 0.25, (x) => clamp(x));
   if (fr > 0 && img) {
-    const qi = prog(t, E.ink, E.ink1);
+    const dx = NX0 - DB0 * DF, dy = NY0 - DB1 * DF;
+    const qi = prog(t, E.ink, E.ink1 + 0.1);
     if (qi > 0) {
-      const {x, y, w, h} = FRAME;
-      ctx.save(); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w, y);
-      for (let k = 0; k <= 12; k++) ctx.lineTo(x + w - (k / 12) * w, y + h * qi + Math.sin(k * 1.7 + t * 9) * 10 * (1 - qi));
-      ctx.closePath(); ctx.clip(); ctx.drawImage(img, x, y, w, h); ctx.restore();
+      // relleno que sube desde la base del «19», con borde irregular de tinta
+      const y1 = NY0 + (DB3 - DB1) * DF;
+      ctx.save(); n19Path(ctx); ctx.clip('evenodd');
+      ctx.beginPath(); ctx.moveTo(NX0 - 20, y1 + 20);
+      for (let k = 0; k <= 16; k++) ctx.lineTo(NX0 - 20 + (k / 16) * (N.w + 40), lerp(y1, NY0 - 40, qi) + Math.sin(k * 1.9 + t * 11) * 14 * (1 - qi));
+      ctx.lineTo(NX0 + N.w + 20, y1 + 20); ctx.closePath(); ctx.clip();
+      ctx.drawImage(img, dx, dy, 1024 * DF, 1536 * DF); ctx.restore();
     }
-    ctx.lineWidth = 6; ctx.beginPath();
-    const n = 120; const p0 = rectPt(0); ctx.moveTo(p0[0], p0[1]);
-    for (let i = 1; i <= n * fr; i++) {const p = rectPt(i / n); ctx.lineTo(p[0], p[1]);}
-    const pe = rectPt(fr); ctx.lineTo(pe[0], pe[1]); ctx.stroke();
+    const qm = prog(t, E.push0 - 0.15, E.p6 - 0.12);
+    if (qm > 0) {
+      // la tela roja se extiende desde el «19» (máscara radial con borde suave)
+      const r = lerp(N.w * 0.45, 900, qm);
+      const g = ctx.createRadialGradient(N.cx, N.cy, r * 0.55, N.cx, N.cy, r);
+      g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      const off = layer(); const o = off.getContext('2d')!;
+      o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, W, H);
+      o.drawImage(img, dx, dy, 1024 * DF, 1536 * DF);
+      o.globalCompositeOperation = 'destination-in'; o.fillStyle = g; o.fillRect(0, 0, W, H);
+      ctx.drawImage(off, 0, 0);
+    }
+    if (qm < 1) {
+      ctx.globalAlpha = 1 - qm; ctx.lineWidth = 5; ctx.strokeStyle = '#2b2b30';
+      ctx.save(); n19Path(ctx); ctx.clip('evenodd'); ctx.restore();
+      ctx.beginPath(); const steps = 400; const p0 = outlinePt(0); ctx.moveTo(p0[0], p0[1]);
+      let prev = 0;
+      for (let i = 1; i <= steps * fr; i++) {
+        const p = outlinePt(i / steps);
+        // salto entre contornos: el lápiz se levanta
+        const k = POLYS.findIndex((_, m) => SEGLEN.slice(0, m + 1).reduce((a, b) => a + b, 0) >= (i / steps) * TOTAL);
+        if (k !== prev) {ctx.moveTo(p[0], p[1]); prev = k;} else ctx.lineTo(p[0], p[1]);
+      }
+      ctx.stroke(); ctx.globalAlpha = 1;
+    }
   }
 };
 
@@ -108,9 +155,9 @@ const tipAt = (t: number): {u: number; v: number; lift: number} => {
   if (t < E.sig1) {const i = Math.min(SIG.length - 1, Math.floor(SIG.length * (t - E.sig0) / (E.sig1 - E.sig0))); return {u: SIG[i][0], v: SIG[i][1], lift: 0};}
   if (t < E.date0) return travel(sigEnd, [DATE_AT.x, DATE_AT.y - 18], prog(t, E.sig1, E.date0, (x) => clamp(x)));
   if (t < E.date1) {const q = (t - E.date0) / (E.date1 - E.date0); return {u: DATE_AT.x + dateW * q, v: DATE_AT.y - 18 + Math.sin(q * 60) * 14, lift: 0};}
-  if (t < E.frame0) return travel([DATE_AT.x + dateW, DATE_AT.y - 18], rectPt(0), prog(t, E.date1, E.frame0, (x) => clamp(x)));
-  if (t < E.frame1) {const p = rectPt((t - E.frame0) / (E.frame1 - E.frame0)); return {u: p[0], v: p[1], lift: 0};}
-  return travel(rectPt(0.999), [1250, 300], prog(t, E.frame1, E.push0 + 0.3, (x) => clamp(x)));
+  if (t < E.frame0) return travel([DATE_AT.x + dateW, DATE_AT.y - 18], outlinePt(0), prog(t, E.date1, E.frame0, (x) => clamp(x)));
+  if (t < E.frame1 + 0.25) {const p = outlinePt((t - E.frame0) / (E.frame1 + 0.25 - E.frame0)); return {u: p[0], v: p[1], lift: 0};}
+  return travel(outlinePt(0.999), [1250, 300], prog(t, E.frame1 + 0.25, E.push0 + 0.2, (x) => clamp(x)));
 };
 const tipWorld = (t: number) => {const p = tipAt(t); return toWorld(p.u, p.v, 0.004 + p.lift / W);};
 
@@ -118,25 +165,25 @@ const tipWorld = (t: number) => {const p = tipAt(t); return toWorld(p.u, p.v, 0.
 type Pose = {pos: Vector3; look: Vector3; up: Vector3; fov: number};
 const qOf = (p: Pose) => new Quaternion().setFromRotationMatrix(new Matrix4().lookAt(p.pos, p.look, p.up));
 const TOP: Pose = {pos: new Vector3(0, 2.55, 0), look: new Vector3(0, 0, 0), up: new Vector3(0, 0, -1), fov: 38};
-const fc = toWorld(FRAME.x + FRAME.w / 2, FRAME.y + FRAME.h / 2, 0);
-export const FRAME_FILL = 1.03;                                       // el retrato 2D arranca a esta escala
-const hFill = (FRAME.h / W / 2) / Math.tan((38 / 2) * Math.PI / 180) / FRAME_FILL;
+const fc = toWorld(N.cx, N.cy, 0);
+// altura a la que el «19» de la hoja ocupa en pantalla lo mismo que el dorsal (871 de 1080 px)
+const hFill = ((N.w / W) * (1080 / 871.25)) / (2 * Math.tan((38 / 2) * Math.PI / 180) * (1080 / 1920));
 const INTO: Pose = {pos: new Vector3(fc.x, hFill, fc.z), look: fc.clone(), up: new Vector3(0, 0, -1), fov: 38};
 const follow = (t: number): Pose => {
   // la cámara sigue la punta con retardo (media de 6 muestras) para un movimiento suave
   const acc = new Vector3();
-  const tt = Math.min(t, E.frame1);
+  const tt = Math.min(t, E.frame1 + 0.25);
   for (let k = 0; k < 6; k++) acc.add(tipWorld(Math.max(E.paper, tt - 0.08 - k * 0.05)));
   acc.multiplyScalar(1 / 6); acc.y = 0;
   // cuando el lápiz se marcha, la cámara se queda con el marco (no persigue al lápiz)
-  acc.lerp(new Vector3(fc.x, 0, fc.z), prog(t, E.frame1 - 0.3, E.push0));
+  acc.lerp(new Vector3(fc.x, 0, fc.z), prog(t, E.frame1, E.ink1 + 0.1));
   return {pos: acc.clone().add(new Vector3(-0.3, 0.17, 0.36)), look: acc.clone().add(new Vector3(0.05, 0, -0.06)), up: new Vector3(0.14, 1, 0), fov: 38};
 };
 const camAt = (t: number) => {
   let a: Pose, b: Pose, q: number;
   if (t < E.sig0 + 0.5) {a = TOP; b = follow(t); q = prog(t, E.paper, E.sig0 + 0.5);}
-  else if (t < E.push0) {a = b = follow(t); q = 0;}
-  else {a = follow(E.push0); b = INTO; q = prog(t, E.push0, E.push1, (x) => Math.pow(clamp(x), 2.2));}
+  else if (t < E.ink1 + 0.1) {a = b = follow(t); q = 0;}
+  else {a = follow(E.ink1 + 0.1); b = INTO; q = prog(t, E.ink1 + 0.1, E.p6, smooth);}
   return {pos: a.pos.clone().lerp(b.pos, q), quat: qOf(a).slerp(qOf(b), q), fov: lerp(a.fov, b.fov, q)};
 };
 
@@ -151,7 +198,7 @@ const Rig: React.FC<{t: number}> = ({t}) => {
 
 const Scene: React.FC<{t: number}> = ({t}) => {
   const pencil = useGLB('assets/intro/3d/lapiz.glb');
-  const img = useImg(IMG.retrato);
+  const img = useImg(IMG.dorsal);
   const {canvas, tex} = useMemo(() => {
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const tx = new CanvasTexture(cv); tx.colorSpace = SRGBColorSpace; tx.anisotropy = 8;

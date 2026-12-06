@@ -1,5 +1,7 @@
 import React from 'react';
-import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {IMG} from './assets';
+import {placeOver} from './numero';
 import {Stadium} from './Stadium';
 import {Paper} from './Paper';
 import {Portrait} from './Portrait';
@@ -20,10 +22,13 @@ export const IntroComun: React.FC = () => {
   else if (t >= E.match) scene = <Stadium t={t} width={width} height={height} />;
   // destello (≤ 60 %) en el paso del césped al papel
   const flash = 0.6 * clamp(1 - Math.abs(t - E.dive1) / 0.12);
+  // el «19» como bisagra: el dorsal 2D se funde sobre el 3D en los dos cortes por forma
+  const dorsal = t < E.p6 ? clamp((t - (E.p6 - 0.22)) / 0.22) : t >= E.match ? clamp(1 - (t - E.match) / 0.2) : 0;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Audio src={staticFile('assets/intro/mezcla.wav')} />
       {scene}
+      {dorsal > 0 && <Img src={staticFile(IMG.dorsal)} style={{...placeOver('dorsal', 'dorsal'), opacity: dorsal, zIndex: 10}} />}
       {flash > 0 && <AbsoluteFill style={{background: '#f6f1e6', opacity: flash, zIndex: 20}} />}
       <Subs t={t} />
     </AbsoluteFill>

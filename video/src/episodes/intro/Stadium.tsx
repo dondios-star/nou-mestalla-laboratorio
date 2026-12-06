@@ -2,17 +2,37 @@ import React, {useLayoutEffect, useMemo} from 'react';
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {
-  BackSide, BufferAttribute, Color, Fog, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial,
-  Object3D, PCFSoftShadowMap, PerspectiveCamera, Quaternion, SphereGeometry, Vector3,
+  BackSide, BufferAttribute, Color, ExtrudeGeometry, Fog, InstancedMesh, Matrix4, Mesh, MeshStandardMaterial,
+  Object3D, PCFSoftShadowMap, Path, PerspectiveCamera, Quaternion, Shape, SphereGeometry, Vector2, Vector3,
 } from 'three';
+import {MATCH, N19_ASPECT, N19_GOLD, N19_RED, N19_SHAPES} from './numero';
 import {useGLB} from './assets';
 import {E, clamp, easeIn, easeOut, fall, lerp, prog, seeded, shake, smooth} from './tl';
 
 /* ------------------------------------------------------------------ escena (coordenadas en metros, Y arriba) */
-const S19 = 1.5, SANOS = 1.6;
+// «19» con la forma exacta del dorsal de la camiseta: 33,5 m de ancho, 14 m de grosor
+const W19 = 33.5, H19 = W19 * N19_ASPECT, D19 = 14;
+const SANOS = 1.6;
 const P19 = new Vector3(-12, 0.2, 0), PANOS = new Vector3(13, 0.2, 13);
-const FACE19 = 0.2 + (11.06 * S19) / 2;            // cara frontal del «19» (z)
-const C19 = new Vector3(P19.x, 0.2 + (23.32 * S19) / 2, FACE19);
+const FACE19 = D19 / 2;                            // cara frontal del «19» (z)
+const C19 = new Vector3(P19.x, P19.y + H19 / 2, FACE19);
+const toN = ([x, y]: number[]) => new Vector2(x * W19 - W19 / 2, H19 - y * W19);
+const n19Geometry = () => {
+  const shapes = N19_SHAPES.map((sh) => {
+    const s = new Shape(sh.outer.map(toN));
+    sh.holes.forEach((h) => s.holes.push(new Path(h.map(toN))));
+    return s;
+  });
+  const g = new ExtrudeGeometry(shapes, {depth: D19, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.35, bevelSegments: 2, curveSegments: 1});
+  g.translate(0, 0, -D19 / 2);
+  return g;
+};
+// Centro del agujero del «9», por donde pasa la cámara al contrato
+const HOLE = (() => {
+  const h = N19_SHAPES.flatMap((sh) => sh.holes)[0];
+  const c = h.reduce((a, p) => [a[0] + p[0] / h.length, a[1] + p[1] / h.length], [0, 0]);
+  const v = toN(c); return new Vector3(P19.x + v.x, P19.y + v.y, 0);
+})();
 
 type Pose = {pos: Vector3; look: Vector3; up?: Vector3; fov: number};
 const qOf = (p: Pose) => {
@@ -25,9 +45,9 @@ const blend = (a: Pose, b: Pose, q: number) => ({
 const orbit = (theta: number, r: number, h: number, look: Vector3, fov: number): Pose =>
   ({pos: new Vector3(look.x + Math.sin(theta) * r, h, look.z + Math.cos(theta) * r), look, fov});
 
-// Ancho del «19» = 102 % del ancho de pantalla → coincide con el dorsal ampliado (corte por forma)
+// Ancho del «19» en pantalla = el del dorsal a escala natural (871 de 1080 px) → corte por forma exacto
 const FOV_MATCH = 40;
-const D_MATCH = (22.31 * S19) / (1.02 * 2 * Math.tan((FOV_MATCH / 2) * Math.PI / 180) * (1080 / 1920));
+const D_MATCH = W19 / ((MATCH.w / 1080) * 2 * Math.tan((FOV_MATCH / 2) * Math.PI / 180) * (1080 / 1920)) + 0;
 
 const POSE = {
   impacto: {pos: new Vector3(-2, 80, 136), look: new Vector3(-2, 13, 2), fov: 42} as Pose,
@@ -51,9 +71,27 @@ const cameraAt = (t: number) => {
     const p = orbit(theta, r, h, look, 42 - 2 * q);
     return {pos: p.pos, quat: qOf(p), fov: p.fov};
   }
-  if (t < E.match) return blend(POSE.revelado, POSE.picado, prog(t, E.dive0, E.dive1, easeIn));
+  if (t < E.match) {
+    // se acerca de frente al «9» y lo atraviesa por el agujero, acelerando
+    const front: Pose = {pos: new Vector3(HOLE.x, HOLE.y + 4, FACE19 + 46), look: HOLE.clone(), fov: 50};
+    const thru: Pose = {pos: new Vector3(HOLE.x, HOLE.y, -D19 / 2 - 3), look: new Vector3(HOLE.x, HOLE.y - 2, -60), fov: 62};
+    const mid = E.dive0 + 0.72;
+    if (t < mid) {
+      // posición y punto de mira interpolados por separado: el «19» no sale nunca del encuadre
+      const q = prog(t, E.dive0, mid, (x) => {const u = clamp(x); return u * u * (3 - 2 * u);});
+      const pos = POSE.revelado.pos.clone().lerp(front.pos, q), look = POSE.revelado.look.clone().lerp(front.look, Math.pow(q, 0.6));
+      return {pos, quat: qOf({pos, look, fov: 0}), fov: lerp(POSE.revelado.fov, front.fov, q)};
+    }
+    return blend(front, thru, prog(t, mid, E.dive1, easeIn));
+  }
   // del «19» a cámara alejada: arranca rápido y se posa
-  return blend(POSE.dorsal, POSE.enlace, prog(t, E.match + 0.25, E.anchor, easeOut));
+  // el «19» dorado gira (se ve que es un volumen) y la cámara se aleja en arco hasta el plano de enlace
+  const q = prog(t, E.match + 0.1, E.anchor, (x) => {const u = clamp(x); return 1 - Math.pow(1 - u, 2.4);});
+  const b = blend(POSE.dorsal, POSE.enlace, q);
+  const arc = Math.sin(Math.PI * Math.min(1, q * 1.15)) * 55;
+  b.pos.add(new Vector3(arc, arc * 0.15, 0));
+  const look = C19.clone().lerp(POSE.enlace.look, q);
+  return {pos: b.pos, quat: qOf({pos: b.pos, look, fov: b.fov}), fov: b.fov};
 };
 
 // En el corte por forma la cámara queda dentro de las gradas: el plano cercano recorta lo que hay
@@ -65,7 +103,7 @@ const SKY = {
   dusk: {top: new Color('#24345e'), hor: new Color('#f2a66a'), sun: new Color('#ffc591'), sunI: 2.8, hemi: 0.9},
   night: {top: new Color('#0b1022'), hor: new Color('#7a2f3f'), sun: new Color('#ff9a6a'), sunI: 0.9, hemi: 0.45},
 };
-const RED = new Color('#C8102E');
+const RED = new Color(N19_RED);
 
 const Sky: React.FC<{top: Color; hor: Color}> = ({top, hor}) => {
   const geo = useMemo(() => {
@@ -92,7 +130,7 @@ const Rig: React.FC<{t: number}> = ({t}) => {
     camera.updateProjectionMatrix();
     // corte por forma: niebla roja (la camiseta) que se retira y deja ver el estadio
     if (t >= E.match) {
-      const q = prog(t, E.match, E.match + 0.7);
+      const q = prog(t, E.match + 0.15, E.match + 1.3);
       const night = SKY.night;
       scene.fog = new Fog(RED.clone().lerp(night.hor, q), lerp(D_MATCH + 4, 900, q), lerp(D_MATCH + 12, 2600, q));
     } else scene.fog = new Fog(SKY.dusk.hor, 700, 2800);
@@ -144,7 +182,9 @@ const World: React.FC<{t: number}> = ({t}) => {
       o.traverse((x) => {const m = x as Mesh; if (m.isMesh) {m.material = mat; m.castShadow = true; m.receiveShadow = true;}});
       return {o, mat};
     };
-    return {n19: get('N19', S19), anos: get('ANOS', SANOS)};
+    const mat = new MeshStandardMaterial({color: '#cdc7bb', roughness: 0.92});
+    const n19 = new Mesh(n19Geometry(), mat); n19.castShadow = true; n19.receiveShadow = true;
+    return {n19: {o: n19, mat}, anos: get('ANOS', SANOS)};
   }, [let_]);
   if (!stadium || !letters) return null;
 
@@ -156,9 +196,10 @@ const World: React.FC<{t: number}> = ({t}) => {
   letters.n19.o.visible = t >= E.drop19;
   letters.anos.o.visible = t >= E.dropAnos;
   // el «19» llega dorado del dorsal y se vuelve hormigón
-  const g = t >= E.match ? 1 - prog(t, E.match + 0.15, E.match + 0.9) : 0;
-  letters.n19.mat.color.set('#cdc7bb').lerp(new Color('#FFC928'), g);
-  letters.n19.mat.emissive.set('#9a6400').multiplyScalar(g);
+  const g = t >= E.match ? 1 - prog(t, E.match + 0.5, E.match + 1.8) : 0;
+  letters.n19.mat.color.set('#cdc7bb').lerp(new Color(N19_GOLD), g);
+  letters.n19.mat.emissive.set(N19_GOLD).multiplyScalar(0.62 * g);
+  letters.n19.mat.roughness = lerp(0.92, 0.45, g);
 
   const ph = t >= E.match ? SKY.night : SKY.dusk;
   return (

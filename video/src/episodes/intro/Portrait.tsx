@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {IMG} from './assets';
-import {FRAME_FILL} from './Paper';
-import {E, easeIn, fall, lerp, prog, shake} from './tl';
+import {MATCH, naturalBox, placeOver} from './numero';
+import {E, clamp, easeIn, easeOut, fall, lerp, prog, shake} from './tl';
 
 const GOLD = '#FFC928';
 // Letras doradas con volumen (extrusión con capas de sombra) que caen a plomo
@@ -23,44 +23,69 @@ const Gold: React.FC<{t: number; at: number; text: string; size: number; top: nu
   };
 
 // Imagen a pantalla completa ajustada a la altura (1024×1536 → 1280×1920, recorte lateral)
-const Fill: React.FC<{src: string; scale: number; z?: number; blur?: number}> = ({src, scale, z = 0, blur = 0}) => (
-  <Img src={staticFile(src)} style={{position: 'absolute', left: -100, top: 0, width: 1280, height: 1920, zIndex: z,
-    transform: `scale(${scale})`, transformOrigin: '50% 50%', filter: blur ? `blur(${blur}px)` : undefined}} />
+type K = 'retrato' | 'europa' | 'mundial' | 'dorsal';
+const Pic: React.FC<{src: string; k: K; over?: K; opacity?: number; scale?: number}> = ({src, k, over, opacity = 1, scale = 1}) => (
+  <Img src={staticFile(src)} style={{...placeOver(k, over ?? k), opacity, transform: `scale(${scale})`, transformOrigin: '540px 960px'}} />
 );
+
+/* Capa con zoom anclado al «19»: el punto `origin` (en la escena natural) acaba en `to` en pantalla. */
+type P = {x: number; y: number};
+const Zoom: React.FC<{z: number; origin: P; to: P; blur?: number; zIndex: number; children: React.ReactNode}> = ({z, origin, to, blur = 0, zIndex, children}) => (
+  <div style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, zIndex, transformOrigin: `${origin.x}px ${origin.y}px`,
+    transform: `translate(${to.x - origin.x}px, ${to.y - origin.y}px) scale(${z})`, filter: blur > 0.05 ? `blur(${blur}px)` : undefined}}>
+    {children}
+  </div>
+);
+const lerpP = (a: P, b: P, q: number): P => ({x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q)});
+const logLerp = (a: number, b: number, q: number) => Math.exp(lerp(Math.log(a), Math.log(b), q));
 
 export const Portrait: React.FC<{t: number}> = ({t}) => {
   const [sx, sy] = [E.l19, E.europa, E.mundo].map((h) => shake(t, h, 16)).reduce((a, b) => [a[0] + b[0], a[1] + b[1]], [0, 0]);
   let body: React.ReactNode;
   if (t < E.europa) {
-    const sc = lerp(FRAME_FILL, 1.1, prog(t, E.p6, E.europa));
+    // el «19» dorado del contrato es el del pecho: la cámara se aleja y aparece Lamine
+    const R = naturalBox('retrato');
+    const pull = prog(t, E.p6, E.p6 + 0.6, easeOut);
+    const z = logLerp(MATCH.w / R.w, 1, pull) * lerp(1, 1.06, prog(t, E.p6 + 0.6, E.europa));
+    const to = lerpP(MATCH, R, pull);
+    const blur = 5 * Math.pow(1 - pull, 2) * clamp((t - E.p6) / 0.06);
+    const dors = clamp(1 - pull / 0.4);
     body = <>
-      <Fill src={IMG.retrato} scale={sc} />
-      <Gold t={t} at={E.l19} text="19 AÑOS" size={330} top={130} z={1} />
-      <Fill src={IMG.retratoT} scale={sc} z={2} />
+      <Zoom z={z} origin={R} to={to} blur={blur} zIndex={0}><Pic src={IMG.retrato} k="retrato" /></Zoom>
+      <div style={{position: 'absolute', inset: 0, zIndex: 1}}><Gold t={t} at={E.l19} text="19 AÑOS" size={330} top={130} z={1} /></div>
+      <Zoom z={z} origin={R} to={to} blur={blur} zIndex={2}>
+        <Pic src={IMG.retratoT} k="retrato" />
+        {dors > 0 && <Pic src={IMG.dorsal} k="dorsal" over="retrato" opacity={dors} />}
+      </Zoom>
       {t >= E.i05a && t < E.l19 + 0.1 && <div style={{position: 'absolute', left: 0, right: 0, top: 1330, zIndex: 3, textAlign: 'center',
         font: '400 84px Anton', color: '#fff', WebkitTextStroke: '10px #1a0a12', paintOrder: 'stroke fill'}}>HOY TIENE</div>}
     </>;
   } else if (t < E.mundo) {
     const sc = lerp(1.02, 1.08, prog(t, E.europa, E.mundo));
     body = <>
-      <Fill src={IMG.europa} scale={sc} />
+      <Pic src={IMG.europa} k="europa" scale={sc} />
       <Gold t={t} at={E.europa} text="CAMPEÓN DE" size={120} top={70} z={1} />
       <Gold t={t} at={E.europa + 0.12} text="EUROPA" size={300} top={170} z={1} />
-      <Fill src={IMG.europaT} scale={sc} z={2} />
+      <div style={{position: 'absolute', inset: 0, zIndex: 2}}><Pic src={IMG.europaT} k="europa" scale={sc} /></div>
       <Gold t={t} at={E.europa + 0.24} text="2024" size={110} top={1250} z={3} />
     </>;
-  } else if (t < E.dorsal) {
-    const sc = lerp(1.02, 1.07, prog(t, E.mundo, E.dorsal));
-    body = <>
-      <Fill src={IMG.mundial} scale={sc} />
-      <Fill src={IMG.mundialT} scale={sc} z={2} />
-      <Gold t={t} at={E.mundo} text="CAMPEÓN DEL" size={120} top={1170} z={3} />
-      <Gold t={t} at={E.mundo + 0.12} text="MUNDO 2026" size={196} top={1290} z={3} />
-    </>;
   } else {
-    // zoom acelerado hacia el dorsal: el «19» crece hasta el tamaño del «19» de hormigón
+    // zoom acelerado al «19» del pecho hasta el tamaño del «19» del estadio (corte por forma)
+    const M = naturalBox('mundial');
     const q = prog(t, E.dorsal, E.match, easeIn);
-    body = <Fill src={IMG.dorsal} scale={lerp(1.0, 1.25, q)} blur={q > 0.6 ? (q - 0.6) * 8 : 0} />;
+    const z = t < E.dorsal ? lerp(1, 1.05, prog(t, E.mundo, E.dorsal)) : logLerp(1.05, MATCH.w / M.w, q);
+    const to = lerpP(M, MATCH, q);
+    const blur = 7 * Math.pow(Math.sin(Math.PI * q), 2);
+    const dors = prog(q, 0.45, 0.85);
+    body = <>
+      <Zoom z={z} origin={M} to={to} blur={blur} zIndex={0}><Pic src={IMG.mundial} k="mundial" /></Zoom>
+      <Zoom z={z} origin={M} to={to} blur={blur} zIndex={2}>
+        <Pic src={IMG.mundialT} k="mundial" />
+        {dors > 0 && <Pic src={IMG.dorsal} k="dorsal" over="mundial" opacity={dors} />}
+        <Gold t={t} at={E.mundo} text="CAMPEÓN DEL" size={120} top={1170} z={3} />
+        <Gold t={t} at={E.mundo + 0.12} text="MUNDO 2026" size={196} top={1290} z={3} />
+      </Zoom>
+    </>;
   }
   return <AbsoluteFill style={{background: '#3a1424', overflow: 'hidden', transform: `translate(${sx}px,${sy}px)`}}>{body}</AbsoluteFill>;
 };
