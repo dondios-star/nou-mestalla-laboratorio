@@ -37,7 +37,7 @@ if MODE == 'dec':
     ev['A'] = t + 0.2; t = say('e04a', ev['A']); ev['dA'] = ev['A'] + 0.75
     ev['e04b'] = t + 0.12; t = say('e04b', ev['e04b'])
     ev['signA'] = ev['e04b'] + word('e04b', 'viejo'); ev['vendido'] = ev['e04b'] + word('e04b', 'paguen')
-    ev['grow0'] = ev['e04b'] + word('e04b', 'dinero'); ev['grow1'] = ev['e04b'] + word('e04b', 'seguro') + 0.5
+    ev['grow0'] = ev['dA'] + 0.3; ev['grow1'] = ev['e04b'] + word('e04b', 'seguro') + 0.5   # la obra sube poco a poco
     ev['B'] = t + 0.2; t = say('e05a', ev['B']); ev['dB'] = ev['B'] + 0.75
     ev['e05b'] = t + 0.12; t = say('e05b', ev['e05b'])
     for n in ('villa', 'silva', 'mata'): ev[n] = ev['e05b'] + word('e05b', n)
