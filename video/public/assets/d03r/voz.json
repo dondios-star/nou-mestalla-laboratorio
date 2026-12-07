@@ -1,0 +1,772 @@
+{
+ "r01": {
+  "who": "N",
+  "text": "¿Recuerdas las tres puertas?",
+  "dur": 1.802,
+  "take": 0,
+  "score": 1.0,
+  "heard": "¿Recuerdas las tres puertas?",
+  "words": [
+   {
+    "w": "¿Recuerdas",
+    "s": 0.0,
+    "e": 0.58
+   },
+   {
+    "w": "las",
+    "s": 0.58,
+    "e": 0.76
+   },
+   {
+    "w": "tres",
+    "s": 0.76,
+    "e": 0.98
+   },
+   {
+    "w": "puertas?",
+    "s": 0.98,
+    "e": 1.46
+   }
+  ]
+ },
+ "r02": {
+  "who": "N",
+  "text": "Vamos a ver qué había detrás.",
+  "dur": 1.965,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Vamos a ver qué había detrás.",
+  "words": [
+   {
+    "w": "Vamos",
+    "s": 0.0,
+    "e": 0.24
+   },
+   {
+    "w": "a",
+    "s": 0.24,
+    "e": 0.42
+   },
+   {
+    "w": "ver",
+    "s": 0.42,
+    "e": 0.6
+   },
+   {
+    "w": "qué",
+    "s": 0.6,
+    "e": 0.9
+   },
+   {
+    "w": "había",
+    "s": 0.9,
+    "e": 1.1
+   },
+   {
+    "w": "detrás.",
+    "s": 1.1,
+    "e": 1.54
+   }
+  ]
+ },
+ "rA1": {
+  "who": "N",
+  "text": "Puerta A. El plan era pagar la obra vendiendo el viejo Mestalla.",
+  "dur": 4.098,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Puerta A. El plan era pagar la obra vendiendo el viejo Mestalla.",
+  "words": [
+   {
+    "w": "Puerta",
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "w": "A.",
+    "s": 0.38,
+    "e": 0.62
+   },
+   {
+    "w": "El",
+    "s": 1.06,
+    "e": 1.18
+   },
+   {
+    "w": "plan",
+    "s": 1.18,
+    "e": 1.42
+   },
+   {
+    "w": "era",
+    "s": 1.42,
+    "e": 1.58
+   },
+   {
+    "w": "pagar",
+    "s": 1.58,
+    "e": 1.86
+   },
+   {
+    "w": "la",
+    "s": 1.86,
+    "e": 2.1
+   },
+   {
+    "w": "obra",
+    "s": 2.1,
+    "e": 2.34
+   },
+   {
+    "w": "vendiendo",
+    "s": 2.34,
+    "e": 2.9
+   },
+   {
+    "w": "el",
+    "s": 2.9,
+    "e": 3.02
+   },
+   {
+    "w": "viejo",
+    "s": 3.02,
+    "e": 3.32
+   },
+   {
+    "w": "Mestalla.",
+    "s": 3.32,
+    "e": 3.8
+   }
+  ]
+ },
+ "rA2": {
+  "who": "N",
+  "text": "Pero llegó la crisis… y no se vendió. Hoy sigue a la venta.",
+  "dur": 3.624,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Pero llegó la crisis y no se vendió. Hoy sigue a la venta.",
+  "words": [
+   {
+    "w": "Pero",
+    "s": 0.0,
+    "e": 0.16
+   },
+   {
+    "w": "llegó",
+    "s": 0.16,
+    "e": 0.42
+   },
+   {
+    "w": "la",
+    "s": 0.42,
+    "e": 0.6
+   },
+   {
+    "w": "crisis…",
+    "s": 0.6,
+    "e": 1.0
+   },
+   {
+    "w": "y",
+    "s": 1.0,
+    "e": 1.5
+   },
+   {
+    "w": "no",
+    "s": 1.5,
+    "e": 1.64
+   },
+   {
+    "w": "se",
+    "s": 1.64,
+    "e": 1.78
+   },
+   {
+    "w": "vendió.",
+    "s": 1.78,
+    "e": 2.2
+   },
+   {
+    "w": "Hoy",
+    "s": 2.52,
+    "e": 2.74
+   },
+   {
+    "w": "sigue",
+    "s": 2.74,
+    "e": 3.08
+   },
+   {
+    "w": "a",
+    "s": 3.08,
+    "e": 3.22
+   },
+   {
+    "w": "la",
+    "s": 3.22,
+    "e": 3.28
+   },
+   {
+    "w": "venta.",
+    "s": 3.28,
+    "e": 3.6
+   }
+  ]
+ },
+ "rA3": {
+  "who": "N",
+  "text": "Vendiéndolo antes, habría dinero para seguir… aunque fuera menos.",
+  "dur": 4.397,
+  "take": 0,
+  "score": 0.889,
+  "heard": "Vendiendolo antes, habría dinero para seguir, aunque fuera menos.",
+  "words": [
+   {
+    "w": "Vendiéndolo",
+    "s": 0.2,
+    "e": 0.8
+   },
+   {
+    "w": "antes,",
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "w": "habría",
+    "s": 1.48,
+    "e": 1.88
+   },
+   {
+    "w": "dinero",
+    "s": 1.88,
+    "e": 2.16
+   },
+   {
+    "w": "para",
+    "s": 2.16,
+    "e": 2.46
+   },
+   {
+    "w": "seguir…",
+    "s": 2.46,
+    "e": 2.82
+   },
+   {
+    "w": "aunque",
+    "s": 3.12,
+    "e": 3.26
+   },
+   {
+    "w": "fuera",
+    "s": 3.26,
+    "e": 3.58
+   },
+   {
+    "w": "menos.",
+    "s": 3.58,
+    "e": 3.86
+   }
+  ]
+ },
+ "rB1": {
+  "who": "N",
+  "text": "Puerta B. David Villa, David Silva y Juan Mata se acabaron vendiendo, en 2010 y 2011.",
+  "dur": 6.338,
+  "take": 0,
+  "score": 0.778,
+  "heard": "Puerta B. David Villa, David Silva y Juan Mata se acabaron vendiendo en 2010 y 2011.",
+  "words": [
+   {
+    "w": "Puerta",
+    "s": 0.0,
+    "e": 0.38
+   },
+   {
+    "w": "B.",
+    "s": 0.38,
+    "e": 0.5
+   },
+   {
+    "w": "David",
+    "s": 0.58,
+    "e": 0.8
+   },
+   {
+    "w": "Villa,",
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "w": "David",
+    "s": 1.32,
+    "e": 1.52
+   },
+   {
+    "w": "Silva",
+    "s": 1.52,
+    "e": 1.96
+   },
+   {
+    "w": "y",
+    "s": 1.96,
+    "e": 2.18
+   },
+   {
+    "w": "Juan",
+    "s": 2.18,
+    "e": 2.4
+   },
+   {
+    "w": "Mata",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "w": "se",
+    "s": 2.72,
+    "e": 2.9
+   },
+   {
+    "w": "acabaron",
+    "s": 2.9,
+    "e": 3.34
+   },
+   {
+    "w": "vendiendo,",
+    "s": 3.34,
+    "e": 3.92
+   },
+   {
+    "w": "en",
+    "s": 3.92,
+    "e": 4.48
+   },
+   {
+    "w": "2010",
+    "s": 4.54,
+    "e": 5.14
+   },
+   {
+    "w": "y",
+    "s": 5.14,
+    "e": 5.52
+   },
+   {
+    "w": "2011.",
+    "s": 5.52,
+    "e": 6.04
+   }
+  ]
+ },
+ "rB2": {
+  "who": "N",
+  "text": "Y aun así, la obra siguió parada hasta 2025.",
+  "dur": 3.624,
+  "take": 0,
+  "score": 0.7,
+  "heard": "Y aún así, la obra siguió parada hasta 2025.",
+  "words": [
+   {
+    "w": "Y",
+    "s": 0.0,
+    "e": 0.36
+   },
+   {
+    "w": "aun",
+    "s": 0.36,
+    "e": 0.5
+   },
+   {
+    "w": "así,",
+    "s": 0.5,
+    "e": 0.84
+   },
+   {
+    "w": "la",
+    "s": 0.96,
+    "e": 1.02
+   },
+   {
+    "w": "obra",
+    "s": 1.02,
+    "e": 1.24
+   },
+   {
+    "w": "siguió",
+    "s": 1.24,
+    "e": 1.6
+   },
+   {
+    "w": "parada",
+    "s": 1.6,
+    "e": 1.94
+   },
+   {
+    "w": "hasta",
+    "s": 1.94,
+    "e": 2.16
+   },
+   {
+    "w": "2025.",
+    "s": 2.16,
+    "e": 2.64
+   }
+  ]
+ },
+ "rB3": {
+  "who": "N",
+  "text": "Vendiéndolos en 2009, quizá habría estadio… pero un equipo más débil.",
+  "dur": 5.171,
+  "take": 0,
+  "score": 0.909,
+  "heard": "Vendiendolos en 2009, quizá habría estadio pero un equipo más débil.",
+  "words": [
+   {
+    "w": "Vendiéndolos",
+    "s": 0.18,
+    "e": 0.78
+   },
+   {
+    "w": "en",
+    "s": 0.78,
+    "e": 0.9
+   },
+   {
+    "w": "2009,",
+    "s": 0.9,
+    "e": 1.5
+   },
+   {
+    "w": "quizá",
+    "s": 1.98,
+    "e": 2.4
+   },
+   {
+    "w": "habría",
+    "s": 2.4,
+    "e": 2.8
+   },
+   {
+    "w": "estadio…",
+    "s": 2.84,
+    "e": 3.44
+   },
+   {
+    "w": "pero",
+    "s": 3.44,
+    "e": 3.78
+   },
+   {
+    "w": "un",
+    "s": 3.78,
+    "e": 3.94
+   },
+   {
+    "w": "equipo",
+    "s": 3.94,
+    "e": 4.22
+   },
+   {
+    "w": "más",
+    "s": 4.22,
+    "e": 4.5
+   },
+   {
+    "w": "débil.",
+    "s": 4.5,
+    "e": 4.86
+   }
+  ]
+ },
+ "rC1": {
+  "who": "N",
+  "text": "Puerta C. En 2014 se vendió el club… y la obra tardó diez años más en volver a arrancar.",
+  "dur": 5.918,
+  "take": 0,
+  "score": 0.895,
+  "heard": "Puérta C. En 2014 se vendió el club y la obra tardó 10 años más en volver a arrancar.",
+  "words": [
+   {
+    "w": "Puerta",
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "w": "C.",
+    "s": 0.34,
+    "e": 0.54
+   },
+   {
+    "w": "En",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "w": "2014",
+    "s": 1.4,
+    "e": 2.0
+   },
+   {
+    "w": "se",
+    "s": 2.0,
+    "e": 2.34
+   },
+   {
+    "w": "vendió",
+    "s": 2.34,
+    "e": 2.68
+   },
+   {
+    "w": "el",
+    "s": 2.68,
+    "e": 2.78
+   },
+   {
+    "w": "club…",
+    "s": 2.78,
+    "e": 3.0
+   },
+   {
+    "w": "y",
+    "s": 3.0,
+    "e": 3.14
+   },
+   {
+    "w": "la",
+    "s": 3.14,
+    "e": 3.24
+   },
+   {
+    "w": "obra",
+    "s": 3.24,
+    "e": 3.44
+   },
+   {
+    "w": "tardó",
+    "s": 3.44,
+    "e": 3.92
+   },
+   {
+    "w": "diez",
+    "s": 3.92,
+    "e": 4.18
+   },
+   {
+    "w": "años",
+    "s": 4.18,
+    "e": 4.42
+   },
+   {
+    "w": "más",
+    "s": 4.42,
+    "e": 4.66
+   },
+   {
+    "w": "en",
+    "s": 4.66,
+    "e": 4.86
+   },
+   {
+    "w": "volver",
+    "s": 4.86,
+    "e": 5.04
+   },
+   {
+    "w": "a",
+    "s": 5.04,
+    "e": 5.22
+   },
+   {
+    "w": "arrancar.",
+    "s": 5.22,
+    "e": 5.62
+   }
+  ]
+ },
+ "rC2": {
+  "who": "N",
+  "text": "Hoy sí hay fecha: el verano de 2027.",
+  "dur": 3.062,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Hoy sí hay fecha, el verano de 2027.",
+  "words": [
+   {
+    "w": "Hoy",
+    "s": 0.0,
+    "e": 0.2
+   },
+   {
+    "w": "sí",
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "w": "hay",
+    "s": 0.4,
+    "e": 0.52
+   },
+   {
+    "w": "fecha:",
+    "s": 0.52,
+    "e": 0.98
+   },
+   {
+    "w": "el",
+    "s": 1.14,
+    "e": 1.24
+   },
+   {
+    "w": "verano",
+    "s": 1.24,
+    "e": 1.58
+   },
+   {
+    "w": "de",
+    "s": 1.58,
+    "e": 1.72
+   },
+   {
+    "w": "2027.",
+    "s": 2.08,
+    "e": 2.68
+   }
+  ]
+ },
+ "rC3": {
+  "who": "N",
+  "text": "Con esa fecha en 2014, quizá habría acabado antes… o quizá nadie lo habría comprado.",
+  "dur": 5.639,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Con esa fecha en 2014, quizá habría acabado antes o quizá nadie lo habría comprado.",
+  "words": [
+   {
+    "w": "Con",
+    "s": 0.0,
+    "e": 0.34
+   },
+   {
+    "w": "esa",
+    "s": 0.34,
+    "e": 0.54
+   },
+   {
+    "w": "fecha",
+    "s": 0.54,
+    "e": 0.9
+   },
+   {
+    "w": "en",
+    "s": 0.9,
+    "e": 1.0
+   },
+   {
+    "w": "2014,",
+    "s": 1.18,
+    "e": 1.78
+   },
+   {
+    "w": "quizá",
+    "s": 2.06,
+    "e": 2.36
+   },
+   {
+    "w": "habría",
+    "s": 2.36,
+    "e": 2.7
+   },
+   {
+    "w": "acabado",
+    "s": 2.7,
+    "e": 3.12
+   },
+   {
+    "w": "antes…",
+    "s": 3.12,
+    "e": 3.44
+   },
+   {
+    "w": "o",
+    "s": 3.44,
+    "e": 3.82
+   },
+   {
+    "w": "quizá",
+    "s": 3.82,
+    "e": 4.16
+   },
+   {
+    "w": "nadie",
+    "s": 4.16,
+    "e": 4.38
+   },
+   {
+    "w": "lo",
+    "s": 4.38,
+    "e": 4.58
+   },
+   {
+    "w": "habría",
+    "s": 4.58,
+    "e": 4.86
+   },
+   {
+    "w": "comprado.",
+    "s": 4.86,
+    "e": 5.3
+   }
+  ]
+ },
+ "r09": {
+  "who": "N",
+  "text": "Ninguna puerta era fácil. ¿Cuál habrías abierto tú?",
+  "dur": 3.33,
+  "take": 0,
+  "score": 1.0,
+  "heard": "Ninguna puerta era fácil. ¿Cuál habrías abierto tú?",
+  "words": [
+   {
+    "w": "Ninguna",
+    "s": 0.0,
+    "e": 0.48
+   },
+   {
+    "w": "puerta",
+    "s": 0.48,
+    "e": 0.78
+   },
+   {
+    "w": "era",
+    "s": 0.78,
+    "e": 1.02
+   },
+   {
+    "w": "fácil.",
+    "s": 1.02,
+    "e": 1.44
+   },
+   {
+    "w": "¿Cuál",
+    "s": 1.78,
+    "e": 2.04
+   },
+   {
+    "w": "habrías",
+    "s": 2.04,
+    "e": 2.4
+   },
+   {
+    "w": "abierto",
+    "s": 2.4,
+    "e": 2.8
+   },
+   {
+    "w": "tú?",
+    "s": 2.8,
+    "e": 3.04
+   }
+  ]
+ }
+}

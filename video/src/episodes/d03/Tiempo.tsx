@@ -54,7 +54,8 @@ const yearPose = (E: Ev, i: number, t: number): Pose => {
   const d = t - [E.dA, E.dB, E.dC][i];
   if (i === 0) {const th = -0.45 + 0.03 * d; return {pos: new Vector3(Math.sin(th) * 330, 215 - 3 * d, Math.cos(th) * 330), look: new Vector3(0, 5, 0), fov: 42};}
   if (i === 1) return {pos: new Vector3(-30 + 1.5 * d, 125 - 2 * d, 95), look: new Vector3(0, 2, -4), fov: 56};
-  return {pos: new Vector3(55 - 3 * d, 42, 235 - 4 * d), look: new Vector3(0, 30, 118), fov: 44};
+  const dc = 9 * (1 - Math.exp(-d / 9));   // se acerca cada vez más despacio (la respuesta se queda más tiempo)
+  return {pos: new Vector3(55 - 3 * dc, 42, 235 - 4 * dc), look: new Vector3(0, 30, 118), fov: 44};
 };
 type Cam = {pos: Vector3; quat: ReturnType<typeof qOf>; fov: number};
 const toCam = (p: Pose): Cam => ({pos: p.pos, quat: qOf(p), fov: p.fov});
