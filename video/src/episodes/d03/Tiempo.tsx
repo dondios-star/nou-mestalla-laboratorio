@@ -3,17 +3,21 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {
   BufferGeometry, Color, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, Fog, Group, InstancedMesh, Mesh, MeshBasicMaterial,
-  MeshStandardMaterial, Object3D, PCFSoftShadowMap, Path, PerspectiveCamera, Plane, Shape, Vector2, Vector3, BoxGeometry, ConeGeometry,
+  MeshStandardMaterial, Object3D, PCFSoftShadowMap, Path, PerspectiveCamera, Plane, Shape, Vector2, Vector3, ConeGeometry,
 } from 'three';
 import {useGLB} from '../intro/assets';
 import {N19_GOLD, N19_RED} from '../intro/numero';
 import {ANCHOR_POSE, C19, D_MATCH, FACE19, P19, Pose, POSE, SKY, Sky, blend, n19Geometry, qOf} from '../intro/Stadium';
 import {DIGITS} from './digitos.generated';
-import {E, clamp, easeIn, easeOut, fall, lerp, prog, seeded, smooth} from './tl';
+import {Ev, clamp, easeIn, easeOut, lerp, prog, seeded} from './tl';
+
+/* Qué cambia entre la decisión y la respuesta: los tiempos y los hierbajos de cada año.
+   La cubierta completa de cada año aparece en roof0, roof1 o roof2 (si existe). */
+export type Sc = {E: Ev; weeds: boolean[]};
 
 /* Decisión 3 «La máquina del tiempo»: el «19» de hormigón es ahora un contador que rueda hacia atrás hasta 0
    mientras el estadio se desmonta; sobre el solar se levantan tres puertas (2007, 2009, 2014) y cada opción
-   cruza la suya. Coordenadas en metros, como en la intro. */
+   cruza la suya. La respuesta usa la misma escena con otros tiempos. Coordenadas en metros, como en la intro. */
 
 /* ------------------------------------------------------------------ cifras en Anton extruidas */
 const geoCache = new Map<string, ExtrudeGeometry>();
@@ -46,7 +50,7 @@ const P: Record<string, Pose> = {
   start: {pos: new Vector3(C19.x, 42, 78), look: C19.clone(), fov: 50},
 };
 const doorFront = (i: number): Pose => ({pos: new Vector3(DOOR_X[i], DOOR_H / 2, DOOR_Z + 4), look: new Vector3(DOOR_X[i], DOOR_H / 2, DOOR_Z - 10), fov: 50});
-const yearPose = (i: number, t: number): Pose => {
+const yearPose = (E: Ev, i: number, t: number): Pose => {
   const d = t - [E.dA, E.dB, E.dC][i];
   if (i === 0) {const th = -0.45 + 0.03 * d; return {pos: new Vector3(Math.sin(th) * 330, 215 - 3 * d, Math.cos(th) * 330), look: new Vector3(0, 5, 0), fov: 42};}
   if (i === 1) return {pos: new Vector3(-30 + 1.5 * d, 125 - 2 * d, 95), look: new Vector3(0, 2, -4), fov: 56};
@@ -55,7 +59,7 @@ const yearPose = (i: number, t: number): Pose => {
 type Cam = {pos: Vector3; quat: ReturnType<typeof qOf>; fov: number};
 const toCam = (p: Pose): Cam => ({pos: p.pos, quat: qOf(p), fov: p.fov});
 
-const cameraAt = (t: number): Cam => {
+const cameraAt = (E: Ev, t: number): Cam => {
   if (t < E.m1) {
     const q = prog(t, E.push0, E.m1 - 0.1, (x) => {const u = clamp(x); return 1 - Math.pow(1 - u * u, 2);});
     const pos = ANCHOR_POSE.pos.clone().lerp(POSE.dorsal.pos, q);
@@ -64,9 +68,9 @@ const cameraAt = (t: number): Cam => {
   }
   if (t < E.A) return blend(P.start, P.doors, prog(t, E.m2 + 0.2, E.doors + 0.6));
   const starts = [E.A, E.B, E.C], dives = [E.dA, E.dB, E.dC];
-  if (t >= E.rew0) return blend(yearPose(2, t), P.doors, prog(t, E.rew0, E.rew1));
+  if (t >= E.rew0) return blend(yearPose(E, 2, t), P.doors, prog(t, E.rew0, E.rew1));
   for (let i = 2; i >= 0; i--) {
-    if (t >= dives[i]) return toCam(yearPose(i, t));
+    if (t >= dives[i]) return toCam(yearPose(E, i, t));
     if (t >= starts[i]) return blend(P.doors, doorFront(i), prog(t, starts[i], dives[i], easeIn));
   }
   return toCam(P.doors);
@@ -74,10 +78,10 @@ const cameraAt = (t: number): Cam => {
 
 /* ------------------------------------------------------------------ estado de la escena */
 // Qué se ve: el contador y las puertas (solar) o la escena del año de cada opción
-const yearScene = (t: number) => (t >= E.rew0 ? -1 : t >= E.dC ? 2 : t >= E.C ? -1 : t >= E.dB ? 1 : t >= E.B ? -1 : t >= E.dA ? 0 : -1);
+const yearScene = (E: Ev, t: number) => (t >= E.rew0 ? -1 : t >= E.dC ? 2 : t >= E.C ? -1 : t >= E.dB ? 1 : t >= E.B ? -1 : t >= E.dA ? 0 : -1);
 // Altura hasta la que existe el estadio (recorte por arriba)
-const buildAt = (t: number) => {
-  const y = yearScene(t);
+const buildAt = (E: Ev, t: number) => {
+  const y = yearScene(E, t);
   if (t < E.m1) return 200;
   if (y === -1) return t < E.doors ? lerp(200, 0, prog(t, E.count0 + 0.3, E.count1)) : 0;
   if (y === 0) return lerp(0, 70, prog(t, E.grow0, E.grow1, easeOut));
@@ -87,17 +91,17 @@ const CUT = new Plane(new Vector3(0, 0, -1), 1e5);    // entrada en el «19» (c
 const CUTY = new Plane(new Vector3(0, -1, 0), 200);   // obra: lo que hay por encima no existe todavía
 const RED = new Color(N19_RED), WHITE = new Color('#fff6e4');
 
-const Rig: React.FC<{t: number}> = ({t}) => {
+const Rig: React.FC<{t: number; E: Ev}> = ({t, E}) => {
   const {camera, scene, gl} = useThree();
   useLayoutEffect(() => {
-    const c = cameraAt(t);
+    const c = cameraAt(E, t);
     camera.position.copy(c.pos); camera.quaternion.copy(c.quat);
     const cam = camera as PerspectiveCamera;
     cam.fov = c.fov; cam.far = 4000;
     cam.near = t < E.m1 ? lerp(1, D_MATCH - 28, prog(t, E.m1 - 0.75, E.m1 - 0.2)) : 0.5;
     gl.localClippingEnabled = true;
     CUT.constant = t < E.m1 ? lerp(150, FACE19 + 22, prog(t, E.push0, E.m1 - 0.35)) : 1e5;
-    CUTY.constant = buildAt(t);
+    CUTY.constant = buildAt(E, t);
     cam.updateProjectionMatrix();
     const night = SKY.night;
     if (t < E.m1) {
@@ -108,7 +112,7 @@ const Rig: React.FC<{t: number}> = ({t}) => {
       const q = prog(t, E.m2, E.m2 + 1.2);
       scene.fog = new Fog(WHITE.clone().lerp(night.hor, q), lerp(20, 900, q), lerp(90, 2600, q));
     }
-  }, [t, camera, scene, gl]);
+  }, [t, E, camera, scene, gl]);
   return null;
 };
 
@@ -116,7 +120,7 @@ const Rig: React.FC<{t: number}> = ({t}) => {
 const concrete = () => new MeshStandardMaterial({color: '#cdc7bb', roughness: 0.92});
 
 // Contador: 19 (dorsal) → 18 … 0 (Anton). Media vuelta por número; se cambia de cifra con el número de canto.
-const Counter: React.FC<{t: number}> = ({t}) => {
+const Counter: React.FC<{t: number; E: Ev}> = ({t, E}) => {
   const mats = useMemo(() => ({c: concrete(), g: new MeshStandardMaterial({color: N19_GOLD, emissive: N19_GOLD, emissiveIntensity: 0.6, roughness: 0.45})}), []);
   const n19 = useMemo(() => n19Geometry(), []);
   if (t >= E.doors + 0.6) return null;
@@ -134,13 +138,13 @@ const Counter: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-const Doors: React.FC<{t: number}> = ({t}) => {
+const Doors: React.FC<{t: number; E: Ev}> = ({t, E}) => {
   const mats = useMemo(() => ({
     frame: new MeshStandardMaterial({color: '#2b0c1b', roughness: 0.5, metalness: 0.3}),
     gold: new MeshStandardMaterial({color: N19_GOLD, emissive: N19_GOLD, emissiveIntensity: 0.5, roughness: 0.4}),
     glow: [0, 1, 2].map(() => new MeshBasicMaterial({color: '#ffe2a8', transparent: true, side: DoubleSide, fog: false})),
   }), []);
-  const y = yearScene(t);
+  const y = yearScene(E, t);
   if (t < E.doors || y !== -1) return null;
   const rise = -30 * (1 - easeOut(prog(t, E.doors, E.doors + 0.6)));
   const active = t >= E.C ? 2 : t >= E.B ? 1 : t >= E.A ? 0 : -1;
@@ -164,33 +168,14 @@ const Doors: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-// B: billetes rojos (la deuda) que caen y se amontonan sobre el césped
-const Bills: React.FC<{t: number}> = ({t}) => {
-  const n = 700;
-  const mesh = useMemo(() => new InstancedMesh(new BoxGeometry(5, 0.2, 2.4), new MeshStandardMaterial({color: '#c8102e', roughness: 0.7}), n), []);
-  const o = useMemo(() => new Object3D(), []);
-  if (yearScene(t) !== 1 || t < E.deudas - 0.5) return null;
-  for (let i = 0; i < n; i++) {
-    const a = seeded(i) * Math.PI * 2, r = Math.sqrt(seeded(i + 900)) * 34;
-    const x = Math.cos(a) * r * 1.3, z = Math.sin(a) * r * 0.9;
-    const h = 16 * Math.max(0, 1 - r / 34) + seeded(i + 1800) * 1.5;
-    const t0 = E.deudas - 0.5 + seeded(i + 2700) * 2.6;
-    const q = fall(t, t0, t0 + 0.8);
-    const yy = t < t0 ? -50 : lerp(110, h, q);
-    o.position.set(x, yy, z);
-    o.rotation.set((1 - q) * 6 * seeded(i + 3), seeded(i + 5) * 6, (1 - q) * 4 * seeded(i + 7));
-    o.updateMatrix(); mesh.setMatrixAt(i, o.matrix);
-  }
-  mesh.instanceMatrix.needsUpdate = true;
-  return <primitive object={mesh} />;
-};
-
-// C: hierbajos sobre el esqueleto parado y reloj de «fecha límite» en la fachada
-const Weeds: React.FC<{t: number}> = ({t}) => {
+// Hierbajos sobre el esqueleto parado (hasta que, en la simulación, se termina) y reloj de la fecha en la fachada
+const Weeds: React.FC<{t: number; sc: Sc}> = ({t, sc}) => {
   const n = 500;
   const mesh = useMemo(() => new InstancedMesh(new ConeGeometry(0.9, 3, 5), new MeshStandardMaterial({color: '#4f7a3a', roughness: 1}), n), []);
   const o = useMemo(() => new Object3D(), []);
-  if (yearScene(t) !== 2) return null;
+  const y = yearScene(sc.E, t);
+  const roof = sc.E[`roof${y}`];
+  if (y < 0 || !sc.weeds[y] || (roof !== undefined && t >= roof)) return null;
   for (let i = 0; i < n; i++) {
     const a = seeded(i + 11) * Math.PI * 2, r = 0.2 + 0.8 * Math.sqrt(seeded(i + 77));
     o.position.set(Math.cos(a) * r * 62, 1.2, Math.sin(a) * r * 44);
@@ -199,8 +184,8 @@ const Weeds: React.FC<{t: number}> = ({t}) => {
   mesh.instanceMatrix.needsUpdate = true;
   return <primitive object={mesh} />;
 };
-const Clock: React.FC<{t: number}> = ({t}) => {
-  if (yearScene(t) !== 2 || t < E.fecha - 0.1) return null;
+const Clock: React.FC<{t: number; E: Ev}> = ({t, E}) => {
+  if (yearScene(E, t) !== 2 || t < E.fecha - 0.1) return null;
   const f = (t - E.fecha + 0.1) * 30;
   const s = f < 5 ? lerp(0.1, 1.1, f / 5) : f < 8 ? lerp(1.1, 1, (f - 5) / 3) : 1;
   const spin = (t - E.fecha) * 6;
@@ -218,7 +203,7 @@ const Clock: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-// Cubierta completa (B: «hay estadio»)
+// Cubierta completa (el estadio terminado)
 const roofGeometry = () => {
   const g = new BufferGeometry(); const pos: number[] = []; const n = 96;
   for (let i = 0; i < n; i++) {
@@ -232,7 +217,8 @@ const roofGeometry = () => {
 };
 const ROOF = roofGeometry();
 
-const World: React.FC<{t: number}> = ({t}) => {
+const World: React.FC<{t: number; sc: Sc}> = ({t, sc}) => {
+  const E = sc.E;
   const est = useGLB('assets/intro/3d/estadio.glb');
   const let_ = useGLB('assets/intro/3d/letras.glb');
   const anos = useMemo(() => {
@@ -256,12 +242,9 @@ const World: React.FC<{t: number}> = ({t}) => {
     });
     return s;
   }, [est]);
-  const y = yearScene(t);
-  // A: el estadio que se diseña en 2007 es más pequeño (todo a escala, salvo la ciudad)
-  // se construye a tamaño real y, al decir «menos gente», encoge
-  const small = y === 0 ? lerp(1, 0.68, prog(t, E.menos - 0.2, E.menos + 0.5, easeOut)) : 1;
-  stadium.traverse((o) => {const m = o as Mesh; if (m.isMesh && !/ciudad|calles|arboles|plaza/.test(m.name)) m.scale.setScalar(small);});
-  const roof = y === 1 ? prog(t, E.estadio - 0.2, E.estadio + 0.5) : 0;
+  const y = yearScene(E, t);
+  const r = y >= 0 ? E[`roof${y}`] : undefined;
+  const roof = r === undefined ? 0 : prog(t, r - 0.2, r + 0.5);
   const ph = SKY.night;
   return (
     <>
@@ -275,21 +258,20 @@ const World: React.FC<{t: number}> = ({t}) => {
         <planeGeometry args={[3000, 3000]} /><meshStandardMaterial color="#b9a58c" roughness={1} />
       </mesh>
       <primitive object={stadium} />
-      {y === -1 && <Counter t={t} />}
+      {y === -1 && <Counter t={t} E={E} />}
       {y === -1 && t < E.doors + 0.6 && <primitive object={anos} />}
-      <Doors t={t} />
+      <Doors t={t} E={E} />
       {roof > 0 && <mesh geometry={ROOF} position={[0, (1 - roof) * 30, 0]}><meshBasicMaterial color="#e9dcc5" side={DoubleSide} transparent opacity={roof} /></mesh>}
-      <Bills t={t} />
-      <Weeds t={t} />
-      <Clock t={t} />
+      <Weeds t={t} sc={sc} />
+      <Clock t={t} E={E} />
     </>
   );
 };
 
-export const Tiempo: React.FC<{t: number; width: number; height: number}> = ({t, width, height}) => (
+export const Tiempo: React.FC<{t: number; sc: Sc; width: number; height: number}> = ({t, sc, width, height}) => (
   <ThreeCanvas width={width} height={height} shadows={{type: PCFSoftShadowMap}} gl={{antialias: true, alpha: false}}
     camera={{fov: 40, near: 1, far: 4000, position: ANCHOR_POSE.pos.toArray()}}>
-    <Rig t={t} />
-    <World t={t} />
+    <Rig t={t} E={sc.E} />
+    <World t={t} sc={sc} />
   </ThreeCanvas>
 );

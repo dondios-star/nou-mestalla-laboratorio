@@ -4,7 +4,7 @@ import {IMG} from '../intro/assets';
 import {MATCH} from '../intro/numero';
 import {N19_BOX} from '../intro/numero19.generated';
 import {Zoom, lerpP, logLerp} from '../intro/Portrait';
-import {E, clamp, easeIn, easeOut, lerp, prog} from './tl';
+import {Ev, clamp, easeIn, easeOut, lerp, prog} from './tl';
 
 /* Lamine con el reloj de bolsillo: se entra por el «19» del pecho y se sale por la esfera, con las agujas
    girando hacia atrás. */
@@ -20,7 +20,7 @@ const dorsalOver = (): React.CSSProperties => {
 };
 
 // Agujas propias encima de la esfera pintada: giran hacia atrás cada vez más deprisa
-const Hands: React.FC<{t: number}> = ({t}) => {
+const Hands: React.FC<{t: number; E: Ev}> = ({t, E}) => {
   const d = Math.max(0, t - E.spin0);
   const a = -(d * 90 + d * d * 260);          // grados, sentido antihorario
   const cx = RD.x, cy = RD.y, s = 1.25;
@@ -34,7 +34,7 @@ const Hands: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-export const Reloj: React.FC<{t: number}> = ({t}) => {
+export const Reloj: React.FC<{t: number; E: Ev}> = ({t, E}) => {
   const pull = prog(t, E.m1, E.m1 + 0.6, easeOut);
   const push = lerp(1, 1.05, prog(t, E.m1 + 0.6, E.zoom2));
   let z = logLerp(MATCH.w / R19.w, 1, pull) * push, origin = R19 as {x: number; y: number}, to = lerpP(MATCH, R19, pull);
@@ -51,7 +51,7 @@ export const Reloj: React.FC<{t: number}> = ({t}) => {
     <AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 55%, #6a2238 0%, #3a1424 55%, #1a070f 100%)', overflow: 'hidden'}}>
       <Zoom z={z} origin={origin} to={to} blur={blur} zIndex={0}>
         <Img src={staticFile(RELOJ)} style={{position: 'absolute', left: -100, top: 0, width: 1280, height: 1920, zIndex: 2}} />
-        <Hands t={t} />
+        <Hands t={t} E={E} />
         {dors > 0 && <Img src={staticFile(IMG.dorsal)} style={{...dorsalOver(), opacity: dors, zIndex: 4}} />}
       </Zoom>
       {flash > 0 && <div style={{position: 'absolute', inset: 0, zIndex: 5, background: '#fff6e4', opacity: flash}} />}

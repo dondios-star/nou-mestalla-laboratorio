@@ -1,0 +1,14 @@
+{"lines": [
+ {"id": "r01", "who": "N", "text": "¿Recuerdas las tres puertas?"},
+ {"id": "r02", "who": "N", "text": "Vamos a ver qué había detrás.", "say": "Vamos a ver... qué había detrás."},
+ {"id": "rA1", "who": "N", "text": "Puerta A. El plan era pagar la obra vendiendo el viejo Mestalla.", "say": "Puerta A. El plan era pagar la obra, vendiendo el viejo Mestalla."},
+ {"id": "rA2", "who": "N", "text": "Pero llegó la crisis… y no se vendió. Hoy sigue a la venta.", "say": "Pero llegó la crisis... y no se vendió. Hoy sigue a la venta."},
+ {"id": "rA3", "who": "N", "text": "Vendiéndolo antes, habría dinero para seguir… aunque fuera menos.", "say": "Vendiéndolo antes, habría dinero para seguir... aunque fuera menos."},
+ {"id": "rB1", "who": "N", "text": "Puerta B. Villa, Silva y Mata se acabaron vendiendo, en 2010 y 2011.", "say": "Puerta B. Villa, Silva y Mata se acabaron vendiendo, en dos mil diez y dos mil once."},
+ {"id": "rB2", "who": "N", "text": "Y aun así, la obra siguió parada hasta 2025.", "say": "Y aun así, la obra siguió parada hasta dos mil veinticinco."},
+ {"id": "rB3", "who": "N", "text": "Vendiéndolos en 2009, quizá habría estadio… pero un equipo más débil.", "say": "Vendiéndolos en dos mil nueve, quizá habría estadio... pero un equipo más débil."},
+ {"id": "rC1", "who": "N", "text": "Puerta C. En 2014 se vendió el club… y la obra tardó diez años más en volver a arrancar.", "say": "Puerta C. En dos mil catorce se vendió el club... y la obra tardó diez años más en volver a arrancar."},
+ {"id": "rC2", "who": "N", "text": "Hoy sí hay fecha: el verano de 2027.", "say": "Hoy sí hay fecha: el verano de dos mil veintisiete."},
+ {"id": "rC3", "who": "N", "text": "Con esa fecha en 2014, quizá habría acabado antes… o quizá nadie lo habría comprado.", "say": "Con esa fecha en dos mil catorce, quizá habría acabado antes... o quizá nadie lo habría comprado."},
+ {"id": "r09", "who": "N", "text": "Ninguna puerta era fácil. ¿Cuál habrías abierto tú?", "say": "Ninguna puerta era fácil. ¿Cuál habrías abierto tú?"}
+]}
