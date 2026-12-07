@@ -49,8 +49,8 @@ const Decision: React.FC = () => {
       <Label t={t} a={E.dA} b={E.B} x={60} y={1730} kind="sim">¿Y SI… LO VENDIERAS ANTES?</Label>
       <Label t={t} a={E.dB} b={E.C} x={60} y={1730} kind="sim">¿Y SI… VENDIERAS A TUS CRACKS?</Label>
       <Label t={t} a={E.dC} b={E.rew0} x={60} y={1730} kind="sim">¿Y SI… EXIGIERAS UNA FECHA?</Label>
-      <Label t={t} a={E.rew0} b={E.end + 1} x={60} y={1730} kind="sim">SIMULACIÓN · ¿QUÉ HABRÍA PASADO?</Label>
-      <Sign t={t} at={E.signA} end={E.B} title="VIEJO MESTALLA" titleColor="#4B1931" size={60} stamp="VENDIDO" stampAt={E.vendido} />
+      <Label t={t} a={E.rew0} b={E.end + 1} x={60} y={1730} kind="sim">LAS TRES OPCIONES SON SIMULACIÓN</Label>
+      <Sign t={t} at={E.signA} end={E.B} title="VIEJO MESTALLA" titleColor="#4B1931" size={76} stamp="VENDIDO" stampAt={E.vendido} />
       <Shirts t={t} at={[E.villa, E.silva, E.mata]} out={E.shirtsOut} end={E.C} />
       <Sign t={t} at={E.vende} end={E.rew0} title="SE VENDE" line="SOLO CON FECHA FIRMADA" lineAt={E.firme} />
       <Command t={t} at={E.e03} tagAt={E.e03 + 0.75} text="¡DECIDES TÚ!" from={{x: 540, y: 760}} to={{x: 540, y: 190, s: 0.42}} />
@@ -79,7 +79,7 @@ const Respuesta: React.FC = () => {
       <Label t={t} a={E.rC2} b={E.rew0} x={60} y={40} kind="real" src="Vozpópuli; The Stadium Business (10-2026)">REAL: APERTURA PREVISTA EN VERANO DE 2027</Label>
       <Label t={t} a={E.rC3} b={E.rew0} x={60} y={1730} kind="sim">SIMULACIÓN · FECHA FIRMADA EN 2014</Label>
       <Label t={t} a={E.rew0} b={E.end + 1} x={60} y={1730} kind="sim">LO DE CADA PUERTA ES SIMULACIÓN</Label>
-      <Sign t={t} at={E.signA} end={E.B} title="VIEJO MESTALLA" titleColor="#4B1931" size={60} stamp="SIN VENDER" stampAt={E.sinVender}
+      <Sign t={t} at={E.signA} end={E.B} title="VIEJO MESTALLA" titleColor="#4B1931" size={76} stamp="SIN VENDER" stampAt={E.sinVender}
         line="2026: SIGUE A LA VENTA" lineAt={E.hoy} />
       <Shirts t={t} at={[E.villa, E.silva, E.mata]} out={E.shirtsOut} end={E.C} subs={['2010', '2010', '2011']} />
       <Sign t={t} at={E.nadie} end={E.rew0} title="SE VENDE" line="¿COMPRADOR?" lineAt={E.nadie + 0.4} />

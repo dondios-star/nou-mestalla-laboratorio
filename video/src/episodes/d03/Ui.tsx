@@ -14,7 +14,7 @@ const chunks = (voice: Voice): Chunk[] => {
     l.words.forEach((w, i) => {
       if (!cur.length) t0 = l.t + w.s;
       cur.push(w.w);
-      if ((/[.,…?!:]$/.test(w.w) && cur.length >= 2) || cur.length >= 4 || i === l.words.length - 1) {out.push({t0, t1: 0, words: cur}); cur = [];}
+      if (/[.?!]$/.test(w.w) || (/[,…:]$/.test(w.w) && cur.length >= 2) || cur.length >= 4 || i === l.words.length - 1) {out.push({t0, t1: 0, words: cur}); cur = [];}
     });
     out.forEach((c, i) => {c.t1 = i + 1 < out.length ? out[i + 1].t0 : l.t + l.dur + 0.35;});
     return out;
@@ -137,14 +137,14 @@ export const Sign: React.FC<{t: number; at: number; end: number; title: string; 
   const sf = (t - stampAt) * 30;
   const ss = sf < 4 ? lerp(2.4, 0.95, sf / 4) : sf < 7 ? lerp(0.95, 1, (sf - 4) / 3) : 1;
   return (
-    <div style={{position: 'absolute', left: 540, top: 600 + drop, width: 480, zIndex: 14, transformOrigin: '50% -160px',
+    <div style={{position: 'absolute', left: 190, top: 640 + drop, width: 700, zIndex: 14, transformOrigin: '50% -160px',
       transform: `rotate(${sw}deg) scale(${1 - out})`}}>
-      <div style={{position: 'absolute', left: 120, top: -160, width: 6, height: 170, background: '#222'}} />
-      <div style={{position: 'absolute', right: 120, top: -160, width: 6, height: 170, background: '#222'}} />
-      <div style={{position: 'relative', background: C.sand, border: `9px solid ${C.ink}`, borderRadius: 16, padding: '18px 10px', textAlign: 'center',
+      <div style={{position: 'absolute', left: 170, top: -160, width: 6, height: 170, background: '#222'}} />
+      <div style={{position: 'absolute', right: 170, top: -160, width: 6, height: 170, background: '#222'}} />
+      <div style={{position: 'relative', whiteSpace: 'nowrap', background: C.sand, border: `9px solid ${C.ink}`, borderRadius: 16, padding: '18px 10px', textAlign: 'center',
         boxShadow: `-10px 10px 0 ${C.ink}`, font: `400 ${size}px/1 ${F.titan}`, color: titleColor}}>
         {title}
-        {stamp && t >= stampAt && <div style={{position: 'absolute', left: '50%', top: '50%', transform: `translate(-50%,-50%) rotate(-12deg) scale(${ss})`,
+        {stamp && t >= stampAt && <div style={{position: 'absolute', left: '50%', top: '100%', transform: `translate(-50%,-8%) rotate(-8deg) scale(${ss})`,
           border: `8px solid ${stampColor}`, borderRadius: 12, padding: '4px 18px', font: `400 70px/1 ${F.titan}`, color: stampColor,
           background: '#f4ead8dd', whiteSpace: 'nowrap', opacity: clamp(sf / 2)}}>{stamp}</div>}
       </div>
@@ -161,7 +161,7 @@ const Shirt: React.FC<{name: string; sub?: string}> = ({name, sub}) => (
       <path d="M95 18 Q145 48 195 18 L270 58 L246 128 L214 114 L214 288 L76 288 L76 114 L44 128 L20 58 Z" fill="#f7f3ea" stroke={C.ink} strokeWidth={9} strokeLinejoin="round" />
       <path d="M95 18 Q145 48 195 18" fill="none" stroke="#e8762d" strokeWidth={9} />
     </svg>
-    <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', font: `400 66px/1 ${F.anton}`, color: C.ink, letterSpacing: 2}}>{name}</div>
+    <div style={{position: 'absolute', left: 0, right: 0, top: 130, textAlign: 'center', font: `400 46px/1 ${F.anton}`, color: C.ink, letterSpacing: 2}}>{name}</div>
     {sub && <div style={{position: 'absolute', left: 0, right: 0, top: 300, textAlign: 'center', font: `400 46px ${F.lilita}`, color: '#fff',
       WebkitTextStroke: `8px ${C.ink}`, paintOrder: 'stroke fill'}}>{sub}</div>}
   </div>
